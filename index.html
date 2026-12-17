@@ -784,7 +784,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=43;
+const VERSION=44;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1169,8 +1169,8 @@ const lmtW=g=>(g.widgets||[]).find(w=>w.widgetType==='LMT'&&/^https:\/\/[a-z0-9.
 const momW=g=>(g.widgets||[]).find(w=>w.widgetType==='Momentum'&&/^https:\/\/[a-z0-9.-]+\.365scores\.com\//i.test(w.widgetUrl||''));
 function liveEvents(g){
   if(g.sportId===2){const qs=(g.stages||[]).filter(x=>(/^(Q\d|OT\d?)$/i.test(x.shortName||'')||(x.id>=16&&x.id<=19)||/^ר'\d|^הא/.test(x.shortName||''))&&x.homeCompetitorScore>=0);return quartersHTML(g,qs)}
-  const ev=(g.events||[]).slice(-6).reverse();if(!ev.length)return '';
-  return `<div class="sec" style="margin-top:4px"><h2>${esc(t('latest'))}</h2></div>`+evHTML({...g,events:ev,stages:[]});
+  const all=g.events||[];const ev=all.filter(e=>e.stageId!==PEN_STAGE).slice().reverse();const so=shootoutHTML(g);if(!ev.length&&!so)return '';
+  return `<div class="sec" style="margin-top:4px"><h2>${esc(t('latest'))}</h2></div>`+(so&&!ev.length?so:evHTML({...g,events:[...all.filter(e=>e.stageId===PEN_STAGE),...ev],stages:[]}));
 }
 let lmtMsg=null;
 function liveInto(el,g,L){
