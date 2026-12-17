@@ -218,6 +218,7 @@ nav.tabs svg{width:22px;height:22px}
 .rtg.r8{background:#1e88e5}.rtg.r7{background:#00a65a}.rtg.r6{background:#e39b00}.rtg.r5{background:#e53935}
 .prow .rtg{flex:none}
 .pl .evs{position:absolute;bottom:-5px;inset-inline-end:-12px;display:flex;gap:2px;z-index:3}
+.evg{position:absolute;top:-7px;inset-inline-start:-12px;display:flex;z-index:3}
 .eb{display:inline-flex;align-items:center;justify-content:center;font-style:normal;height:16px;min-width:16px;border-radius:8px;background:#fff;color:#111;font:700 10px/1 Heebo,sans-serif;padding:0 3px;box-shadow:0 1px 3px #0006}
 .eb .i{width:12px;height:12px}.eb b{font-size:10px;margin-inline-start:1px}
 .eb.a{background:#3d8bff;color:#fff}
@@ -784,7 +785,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=44;
+const VERSION=45;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1603,7 +1604,8 @@ function lineupHTML(g){
   if(![hl,al].some(L=>(L?.members||[]).some(m=>m.status===1)))return `<div class="card muted">${esc(t('noLineups'))}</div>`+missHTML(g);
   const mm=memMap(g),evs=g.events||[];
   const info=id=>{let gl=0,as=0,y=0,r=0,off=null,on=null;for(const e of evs){if(e.stageId===PEN_STAGE)continue;const n=evN(e);if(e.playerId===id){if(/goal/i.test(n)&&!isOwnGoal(e))gl++;if(/yellow/i.test(n))y++;if(/red/i.test(n))r++;if(/sub/i.test(n))on=e.gameTimeDisplay}if((e.extraPlayers||[]).includes(id)){if(/sub/i.test(n))off=e.gameTimeDisplay;else if(/goal/i.test(n))as++}}return {gl,as,y,r,off,on}};
-  const evB=f=>[f.gl?`<i class="eb g">${ic('ball')}${f.gl>1?`<b>${f.gl}</b>`:''}</i>`:'',f.as?`<i class="eb a">A${f.as>1?f.as:''}</i>`:'',f.r?'<i class="eb rc"></i>':f.y?'<i class="eb yc"></i>':'',f.off?`<i class="eb so">▼</i>`:''].join('');
+  const evG=f=>f.gl?`<span class="evg"><i class="eb g">${ic('ball')}${f.gl>1?`<b>${f.gl}</b>`:''}</i></span>`:'';
+  const evB=f=>[f.as?`<i class="eb a">A${f.as>1?f.as:''}</i>`:'',f.r?'<i class="eb rc"></i>':f.y?'<i class="eb yc"></i>':'',f.off?`<i class="eb so">▼</i>`:''].join('');
   const rc=v=>v>=8?'r8':v>=7?'r7':v>=6?'r6':'r5';
   const col=(c,alt)=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:alt;
   const hc=col(h.color,'#00c46a'),ac=col(a.awayColor&&a.awayColor.toLowerCase()!==String(h.color).toLowerCase()?a.awayColor:a.color,'#3d8bff');
@@ -1612,7 +1614,7 @@ function lineupHTML(g){
   const dots=(L,home,c,one)=>{const {ks,cnt,gap}=lineInfo(L);return (L?.members||[]).filter(m=>m.status===1&&m.yardFormation).map(m=>{
     const yf=m.yardFormation,p=mm.get(m.id)||{};const k=yf.fieldLine??yf.line,fs=yf.fieldSide??50;const idx=ks.indexOf(k),rel=ks.length>1?idx/(ks.length-1):0;
     const top=one?100-rel*100:home?100-rel*44:rel*44,left=one||home?fs:100-fs,f=info(m.id),w=Math.max(16,Math.min(42,100/(cnt[k]||1)-2,(gap[k]??100)-3)),nmS=(p.shortName||p.name||'').length>11?' sm':'';
-    return `<button type="button" data-ps="${+m.id}" class="pl${isPlayer(p.athleteId)?' star':''}" style="top:${top}%;left:${left}%;width:${w}%;--tc:${c};--tf:${fg(c)}"><div class="av"><span class="jn">${esc(p.jerseyNumber??'')}</span><img src="${img('Athletes',p.athleteId,p.imageVersion,96)}" alt="" loading="lazy" onerror="this.remove()"><span class="no">${esc(p.jerseyNumber??'')}</span>${m.ranking>0?`<em class="rtg ${rc(m.ranking)}">${esc(m.ranking.toFixed(1))}</em>`:''}<span class="evs">${evB(f)}</span></div><span class="nm${nmS}">${esc(p.shortName||p.name||'')}</span></button>`}).join('')};
+    return `<button type="button" data-ps="${+m.id}" class="pl${isPlayer(p.athleteId)?' star':''}" style="top:${top}%;left:${left}%;width:${w}%;--tc:${c};--tf:${fg(c)}"><div class="av"><span class="jn">${esc(p.jerseyNumber??'')}</span><img src="${img('Athletes',p.athleteId,p.imageVersion,96)}" alt="" loading="lazy" onerror="this.remove()"><span class="no">${esc(p.jerseyNumber??'')}</span>${m.ranking>0?`<em class="rtg ${rc(m.ranking)}">${esc(m.ranking.toFixed(1))}</em>`:''}${evG(f)}<span class="evs">${evB(f)}</span></div><span class="nm${nmS}">${esc(p.shortName||p.name||'')}</span></button>`}).join('')};
   const hasPos=[hl,al].some(L=>(L?.members||[]).some(m=>m.status===1&&m.yardFormation));
   const plist=(L,filter)=>(L?.members||[]).filter(filter).map(m=>{const p=mm.get(m.id)||{},f=info(m.id);return `<div class="prow" data-ps="${+m.id}">${p.athleteId?`<img class="bph" src="${img('Athletes',p.athleteId,p.imageVersion,64)}" alt="" loading="lazy">`:''}<b>${+p.jerseyNumber?esc(p.jerseyNumber):''}</b><span>${esc(p.name||'')}${f.on?`<small class="sin">▲ ${esc(f.on)}</small>`:''}</span>${m.ranking>0?`<em class="rtg ${rc(m.ranking)}">${esc(m.ranking.toFixed(1))}</em>`:''}${p.athleteId?starBtn(p.athleteId,p.name,g.sportId,L===hl?h.id:a.id):''}</div>`}).join('');
   const starters=m=>m.status===1,bench=m=>m.status!==1&&m.status!==3&&!/manage/i.test(m.statusText||''),mgr=m=>/manage/i.test(m.statusText||'');
