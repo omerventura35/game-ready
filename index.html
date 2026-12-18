@@ -45,10 +45,11 @@ img{display:block}
 .fm a{display:contents}
 .stx table{width:max-content;min-width:100%}
 .stx th,.stx td{white-space:nowrap;padding:7px 6px}
-.stx td.pos,.stx th:first-child{position:sticky;inset-inline-start:0;z-index:2;background:var(--card);min-width:26px;width:26px;padding-inline:2px}
-.stx td.nm,.stx th:nth-child(2){position:sticky;inset-inline-start:30px;z-index:2;background:var(--card);max-width:140px;min-width:120px;box-shadow:inset -1px 0 0 var(--line)}
-[dir=rtl] .stx td.nm,[dir=rtl] .stx th:nth-child(2){box-shadow:inset 1px 0 0 var(--line)}
-.stx tr.hl td.pos,.stx tr.hl td.nm{background:linear-gradient(var(--hl),var(--hl)),var(--card)}
+.stx td.nm,.stx th.nm{position:sticky;inset-inline-start:0;z-index:2;background:var(--card);min-width:168px;max-width:178px;padding-inline-start:2px}
+.stx td.nm a span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.stx .pn{display:inline-block;width:24px;flex:none;text-align:center;color:var(--mute);font-weight:500}
+.stx tr.hl .pn{color:inherit;font-weight:700}
+.stx tr.hl td.nm{background:linear-gradient(var(--hl),var(--hl)),var(--card)}
 </style>
 </head>
 <body>
@@ -838,7 +839,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=58;
+const VERSION=59;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -2050,9 +2051,9 @@ function stCols(bb,gbCol){return bb?[['cW',r=>r.gamesWon],['cL',r=>r.gamesLost],
   :[['cW',r=>r.gamesWon],['cD',r=>r.gamesEven],['cL',r=>r.gamesLost],['cF',r=>r.for],['cA',r=>r.against],['gd',r=>`<bdi>${esc((r.ratio>0?'+':'')+r.ratio)}</bdi>`,1],['pts',r=>`<b>${esc(r.points)}</b>`,1],['form',r=>`<div class="fm sm">${formLinks(r)}</div>`,1]]}
 function stRows(rows,hl,bb,gbCol){const cols=stCols(bb,gbCol);
   return rows.map((r,i)=>{const c=r.competitor,nx=rows[i+1];const cut=nx&&r.destinationNum!==nx.destinationNum&&(r.destinationNum||nx.destinationNum);
-    return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}${cut?' cut':''}"><td class="pos">${esc(r.position)}</td><td class="nm"><a href="#team-${+c.id}"><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${cols.map(([k,f,raw])=>{const v=f(r);return `<td>${raw?v:esc(v??'')}</td>`}).join('')}</tr>`}).join('')}
+    return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}${cut?' cut':''}"><td class="nm"><a href="#team-${+c.id}"><b class="pn">${esc(r.position)}</b><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${cols.map(([k,f,raw])=>{const v=f(r);return `<td>${raw?v:esc(v??'')}</td>`}).join('')}</tr>`}).join('')}
 function stTable(rows,hl,gbCol){const bb=rows[0]?.competitor?.sportId===2;const cols=stCols(bb,gbCol);
-  return `<div class="scroll stk stx"><table class="stbl"><thead><tr><th>#</th><th style="text-align:start"></th><th>${esc(t('p'))}</th>${cols.map(([k])=>`<th>${esc(/^c[A-Z]/.test(k)||['gd','pts','form'].includes(k)?t(k):k)}</th>`).join('')}</tr></thead><tbody>${stRows(rows,hl,bb,gbCol)}</tbody></table></div>`}
+  return `<div class="scroll stk stx"><table class="stbl"><thead><tr><th class="nm" style="text-align:start"><b class="pn">#</b></th><th>${esc(t('p'))}</th>${cols.map(([k])=>`<th>${esc(/^c[A-Z]/.test(k)||['gd','pts','form'].includes(k)?t(k):k)}</th>`).join('')}</tr></thead><tbody>${stRows(rows,hl,bb,gbCol)}</tbody></table></div>`}
 function destLegend(s,rows){
   const used=new Set(rows.map(r=>r.destinationNum).filter(Boolean));const ds=(s.destinations||[]).filter(d=>used.has(d.num));
   return ds.length?`<div class="dleg">${ds.map(d=>`<span><i style="background:${esc(d.color||'var(--acc)')}"></i>${esc(d.name)}</span>`).join('')}</div>`:''}
