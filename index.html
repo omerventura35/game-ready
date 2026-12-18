@@ -839,7 +839,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=59;
+const VERSION=60;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1381,11 +1381,17 @@ const ytGeneric=new Set(['city','united','state','real','sporting','athletic','t
 function ytMentions(title,c){const tt=' '+ytNorm(title)+' ';return ytNames(c).some(n=>tt.includes(' '+n+' '))||ytNames(c).join(' ').split(' ').filter(w=>w.length>=4&&!ytGeneric.has(w)).some(w=>tt.includes(' '+w+' '))}
 function ytAge(p){const m=String(p||'').match(/(\d+)\s*(second|minute|hour|day|week|month|year|[smhdwy])\b/i);if(!m)return null;const n=+m[1],u=m[2].toLowerCase()[0];return n*({s:1/86400,m:u==='m'&&/^mo/i.test(m[2])?30:1/1440,h:1/24,d:1,w:7,y:365})[u]||n*30}
 const ytPersonal=/\b\d+\s*(pts|points|reb|rebs|rebounds|ast|assists|stl|blk|saves)\b|career[- ]high|every (shot|bucket|point|basket|goal|save|touch)|\b(postgame|post-game|press conference|presser|interview|mic'?d up|reacts?|reaction|locker room|behind the scenes|pregame|pre-game|preview)\b|\b(his|her) (highlights|best)\b/i;
+/* a title that states a score must show this game's score; a title that names another competition is a different game */
+function ytScoreOK(title,g){const sc=[...String(title).matchAll(/(?:^|[^\d])(\d{1,3})\s*[-–:]\s*(\d{1,3})(?!\d)/g)].map(m=>[+m[1],+m[2]]).filter(([a,b])=>a<30&&b<30||g.sportId===2);
+  if(!sc.length)return true;const h=Math.round(+g.homeCompetitor.score),a=Math.round(+g.awayCompetitor.score);return sc.some(([x,y])=>(x===h&&y===a)||(x===a&&y===h))}
+const YTCOMPS=[['carabao|efl cup|league cup','carabao|efl cup|league cup'],['fa cup','fa cup'],['champions league|ucl','champions league'],['europa league|uel','europa league'],['conference league|uecl','conference league'],['community shield','community shield'],['pre-?season|friendly','friendl|club friendlies'],['copa del rey','copa del rey'],['dfb[- ]pokal','pokal'],['coppa italia','coppa italia'],['state cup|גביע המדינה','state cup|cup'],['play-?in','play-?in'],['summer league','summer league'],['nba cup|in-season','nba cup']];
+function ytCompOK(title,eg){const T=String(title).toLowerCase(),C=String(eg.competitionDisplayName||'').toLowerCase();
+  for(const [re,cre] of YTCOMPS){if(new RegExp(re).test(T)&&!new RegExp(cre).test(C))return false}return true}
 function ytPick(g,eg,list){
   const H=eg.homeCompetitor,A=eg.awayCompetitor;const since=(Date.now()-new Date(g.startTime).getTime())/864e5;
   const out=[];
   for(const [team,opp,side] of [[H,A,'home'],[A,H,'away']]){
-    const c=list.filter(v=>ytChannelIs(v.ch,team)&&ytMentions(v.title,opp)&&(ytMentions(v.title,team)||/\b\d{1,3}\s*[-–:]\s*\d{1,3}\b/.test(v.title))&&!ytPersonal.test(v.title)).filter(v=>{const a=ytAge(v.pub);return a==null||a<=since+(since>40?since*.4:1.5)});
+    const c=list.filter(v=>ytChannelIs(v.ch,team)&&ytMentions(v.title,opp)&&(ytMentions(v.title,team)||/\b\d{1,3}\s*[-–:]\s*\d{1,3}\b/.test(v.title))&&!ytPersonal.test(v.title)&&ytScoreOK(v.title,g)&&ytCompOK(v.title,eg)).filter(v=>{const a=ytAge(v.pub);return a==null||(a<=since+(since>40?since*.25:1.5)&&a>=since-(since>40?since*.25:3)-0.5)});
     c.sort((x,y)=>(/highlight|recap|extended/i.test(y.title)-/highlight|recap|extended/i.test(x.title)));
     if(c[0]&&!out.some(o=>o.id===c[0].id))out.push({...c[0],side});
   }
@@ -1399,12 +1405,12 @@ function ytHTML(g,vids){
 }
 async function ytInto(box,g){
   if(!box||g.statusGroup!==4||!window.Android||!Android.ytSearch)return;
-  S.ytc=S.ytc||{};const c=S.ytc[g.id]&&S.ytc[g.id].r===2?S.ytc[g.id]:null;
+  S.ytc=S.ytc||{};const c=S.ytc[g.id]&&S.ytc[g.id].r===3?S.ytc[g.id]:null;
   if(c&&(c.v.length||Date.now()-c.t<45*60000)){box.innerHTML=ytHTML(g,c.v);return}
   const eg=await enGame(g);if(!eg)return;
-  const list=await ytSearch(`${eg.homeCompetitor.name} vs ${eg.awayCompetitor.name} highlights`);
+  const sq2=`${eg.homeCompetitor.name} vs ${eg.awayCompetitor.name}`;let list=await ytSearch(`${sq2} ${Math.round(+eg.homeCompetitor.score)}-${Math.round(+eg.awayCompetitor.score)} highlights`);if(!ytPick(g,eg,list).length)list=list.concat(await ytSearch(`${sq2} highlights`));
   const vids=ytPick(g,eg,list);
-  S.ytc[g.id]={t:Date.now(),v:vids,r:2};const ks=Object.keys(S.ytc);if(ks.length>80)for(const k of ks.sort((a,b)=>S.ytc[a].t-S.ytc[b].t).slice(0,ks.length-80))delete S.ytc[k];save();
+  S.ytc[g.id]={t:Date.now(),v:vids,r:3};const ks=Object.keys(S.ytc);if(ks.length>80)for(const k of ks.sort((a,b)=>S.ytc[a].t-S.ytc[b].t).slice(0,ks.length-80))delete S.ytc[k];save();
   if(box.isConnected)box.innerHTML=ytHTML(g,vids);
 }
 
