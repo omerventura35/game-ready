@@ -820,7 +820,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=47;
+const VERSION=48;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1040,13 +1040,14 @@ function gameRow(g,withDate){
   <div><div class="tm${h.isWinner?' w':''}"><img src="${logo(h,40)}" alt="" loading="lazy"><span>${esc(h.name)}</span></div><div class="tm${a.isWinner?' w':''}"><img src="${logo(a,40)}" alt="" loading="lazy"><span>${esc(a.name)}</span></div></div>
   <div class="sc n${s.live?' live':''}"><span>${showSc?esc(sc(h.score)):''}${showSc&&hasPens(g)?`<small class="pen">(${esc(sc(penSc(g)[0]))})</small>`:''}</span><span>${showSc?esc(sc(a.score)):''}${showSc&&hasPens(g)?`<small class="pen">(${esc(sc(penSc(g)[1]))})</small>`:''}</span></div></a>`;
 }
+const favG=g=>{const h=g.homeCompetitor.id,a=g.awayCompetitor.id;if(isMineTeam(h)||isMineTeam(a))return 2;const pc=myPlayerClubs();return pc.has(h)||pc.has(a)?1:0};
 function groupGames(games,compsMeta,countries){
   const cn=new Map((countries||[]).map(c=>[c.id,c.name]));
   const by=new Map();for(const g of games){if(!by.has(g.competitionId))by.set(g.competitionId,[]);by.get(g.competitionId).push(g)}
   const meta=new Map((compsMeta||[]).map(c=>[c.id,c]));
   const score=k=>{const gs=by.get(k),m=meta.get(k)||{};return (gs.some(g=>g.statusGroup===3)?1e7:0)+(gs.some(g=>isMineTeam(g.homeCompetitor.id)||isMineTeam(g.awayCompetitor.id)||myPlayerClubs().has(g.homeCompetitor.id)||myPlayerClubs().has(g.awayCompetitor.id))?1e6:0)+(m.countryId===6?5e5:0)+(m.popularityRank||0)};
   return [...by.keys()].sort((x,y)=>score(y)-score(x)).map(k=>{const c=meta.get(k)||{id:k,name:by.get(k)[0].competitionDisplayName};const gs=by.get(k).sort((a,b)=>(b.statusGroup===3)-(a.statusGroup===3)||new Date(a.startTime)-new Date(b.startTime));
-    return `<div class="grp"><a class="gh" href="#league-${+c.id}"><img src="${img('Competitions',c.id,c.imageVersion,40)}" alt=""><span>${esc(c.name)}</span><small>${esc(cn.get(c.countryId)||'')}</small></a>${gs.map(g=>gameRow(g)).join('')}</div>`}).join('');
+    return `<div class="grp"><a class="gh" href="#league-${+c.id}"><img src="${img('Competitions',c.id,c.imageVersion,40)}" alt=""><span>${esc(c.name)}</span><small>${esc(cn.get(c.countryId)||'')}</small></a>${gs.slice().sort((x,y)=>favG(y)-favG(x)||new Date(x.startTime)-new Date(y.startTime)).map(g=>gameRow(g)).join('')}</div>`}).join('');
 }
 
 /* ---------- MATCHES ---------- */
