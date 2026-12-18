@@ -42,6 +42,7 @@ img{display:block}
 [dir=ltr] .thead.art{background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 100%),var(--art) center/cover no-repeat,#0d1117}
 .thead.art img{filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}.thead.art h2{text-shadow:0 2px 10px rgba(0,0,0,.6)}
 @keyframes artin{from{opacity:.6}to{opacity:1}}
+.fm a{display:contents}
 </style>
 </head>
 <body>
@@ -831,7 +832,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=56;
+const VERSION=57;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1003,6 +1004,12 @@ const rowForm=r=>{const id=r.competitor?.id,d=r.detailedRecentForm||[];
     if(x.winner>0&&me.score===op.score){return (x.winner===1)===(h.id===id)?1:2}return me.score>op.score?1:me.score<op.score?2:0}).filter(x=>x!=null)
    :(r.recentForm||[]).map(x=>x===1?1:x===2?0:2);
   return v.slice(0,5).reverse()};
+function formLinks(r){const id=r.competitor?.id,d=(r.detailedRecentForm||[]).slice(0,5).reverse();
+  if(!d.length)return form5(rowForm(r));
+  return d.map(x=>{const h=x.homeCompetitor,a=x.awayCompetitor;if(!h||!a)return '';const me=h.id===id?h:a,op=h.id===id?a:h;
+    let o=me.score>op.score?'w':me.score<op.score?'l':'d';if(o==='d'&&x.winner>0)o=((x.winner===1)===(h.id===id))?'w':'l';
+    const L=S.lang==='he'?{w:'נ',d:'ת',l:'ה'}[o]:o.toUpperCase();
+    return `<a href="#game-${+x.id}" title="${esc(`${op.name} ${me.score}-${op.score}`)}"><i class="${o}">${L}</i></a>`}).join('')}
 const form5=arr=>(arr||[]).slice(-5).map(x=>x===1?'<i class="w">W</i>':x===2?'<i class="l">L</i>':'<i class="d">D</i>').join('');
 
 /* ---------- theme / nav ---------- */
@@ -2034,7 +2041,7 @@ function splitGroups(s){
 }
 function stRows(rows,hl,bb,gbCol){
   return rows.map((r,i)=>{const c=r.competitor,nx=rows[i+1];const cut=nx&&r.destinationNum!==nx.destinationNum&&(r.destinationNum||nx.destinationNum);
-    return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}${cut?' cut':''}"><td class="pos">${esc(r.position)}</td><td class="nm"><a href="#team-${+c.id}"><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${bb?`<td>${esc(r.gamesWon)}</td><td>${esc(r.gamesLost)}</td><td><bdi>${esc(r.pct)}</bdi></td>${gbCol?`<td><bdi>${esc(r.gamesBehind??'')}</bdi></td>`:''}`:`<td>${esc((r.ratio>0?'+':'')+r.ratio)}</td><td><b>${esc(r.points)}</b></td><td><div class="fm sm">${form5(rowForm(r))}</div></td>`}</tr>`}).join('')}
+    return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}${cut?' cut':''}"><td class="pos">${esc(r.position)}</td><td class="nm"><a href="#team-${+c.id}"><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${bb?`<td>${esc(r.gamesWon)}</td><td>${esc(r.gamesLost)}</td><td><bdi>${esc(r.pct)}</bdi></td>${gbCol?`<td><bdi>${esc(r.gamesBehind??'')}</bdi></td>`:''}`:`<td>${esc((r.ratio>0?'+':'')+r.ratio)}</td><td><b>${esc(r.points)}</b></td><td><div class="fm sm">${formLinks(r)}</div></td>`}</tr>`}).join('')}
 function stTable(rows,hl,gbCol){const bb=rows[0]?.competitor?.sportId===2;
   return `<div class="scroll stk"><table class="stbl"><thead><tr><th>#</th><th style="text-align:start"></th><th>${esc(t('p'))}</th>${bb?`<th>W</th><th>L</th><th>%</th>${gbCol?'<th>GB</th>':''}`:`<th>${esc(t('gd'))}</th><th>${esc(t('pts'))}</th><th>${esc(t('form'))}</th>`}</tr></thead><tbody>${stRows(rows,hl,bb,gbCol)}</tbody></table></div>`}
 function destLegend(s,rows){
