@@ -36,6 +36,8 @@ img{display:block}
 .about p{margin:0 0 8px;line-height:1.55;font-size:14px}.note.src{display:block;font-size:11px;opacity:.65;margin-top:6px}
 .tban{border-radius:14px;overflow:hidden;margin:0 0 12px;aspect-ratio:16/6;background:var(--card)}.tban img{width:100%;height:100%;object-fit:cover;display:block}
 .ijs{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#d9a20033;color:#c08a00}.ijs.out{background:#e5484d26;color:#e5484d}.ijs.dtd{background:#3b82f626;color:#3b82f6}
+.stbl tr.cut td{border-bottom:2px dashed var(--line)}.nsw.stsw{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}.stsw button{flex:1;min-width:0;white-space:nowrap}
+.dleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;opacity:.75;padding:8px 4px 0}.dleg span{display:inline-flex;align-items:center;gap:5px}.dleg i{width:8px;height:8px;border-radius:50%;display:inline-block}
 </style>
 </head>
 <body>
@@ -825,7 +827,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=51;
+const VERSION=52;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1986,14 +1988,36 @@ async function h2hInto(el,g){
       <div class="prob" style="height:8px">${[[hw,'var(--acc)'],[dr,'#7d8793'],[aw,'var(--acc2)']].map(([v,c])=>`<div style="flex:${v||0.001};background:${c};min-width:0"></div>`).join('')}</div></div><div class="grp">${hg.slice(0,10).map(x=>gameRow(x,true)).join('')}</div>`:`<div class="card muted">${esc(t('noH2H'))}</div>`)+recent(h)+recent(a);
   }catch(e){el.innerHTML=probHTML(g)+errBox();bindRetry(()=>h2hInto(el,g),el)}
 }
+/* split a standings table into its groups (NBA conferences / divisions, MLS conferences, cup groups) */
+function splitGroups(s){
+  const nums=[...new Set(s.rows.map(r=>r.groupNum))];
+  if(nums.length<2)return [{name:'',rows:s.rows}];
+  const gn=new Map((s.groups||[]).map(g=>[g.num,g.name]));
+  return nums.map(n=>({name:gn.get(n)||'',rows:s.rows.filter(r=>r.groupNum===n).sort((a,b)=>a.position-b.position)}));
+}
+function stRows(rows,hl,bb,gbCol){
+  return rows.map((r,i)=>{const c=r.competitor,nx=rows[i+1];const cut=nx&&r.destinationNum!==nx.destinationNum&&(r.destinationNum||nx.destinationNum);
+    return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}${cut?' cut':''}"><td class="pos">${esc(r.position)}</td><td class="nm"><a href="#team-${+c.id}"><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${bb?`<td>${esc(r.gamesWon)}</td><td>${esc(r.gamesLost)}</td><td><bdi>${esc(r.pct)}</bdi></td>${gbCol?`<td><bdi>${esc(r.gamesBehind??'')}</bdi></td>`:''}`:`<td>${esc((r.ratio>0?'+':'')+r.ratio)}</td><td><b>${esc(r.points)}</b></td><td><div class="fm sm">${form5(r.recentForm)}</div></td>`}</tr>`}).join('')}
+function stTable(rows,hl,gbCol){const bb=rows[0]?.competitor?.sportId===2;
+  return `<div class="scroll stk"><table class="stbl"><thead><tr><th>#</th><th style="text-align:start"></th><th>${esc(t('p'))}</th>${bb?`<th>W</th><th>L</th><th>%</th>${gbCol?'<th>GB</th>':''}`:`<th>${esc(t('gd'))}</th><th>${esc(t('pts'))}</th><th>${esc(t('form'))}</th>`}</tr></thead><tbody>${stRows(rows,hl,bb,gbCol)}</tbody></table></div>`}
+function destLegend(s,rows){
+  const used=new Set(rows.map(r=>r.destinationNum).filter(Boolean));const ds=(s.destinations||[]).filter(d=>used.has(d.num));
+  return ds.length?`<div class="dleg">${ds.map(d=>`<span><i style="background:${esc(d.color||'var(--acc)')}"></i>${esc(d.name)}</span>`).join('')}</div>`:''}
+const stCat={};
+const GRPHE={'League':'ליגה','Conference':'קונפרנס','Division':'דיוויזיה','Eastern Conference':'מזרח','Western Conference':'מערב','Atlantic':'אטלנטיק','Central':'סנטרל','Southeast':'דרום-מזרח','Northwest':'צפון-מערב','Pacific':'פסיפיק','Southwest':'דרום-מערב'};
+const grpName=n=>S.lang==='he'&&GRPHE[n]||n;
 async function tableInto(el,compId,hl){
   try{
-    const d=await api('standings/',{competitions:compId,live:'true'});
+    const prm={competitions:compId,live:'true'};if(stCat[compId])prm.groupCategory=stCat[compId];
+    const d=await api('standings/',prm);if(!el.isConnected)return;
     const sts=(d.standings||[]).filter(s=>s.rows?.length);
     if(!sts.length){el.innerHTML=`<div class="card muted">${esc(t('noTable'))}</div>`;return}
-    el.innerHTML=sts.map(s=>{const bb=s.rows[0]?.competitor?.sportId===2;
-      return `<div class="card">${s.displayName||s.groupName?`<h3>${esc(s.displayName||s.groupName||'')}</h3>`:''}<div class="scroll stk"><table class="stbl"><thead><tr><th>#</th><th style="text-align:start"></th><th>${esc(t('p'))}</th>${bb?'<th>W</th><th>L</th><th>%</th><th>GB</th>':`<th>${esc(t('gd'))}</th><th>${esc(t('pts'))}</th><th>${esc(t('form'))}</th>`}</tr></thead><tbody>${
-      s.rows.map(r=>{const c=r.competitor;return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}"><td class="pos">${esc(r.position)}</td><td class="nm"><a href="#team-${+c.id}"><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${bb?`<td>${esc(r.gamesWon)}</td><td>${esc(r.gamesLost)}</td><td>${esc(r.pct)}</td><td>${esc(r.gameBehind??'')}</td>`:`<td>${esc((r.ratio>0?'+':'')+r.ratio)}</td><td><b>${esc(r.points)}</b></td><td><div class="fm sm">${form5(r.recentForm)}</div></td>`}</tr>`}).join('')}</tbody></table></div></div>`}).join('');
+    const cats=sts[0].groupCategories||[],cur=sts[0].currentGroupCategory;
+    const sw=cats.length>1?`<div class="nsw stsw">${cats.map(g=>`<button type="button" data-gc="${+g.num}" class="${g.num===cur?'on':''}">${esc(grpName(g.name))}</button>`).join('')}</div>`:'';
+    el.innerHTML=sw+sts.map(s=>{const parts=splitGroups(s);
+      return parts.map(p=>{const title=p.name||(parts.length===1?(s.displayName||s.groupName||''):'');
+        return `<div class="card">${title?`<h3>${esc(grpName(title))}<small>${p.rows.length}</small></h3>`:''}${stTable(p.rows,hl,true)}${destLegend(s,p.rows)}</div>`}).join('')}).join('');
+    el.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{stCat[compId]=+b.dataset.gc;el.querySelectorAll('[data-gc]').forEach(x=>x.classList.toggle('on',x===b));tableInto(el,compId,hl)});
   }catch(e){el.innerHTML=errBox();bindRetry(()=>tableInto(el,compId,hl),el)}
 }
 
@@ -2038,9 +2062,9 @@ function drawTeam(){
   else squadInto(body,c);
 }
 /* team: all competitions of the last year */
-function standingCard(s,hl){const bb=s.rows[0]?.competitor?.sportId===2;
-  return `<div class="scroll stk"><table class="stbl"><thead><tr><th>#</th><th style="text-align:start"></th><th>${esc(t('p'))}</th>${bb?'<th>W</th><th>L</th><th>%</th>':`<th>${esc(t('gd'))}</th><th>${esc(t('pts'))}</th><th>${esc(t('form'))}</th>`}</tr></thead><tbody>${
-   s.rows.map(r=>{const c=r.competitor;return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}"><td class="pos">${esc(r.position)}</td><td class="nm"><a href="#team-${+c.id}"><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${bb?`<td>${esc(r.gamesWon)}</td><td>${esc(r.gamesLost)}</td><td>${esc(r.pct)}</td>`:`<td>${esc((r.ratio>0?'+':'')+r.ratio)}</td><td><b>${esc(r.points)}</b></td><td><div class="fm sm">${form5(r.recentForm)}</div></td>`}</tr>`}).join('')}</tbody></table></div>`}
+function standingCard(s,hl){
+  const parts=splitGroups(s);const p=parts.find(x=>x.rows.some(r=>hl.includes(r.competitor.id)))||parts[0];
+  return `${parts.length>1&&p.name?`<div class="tgl">${esc(grpName(p.name))}</div>`:''}${stTable(p.rows,hl,false)}${destLegend(s,p.rows)}`}
 let teamCompSel=null;
 async function teamTablesInto(el,c,fx,rs){
   el.innerHTML='<div class="sk"></div><div class="sk"></div>';
