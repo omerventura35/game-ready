@@ -38,6 +38,10 @@ img{display:block}
 .ijs{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#d9a20033;color:#c08a00}.ijs.out{background:#e5484d26;color:#e5484d}.ijs.dtd{background:#3b82f626;color:#3b82f6}
 .stbl tr.cut td{border-bottom:2px dashed var(--line)}.nsw.stsw{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}.stsw button{flex:1;min-width:0;white-space:nowrap}
 .dleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;opacity:.75;padding:8px 4px 0}.dleg span{display:inline-flex;align-items:center;gap:5px}.dleg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.thead.art{position:relative;overflow:hidden;min-height:118px;background:linear-gradient(270deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 100%),var(--art) center/cover no-repeat,#0d1117;animation:artin .5s ease}
+[dir=ltr] .thead.art{background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 100%),var(--art) center/cover no-repeat,#0d1117}
+.thead.art img{filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}.thead.art h2{text-shadow:0 2px 10px rgba(0,0,0,.6)}
+@keyframes artin{from{opacity:.6}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -827,7 +831,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=53;
+const VERSION=56;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -994,6 +998,11 @@ const isPinPl=id=>S.pinnedPlayers.includes(+id);
 function togglePinPl(o){const id=+o.id;if(isPinPl(id))S.pinnedPlayers=S.pinnedPlayers.filter(x=>x!==id);else{S.pinnedPlayers.push(id);if(!isPlayer(id))S.players.push({id,name:o.name,sportId:o.sportId,clubId:o.clubId||null,iv:o.iv||1})}save()}
 function missHTML(g,sd='both'){const mm=memMap(g);const col=c=>(c.lineups?.members||[]).filter(m=>m.status===3).map(m=>{const p=mm.get(m.id)||{};const inj=m.injury||{};return `<a class="prow" href="#player-${+p.athleteId}" style="align-items:flex-start"><span style="white-space:normal">${isPlayer(p.athleteId)?ic('star','y'):''}<b style="width:auto;color:var(--ink);text-align:start">${esc(p.shortName||p.name||'')}</b><small style="display:block;color:var(--mute);font-size:11.5px">${ic('med','r')} ${esc(inj.reason||t('missing'))} · ${esc(retText(inj.expectedReturn))}</small></span></a>`}).join('');
   const h=sd==='away'?'':col(g.homeCompetitor),a=sd==='home'?'':col(g.awayCompetitor);if(!h&&!a)return '';return `<div class="card"><h3>${ic('med','r')} ${esc(t('missing'))}</h3><div class="subs${sd==='both'?'':' solo'}">${sd==='away'?'':`<div>${h}</div>`}${sd==='home'?'':`<div>${a}</div>`}</div></div>`}
+const rowForm=r=>{const id=r.competitor?.id,d=r.detailedRecentForm||[];
+  const v=d.length?d.map(x=>{const h=x.homeCompetitor,a=x.awayCompetitor;if(!h||!a||h.score==null||a.score==null||h.score<0)return null;const me=h.id===id?h:a,op=h.id===id?a:h;
+    if(x.winner>0&&me.score===op.score){return (x.winner===1)===(h.id===id)?1:2}return me.score>op.score?1:me.score<op.score?2:0}).filter(x=>x!=null)
+   :(r.recentForm||[]).map(x=>x===1?1:x===2?0:2);
+  return v.slice(0,5).reverse()};
 const form5=arr=>(arr||[]).slice(-5).map(x=>x===1?'<i class="w">W</i>':x===2?'<i class="l">L</i>':'<i class="d">D</i>').join('');
 
 /* ---------- theme / nav ---------- */
@@ -1746,6 +1755,33 @@ function playerExtra(a,club){
     if(ab&&!$('plabout')){const c=grid.closest('.card');if(c)c.insertAdjacentHTML('afterend',`<div class="card about" id="plabout"><h3>${ic('eye','a')} ${esc(t('aboutT'))}</h3><p dir="${ab.lang==='he'?'rtl':'ltr'}">${esc(ab.text)}</p><a class="note src" href="${esc(ab.url)}" target="_blank" rel="noopener">${esc(t('srcWiki'))}</a></div>`)}
   });
 }
+/* league header artwork: original generated patterns in each league's brand colours */
+const LGTHEME={7:{c:['#38003c','#963cff','#e90052'],p:'zig'},25:{c:['#5c0006','#d20515','#ff4d4d'],p:'slash'},11:{c:['#14171c','#ff4b44','#ff9a3d'],p:'wave'},17:{c:['#021a3d','#0a4fd6','#26c6ff'],p:'zig'},35:{c:['#0b1d3a','#24408f','#dae025'],p:'slash'},
+ 572:{c:['#00072d','#0b1e6e','#3d78ff'],p:'stars'},573:{c:['#140900','#ff6900','#ffa040'],p:'slash'},7685:{c:['#001b07','#00a312','#7dff6b'],p:'wave'},103:{c:['#0b1a40','#1d428a','#c8102e'],p:'slash'},42:{c:['#14103a','#2f5cff','#21c7a0'],p:'zig'},
+ 104:{c:['#001233','#325cb1','#7fb2ff'],p:'wave'},5930:{c:['#3a0015','#a50035','#f5c518'],p:'rays'},8:{c:['#02142b','#0a3a73','#d4af37'],p:'rays'}};
+function hx(h){h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16);return isNaN(n)?[29,107,69]:[n>>16&255,n>>8&255,n&255]}
+function hsl([r,g,b]){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]}
+const hslS=(h,s,l)=>`hsl(${h.toFixed(0)} ${(s*100).toFixed(0)}% ${(l*100).toFixed(0)}%)`;
+function lgTheme(c){
+  const t0=LGTHEME[c.id];if(t0)return t0;
+  let [h,s,l]=hsl(hx(c.color||'#1d6b45'));if(s<.15){h=(c.id*47)%360;s=.55}s=Math.max(s,.55);
+  return {c:[hslS(h,s,.13),hslS(h,s,.38),hslS((h+28)%360,Math.min(1,s+.1),.55)],p:['zig','slash','wave','rays','stars'][c.id%5]};
+}
+function lgArtSVG(c){
+  const {c:[a,b,d],p}=lgTheme(c);const W=420,H=170;let g='';
+  const rnd=(()=>{let x=c.id*9301+49297;return()=>(x=(x*9301+49297)%233280)/233280})();
+  if(p==='zig'){for(let k=-5;k<12;k++){const y0=k*42;let pts=[];for(let x=-260,i=0;x<=W+260;x+=30,i++)pts.push(`${x},${y0+(i%2?22:0)}`);
+      const top=pts.join(' '),bot=pts.slice().reverse().map(q=>{const [x,y]=q.split(',');return `${x},${+y+24}`}).join(' ');
+      g+=`<polygon points="${top} ${bot}" fill="${k%2?b:d}" opacity="${k%2?.95:.9}"/>`}
+    g=`<g transform="rotate(-28 ${W/2} ${H/2})">${g}</g>`}
+  else if(p==='slash'){let x=-120;let i=0;while(x<W+160){const w=10+rnd()*46;g+=`<polygon points="${x},${H+20} ${x+w},${H+20} ${x+w+120},-20 ${x+120},-20" fill="${i%3===2?d:b}" opacity="${.55+rnd()*.45}"/>`;x+=w+8+rnd()*30;i++}}
+  else if(p==='wave'){for(let k=0;k<9;k++){const y=-20+k*24,amp=18+k*2;g+=`<path d="M-20 ${y} C 90 ${y-amp}, 170 ${y+amp*1.6}, 260 ${y} S 400 ${y-amp}, 440 ${y+6} L440 ${y+14} C 400 ${y-amp+14}, 330 ${y+amp*1.4+14}, 260 ${y+14} S 90 ${y-amp+14}, -20 ${y+14}Z" fill="${k%2?b:d}" opacity="${k%2?.85:.7}"/>`}}
+  else if(p==='rays'){for(let k=0;k<22;k++){const a1=k*(Math.PI/22)-Math.PI*.05,a2=a1+Math.PI/44;g+=`<polygon points="40,${H+30} ${40+700*Math.cos(a1)},${H+30-700*Math.sin(a1)} ${40+700*Math.cos(a2)},${H+30-700*Math.sin(a2)}" fill="${k%2?b:d}" opacity="${k%2?.6:.35}"/>`}}
+  else{g=`<ellipse cx="${W*.3}" cy="${H*1.25}" rx="${W*.75}" ry="${H*.9}" fill="none" stroke="${d}" stroke-width="2" opacity=".55"/><ellipse cx="${W*.3}" cy="${H*1.25}" rx="${W*.6}" ry="${H*.72}" fill="none" stroke="${b}" stroke-width="10" opacity=".5"/>`;
+    for(let k=0;k<70;k++){const x=rnd()*W,y=rnd()*H,r=.6+rnd()*2;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.25+rnd()*.6).toFixed(2)}"/>`}}
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>${g}</svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
 /* team: Info tab */
 async function teamInfoInto(el,c){
   el.innerHTML='<div class="sk" style="height:160px"></div><div class="sk"></div>';
@@ -1998,7 +2034,7 @@ function splitGroups(s){
 }
 function stRows(rows,hl,bb,gbCol){
   return rows.map((r,i)=>{const c=r.competitor,nx=rows[i+1];const cut=nx&&r.destinationNum!==nx.destinationNum&&(r.destinationNum||nx.destinationNum);
-    return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}${cut?' cut':''}"><td class="pos">${esc(r.position)}</td><td class="nm"><a href="#team-${+c.id}"><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${bb?`<td>${esc(r.gamesWon)}</td><td>${esc(r.gamesLost)}</td><td><bdi>${esc(r.pct)}</bdi></td>${gbCol?`<td><bdi>${esc(r.gamesBehind??'')}</bdi></td>`:''}`:`<td>${esc((r.ratio>0?'+':'')+r.ratio)}</td><td><b>${esc(r.points)}</b></td><td><div class="fm sm">${form5(r.recentForm)}</div></td>`}</tr>`}).join('')}
+    return `<tr class="${hl.includes(c.id)||isMineTeam(c.id)?'hl':''}${cut?' cut':''}"><td class="pos">${esc(r.position)}</td><td class="nm"><a href="#team-${+c.id}"><img src="${logo(c,36)}" alt="" loading="lazy"><span>${esc(c.name)}</span></a></td><td>${esc(r.gamePlayed)}</td>${bb?`<td>${esc(r.gamesWon)}</td><td>${esc(r.gamesLost)}</td><td><bdi>${esc(r.pct)}</bdi></td>${gbCol?`<td><bdi>${esc(r.gamesBehind??'')}</bdi></td>`:''}`:`<td>${esc((r.ratio>0?'+':'')+r.ratio)}</td><td><b>${esc(r.points)}</b></td><td><div class="fm sm">${form5(rowForm(r))}</div></td>`}</tr>`}).join('')}
 function stTable(rows,hl,gbCol){const bb=rows[0]?.competitor?.sportId===2;
   return `<div class="scroll stk"><table class="stbl"><thead><tr><th>#</th><th style="text-align:start"></th><th>${esc(t('p'))}</th>${bb?`<th>W</th><th>L</th><th>%</th>${gbCol?'<th>GB</th>':''}`:`<th>${esc(t('gd'))}</th><th>${esc(t('pts'))}</th><th>${esc(t('form'))}</th>`}</tr></thead><tbody>${stRows(rows,hl,bb,gbCol)}</tbody></table></div>`}
 function destLegend(s,rows){
@@ -2166,8 +2202,9 @@ async function vLeague(id){
 function drawLeague(){
   const {c,fx,rs,br}=viewData;const f=isMineComp(c.id);
   const tabs=[['table',t('table')],['fixtures',t('fixtures')],['results',t('results')],['leaders',t('leaders2')]];if(br)tabs.splice(1,0,['bracket',t('bracket')]);
-  app.innerHTML=`<div class="thead"><img src="${img('Competitions',c.id,c.imageVersion,128)}" alt=""><div><h2>${esc(c.name)}</h2></div><div class="acts"><button type="button" class="add${f?' on':''}" id="fol">${ic(f?'check':'plus')}</button></div></div>
+  app.innerHTML=`<div class="thead art" id="lghead"><img src="${img('Competitions',c.id,c.imageVersion,128)}" alt=""><div><h2>${esc(c.name)}</h2></div><div class="acts"><button type="button" class="add${f?' on':''}" id="fol">${ic(f?'check':'plus')}</button></div></div>
   <div class="seg" id="ltabs">${tabs.map(([k,l])=>`<button type="button" data-k="${k}" class="${lgTab===k?'on':''}">${esc(l)}</button>`).join('')}</div><div id="lbody"></div>`;
+  $('lghead').style.setProperty('--art',`url("${lgArtSVG(c)}")`);
   $('fol').onclick=()=>{toggleFollow('comps',{id:c.id,name:c.name,sportId:c.sportId,cc:c.countryId,iv:c.imageVersion||1});drawLeague()};
   $('ltabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lgTab=b.dataset.k;drawLeague()};
   const body=$('lbody');
