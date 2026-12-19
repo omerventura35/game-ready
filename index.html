@@ -842,7 +842,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=66;
+const VERSION=67;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -988,9 +988,20 @@ const fmtTime=s=>new Date(s).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-
 const fmtDate=s=>new Date(s).toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
 const ddmmyyyy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
 const sc=v=>v==null||v<0?'':String(v);
+/* running match clock (mm:ss). 365 only sends whole minutes, so the seconds are counted locally from the moment the minute changes */
+const CLK={};
+function clkSec(g){const m=parseInt(g.gameTimeDisplay,10);if(!(m>0))return null;const now=Date.now();let c=CLK[g.id];
+  if(!c||c.m!==m){let base=(m-1)*60;
+    if(c&&m===c.m+1)c={m,t0:now};
+    else if(!c){const el=(now-Date.parse(g.startTime))/1000;c={m,t0:(m<=46&&el>=base&&el<base+60)?now-(el-base)*1000:now}}
+    else c={m,t0:now};CLK[g.id]=c}
+  return (m-1)*60+Math.min(59,Math.floor((now-c.t0)/1000))}
+const fmtClk=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
+setInterval(()=>{document.querySelectorAll('[data-clk]').forEach(el=>{const c=CLK[el.dataset.clk];if(!c)return;const x=(c.m-1)*60+Math.min(59,Math.floor((Date.now()-c.t0)/1000));
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/\d{1,3}:\d\d/.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/\d{1,3}:\d\d/,fmtClk(x));break}}})},1000);
 function status(g){
   if(g.statusGroup===3&&g.sportId===2){const m=g.gameTimeDisplay||'',q=g.shortStatusText||g.statusText||'';const brk=/half|break|ht|מחצית|הפסקה/i.test(q+' '+(g.statusText||''));return{live:true,txt:m&&q&&!brk&&!q.includes(m)?`${q} · ${m}`:(q||m)}}
-  if(g.statusGroup===3){const m=g.gameTimeDisplay||'',q=g.shortStatusText||'';const brk=/half.?time|^ht$|break|interval|end of|penalt|מחצית|הפסקה|סיום|פנדל/i.test(q+' '+(g.statusText||''))&&!/^(1st|2nd|first|second)\s*half$/i.test(q.trim());return{live:true,txt:(m&&g.gameTimeAndStatusDisplayType!==0&&!brk?m:'')||q||g.statusText}}
+  if(g.statusGroup===3){const m=g.gameTimeDisplay||'',q=g.shortStatusText||'';const brk=/half.?time|^ht$|break|interval|end of|penalt|מחצית|הפסקה|סיום|פנדל/i.test(q+' '+(g.statusText||''))&&!/^(1st|2nd|first|second)\s*half$/i.test(q.trim());const plain=/^\d{1,3}'$/.test(m)&&g.gameTimeAndStatusDisplayType!==0&&!brk;const cs=plain?clkSec(g):null;return{live:true,clk:cs!=null?g.id:null,txt:(cs!=null?fmtClk(cs):(m&&g.gameTimeAndStatusDisplayType!==0&&!brk?m:''))||q||g.statusText}}
   if(g.statusGroup===4)return{txt:g.shortStatusText||g.statusText};
   if(g.statusGroup===2)return{txt:fmtTime(g.startTime)};
   return{txt:g.shortStatusText||g.statusText||''};
@@ -1074,7 +1085,7 @@ function gameRow(g,withDate){
   const wsp=g.statusGroup===3&&watchOn(g.id);const showSc=g.statusGroup>=3&&h.score>=0&&!wsp;
   const dateLine=(g.statusGroup!==2||withDate)&&route!=='matches'?`<br><small class="muted">${esc(fmtDate(g.startTime))}</small>`:'';
   return `<a class="row${mine?' mine':''}" href="#game-${+g.id}">
-  <div class="st${s.live?' live':''}">${s.live?'<i class="dot"></i>':''}${esc(s.txt)}${dateLine}${S.preds[g.id]?`<span class="pk">${ic('target')} ${esc(S.preds[g.id].h)}-${esc(S.preds[g.id].a)}</span>`:''}${plTag(g)}</div>
+  <div class="st${s.live?' live':''}">${s.live?'<i class="dot"></i>':''}${esc(s.clk?g.gameTimeDisplay:s.txt)}${dateLine}${S.preds[g.id]?`<span class="pk">${ic('target')} ${esc(S.preds[g.id].h)}-${esc(S.preds[g.id].a)}</span>`:''}${plTag(g)}</div>
   <div><div class="tm${h.isWinner?' w':''}"><img src="${logo(h,40)}" alt="" loading="lazy"><span>${esc(h.name)}</span></div><div class="tm${a.isWinner?' w':''}"><img src="${logo(a,40)}" alt="" loading="lazy"><span>${esc(a.name)}</span></div></div>
   <div class="sc n${s.live?' live':''}">${wsp?`<span class="wsp" title="${esc(t('watchingNow'))}">${ic('tv')}</span>`:''}<span>${showSc?esc(sc(h.score)):''}${showSc&&hasPens(g)?`<small class="pen">(${esc(sc(penSc(g)[0]))})</small>`:''}</span><span>${showSc?esc(sc(a.score)):''}${showSc&&hasPens(g)?`<small class="pen">(${esc(sc(penSc(g)[1]))})</small>`:''}</span></div></a>`;
 }
@@ -1201,7 +1212,7 @@ function drawGame(){
    <a class="cmp" href="#league-${+comp.id}"><img src="${img('Competitions',comp.id,comp.imageVersion,32)}" alt="">${esc(g.competitionDisplayName)}${g.roundNum?' · '+esc(g.roundName||'')+' '+esc(g.roundNum):''}</a>
    <div class="vs"><a href="#team-${+h.id}"><img src="${logo(h,112)}" alt="">${esc(h.name)}</a>
    <div>${hasSc?`<div class="big n${bump?' bump':''}">${esc(scoreStr)}</div>`:`<div class="big n" style="font-size:30px">${esc(fmtTime(g.startTime))}</div>`}
-   <div class="stt${s.live?' live':''}">${s.live?'<i class="dot"></i>':''}${esc(g.statusGroup===2?fmtDate(g.startTime):(s.live&&s.txt!==g.statusText?s.txt+' · '+g.statusText:g.statusText))}</div></div>
+   <div class="stt${s.live?' live':''}"${s.clk?` data-clk="${+s.clk}"`:''}>${s.live?'<i class="dot"></i>':''}${esc(g.statusGroup===2?fmtDate(g.startTime):(s.live&&s.txt!==g.statusText?s.txt+' · '+g.statusText:g.statusText))}</div></div>
    <a href="#team-${+a.id}"><img src="${logo(a,112)}" alt="">${esc(a.name)}</a></div>
    ${hasPens(g)?`<div class="penl">${ic('target')} ${esc(pensLine(g))}</div>`:''}
    ${qs.length?`<div class="qline">${qs.map(q=>`<span>${esc(q.shortName)} ${esc(scr(sc(q.homeCompetitorScore),sc(q.awayCompetitorScore)))}</span>`).join('')}</div>`:''}
@@ -1212,7 +1223,7 @@ function drawGame(){
     const he=document.querySelector('.hero');if(he)he.outerHTML=heroStr;
     const tb=$('gtabs');if(tb){tb.outerHTML=tabsHTML;bindTabs()}
     const pe=document.querySelector('.pred');if(pe){pe.outerHTML=predHTML(g);bindPred(app,[g])}
-    if(CT)courtUpdate(g);else{const ev=$('lvev');if(ev)ev.innerHTML=liveEvents(g);const ls=$('lvst');if(ls)ls.textContent=s.txt||''}
+    if(CT)courtUpdate(g);else{const ev=$('lvev');if(ev)ev.innerHTML=liveEvents(g);const ls=$('lvst');if(ls){ls.textContent=s.txt||'';if(s.clk)ls.dataset.clk=s.clk;else delete ls.dataset.clk}}
     $('livepane').hidden=gameTab!=='live';$('tabpane').hidden=gameTab==='live';
     if(gameTab!=='live')renderTab($('tabpane'),g,st,qs);
     return;
@@ -1253,7 +1264,7 @@ function liveInto(el,g,L){
   const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
   const lurl=L.widgetUrl.replace(/([?&]lang=)\d+/,'$1'+(S.lang==='he'?2:1));
   const M=momW(g),murl=M?M.widgetUrl.replace(/([?&]them=)\w+/,'$1'+(dark?'dark':'light')):null;
-  el.innerHTML=`<div class="lvbox" id="lmtbox"><div class="lvbar"><span class="lvtag"><i class="dot"></i>${esc(t('live'))}</span><span id="lvst" class="lvs">${esc(status(g).txt||'')}</span><a class="lvo" href="${esc(lurl)}" target="_blank" rel="noopener" aria-label="${esc(t('openBrowser'))}">${ic('eye')}</a><button type="button" class="ib lvx" id="lmtx" aria-label="${esc(t('expand'))}">${ic('expand')}</button></div>
+  el.innerHTML=`<div class="lvbox" id="lmtbox"><div class="lvbar"><span class="lvtag"><i class="dot"></i>${esc(t('live'))}</span><span id="lvst" class="lvs"${status(g).clk?` data-clk="${+g.id}"`:''}>${esc(status(g).txt||'')}</span><a class="lvo" href="${esc(lurl)}" target="_blank" rel="noopener" aria-label="${esc(t('openBrowser'))}">${ic('eye')}</a><button type="button" class="ib lvx" id="lmtx" aria-label="${esc(t('expand'))}">${ic('expand')}</button></div>
    <div class="lvframe" style="aspect-ratio:${+L.widgetRatio||1.78}"><iframe id="lmt" src="${esc(lurl)}" title="${esc(t('liveT'))}" allow="autoplay; fullscreen" loading="eager"></iframe><div class="lmtwait" id="lmtwait"><div class="lspin"></div><span>${esc(t('trackerLoading'))}</span></div></div></div>
    ${murl?`<div class="card mom"><h3>${ic('bolt','a')} ${esc(t('momentum'))}</h3><iframe class="momf" src="${esc(murl)}" title="${esc(t('momentum'))}" style="aspect-ratio:${+M.widgetRatio||4.6}" loading="eager"></iframe></div>`:''}
    <div id="lvev">${liveEvents(g)}</div>`;
@@ -1347,7 +1358,7 @@ function courtInto(el,g,L){
   const h=g.homeCompetitor,a=g.awayCompetitor;const mode=S.lvMode==='tracker'&&L?'tracker':'court';
   const M=momW(g);const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
   const murl=M?M.widgetUrl.replace(/([?&]them=)\w+/,'$1'+(dark?'dark':'light')):null;
-  el.innerHTML=`<div class="lvbox ctb" id="lmtbox"><div class="lvbar"><span class="lvtag"><i class="dot"></i>${esc(t('live'))}</span><span id="lvst" class="lvs">${esc(status(g).txt||'')}</span>${L?`<div class="lvm"><button type="button" data-m="court" class="${mode==='court'?'on':''}">${esc(t('courtT'))}</button><button type="button" data-m="tracker" class="${mode==='tracker'?'on':''}">${esc(t('trackerT'))}</button></div>`:''}<button type="button" class="ib lvx" id="lmtx" aria-label="${esc(t('expand'))}">${ic('expand')}</button></div>
+  el.innerHTML=`<div class="lvbox ctb" id="lmtbox"><div class="lvbar"><span class="lvtag"><i class="dot"></i>${esc(t('live'))}</span><span id="lvst" class="lvs"${status(g).clk?` data-clk="${+g.id}"`:''}>${esc(status(g).txt||'')}</span>${L?`<div class="lvm"><button type="button" data-m="court" class="${mode==='court'?'on':''}">${esc(t('courtT'))}</button><button type="button" data-m="tracker" class="${mode==='tracker'?'on':''}">${esc(t('trackerT'))}</button></div>`:''}<button type="button" class="ib lvx" id="lmtx" aria-label="${esc(t('expand'))}">${ic('expand')}</button></div>
    <div id="ctview">${mode==='court'?`<div class="ctcourt" id="ctcourt"></div>`:''}</div>
    <div class="ctlast" id="ctlast"></div>
    <div class="ctleg"><span><i class="lm"></i>${esc(t('madeW'))}</span><span><i class="lx">${ic('x')}</i>${esc(t('missW'))}</span></div></div>
@@ -1365,7 +1376,7 @@ function courtInto(el,g,L){
   $('ctq').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;ctQ=b.dataset.q;courtDraw(viewData.g)};
   courtDraw(g);pbpLoad(g);
 }
-function courtUpdate(g){const ls=$('lvst');if(ls)ls.textContent=status(g).txt||'';const ev=$('lvev');if(ev)ev.innerHTML=liveEvents(g);if($('ctcourt')||$('pbp'))courtDraw(g);pbpLoad(g)}
+function courtUpdate(g){const ls=$('lvst');if(ls){const s=status(g);ls.textContent=s.txt||'';if(s.clk)ls.dataset.clk=s.clk;else delete ls.dataset.clk}const ev=$('lvev');if(ev)ev.innerHTML=liveEvents(g);if($('ctcourt')||$('pbp'))courtDraw(g);pbpLoad(g)}
 function trackerInto(box,L){
   const lurl=L.widgetUrl.replace(/([?&]lang=)\d+/,'$1'+(S.lang==='he'?2:1));
   box.innerHTML=`<div class="lvframe" style="aspect-ratio:${+L.widgetRatio||1.78}"><iframe id="lmt" src="${esc(lurl)}" title="${esc(t('liveT'))}" allow="autoplay; fullscreen"></iframe><div class="lmtwait" id="lmtwait"><div class="lspin"></div><span>${esc(t('trackerLoading'))}</span></div></div>`;
