@@ -842,7 +842,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=64;
+const VERSION=65;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -990,7 +990,7 @@ const ddmmyyyy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1)
 const sc=v=>v==null||v<0?'':String(v);
 function status(g){
   if(g.statusGroup===3&&g.sportId===2){const m=g.gameTimeDisplay||'',q=g.shortStatusText||g.statusText||'';const brk=/half|break|ht|מחצית|הפסקה/i.test(q+' '+(g.statusText||''));return{live:true,txt:m&&q&&!brk&&!q.includes(m)?`${q} · ${m}`:(q||m)}}
-  if(g.statusGroup===3){const m=g.gameTimeDisplay||'';return{live:true,txt:(m&&g.gameTimeAndStatusDisplayType!==0&&!/half|quarter|break/i.test(g.shortStatusText||'')?m:'')||g.shortStatusText||g.statusText}}
+  if(g.statusGroup===3){const m=g.gameTimeDisplay||'',q=g.shortStatusText||'';const brk=/half.?time|^ht$|break|interval|end of|penalt|מחצית|הפסקה|סיום|פנדל/i.test(q+' '+(g.statusText||''))&&!/^(1st|2nd|first|second)\s*half$/i.test(q.trim());return{live:true,txt:(m&&g.gameTimeAndStatusDisplayType!==0&&!brk?m:'')||q||g.statusText}}
   if(g.statusGroup===4)return{txt:g.shortStatusText||g.statusText};
   if(g.statusGroup===2)return{txt:fmtTime(g.startTime)};
   return{txt:g.shortStatusText||g.statusText||''};
