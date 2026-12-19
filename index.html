@@ -841,7 +841,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=62;
+const VERSION=63;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1662,9 +1662,9 @@ function insights(g){
     for(const {p,m} of myPs){const gl=goals.filter(e=>e.playerId===m.id&&!isOwnGoal(e)).length,as=goals.filter(e=>(e.extraPlayers||[]).includes(m.id)).length;
       const lm=lms.find(x=>x.id===m.id);const sub=ev.some(e=>e.eventType?.id===1000&&e.playerId===m.id);const played=!lm||lm.status===1||sub;const club=m.competitorId===h.id?h:a;
       players.push({p,club,dnp:!played,stats:played?[[gl,t('goalsW')],[as,t('ciAst')],[lm&&lm.ranking>0?lm.ranking.toFixed(1):'–',t('ciRating')]]:[]})}
-    const scorers=goals.map(e=>({e,n:mm.get(e.playerId)?.shortName||mm.get(e.playerId)?.name||''})).filter(x=>x.n);
+    const scorers=goals.map(e=>({e,n:mm.get(e.playerId)?.name||mm.get(e.playerId)?.shortName||''})).filter(x=>x.n);
     if(scorers.length)pts.push({ic:'ball',t:`${t('ciGoals')}: ${scorers.slice(0,5).map(x=>`${x.n} ${x.e.gameTimeDisplay||''}`.trim()).join(', ')}${scorers.length>5?' …':''}`});
-    const reds=ev.filter(e=>e.eventType?.id===3);if(reds.length)pts.push({ic:'flag',cls:'bad',t:`${t('ciRed')}: ${reds.map(e=>mm.get(e.playerId)?.shortName||mm.get(e.playerId)?.name||'').join(', ')}`});
+    const reds=ev.filter(e=>e.eventType?.id===3);if(reds.length)pts.push({ic:'flag',cls:'bad',t:`${t('ciRed')}: ${reds.map(e=>mm.get(e.playerId)?.name||mm.get(e.playerId)?.shortName||'').join(', ')}`});
     const best=lms.filter(x=>x.ranking>0).sort((x,y)=>y.ranking-x.ranking)[0];
     if(best){const bp=mm.get(best.id);if(bp&&!myPs.some(x=>x.m.id===best.id))pts.push({ic:'medal',t:t('ciBest').replace('{p}',bp.shortName||bp.name).replace('{r}',best.ranking.toFixed(1))})}
     const st=(g.statistics||[]);const pos=st.find(x=>x.id===10)||st.find(x=>/possession|החזקה/i.test(x.name||''));
@@ -1877,7 +1877,7 @@ function pensLine(g){
 function shootoutHTML(g){
   const kicks=(g.events||[]).filter(e=>e.stageId===PEN_STAGE&&(e.eventType?.id===1||e.eventType?.id===6||/miss|saved/i.test(e.eventType?.name||'')));
   if(!kicks.length&&!hasPens(g))return '';
-  const mm=memMap(g),nm=id=>mm.get(id)?.shortName||mm.get(id)?.name||'';
+  const mm=memMap(g),nm=id=>mm.get(id)?.name||mm.get(id)?.shortName||'';
   const h=g.homeCompetitor,a=g.awayCompetitor;const side=c=>kicks.filter(e=>e.competitorId===c.id);
   const ok=e=>e.eventType?.id===1;
   const P=penSc(g)||[0,0];const done=g.statusGroup===4;const w=done?(P[0]>P[1]?h:P[1]>P[0]?a:null):null;
@@ -1888,7 +1888,7 @@ function shootoutHTML(g){
 }
 function evHTML(g){
   const so=shootoutHTML(g);const ev=(g.events||[]).filter(e=>e.stageId!==PEN_STAGE);if(!ev.length)return so||`<div class="card muted">${esc(t('noEvents'))}</div>`;
-  const mm=memMap(g),nm=id=>mm.get(id)?.shortName||mm.get(id)?.name||'';
+  const mm=memMap(g),nm=id=>mm.get(id)?.name||mm.get(id)?.shortName||'';
   let out='',lastStage=null;const stages={};for(const s of g.stages||[])stages[s.id]=s;
   for(const e of ev){
     if(e.stageId!==lastStage&&lastStage!==null&&stages[lastStage]){const s=stages[lastStage];out+=`<div class="stage">${esc(s.shortName||s.name)} ${esc(scr(sc(s.homeCompetitorScore),sc(s.awayCompetitorScore)))}</div>`}
@@ -1900,7 +1900,7 @@ function evHTML(g){
     else if(/yellow/i.test(n))icn='<i class="ic y"></i>';
     else if(/red/i.test(n))icn='<i class="ic r"></i>';
     else if(/sub/i.test(n)){icn='<span style="color:var(--acc)">▲</span> ';sub=ex.length?'▼ '+esc(ex.join(', ')):''}
-    else{main=esc(e.eventType?.name||n)+(main?' · '+main:'')}
+    else{const tid=e.eventType?.id;const lbl=S.lang==='he'?({6:'החמצת פנדל',11:'שער שנפסל',12:'פגיעה במסגרת'}[tid]||e.eventType?.name||n):({6:'Penalty miss',11:'Disallowed goal',12:'Woodwork'}[tid]||e.eventType?.name||n);main=esc(lbl)+(main?' · '+main:'')}
     if(isPlayer(mm.get(e.playerId)?.athleteId))main=ic('star','y')+' '+main;
     const cell=`${icn}${main}${sub?`<small>${sub}</small>`:''}`;
     out+=`<div class="ev"><div class="a">${home?cell:''}</div><div class="t">${esc(e.gameTimeDisplay||'')}</div><div>${home?'':cell}</div></div>`;
