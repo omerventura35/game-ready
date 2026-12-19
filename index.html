@@ -842,7 +842,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=67;
+const VERSION=68;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1911,7 +1911,7 @@ function evHTML(g){
     lastStage=e.stageId;
     const n=evN(e),home=e.competitorId===g.homeCompetitor.id;
     let icn='',main=esc(nm(e.playerId)),sub='';const ex=(e.extraPlayers||[]).map(nm).filter(Boolean);
-    if(/goal/i.test(n)){icn=ic('ball')+' ';sub=ex.length?esc(ex.join(', ')):(e.eventType.subTypeName&&e.eventType.subTypeId!==1?esc(e.eventType.subTypeName):'')}
+    if(/goal|touchdown|safety|extra point|conversion|טאצ'דאון|שער שדה/i.test(n)){icn=(sportIc(g.sportId)||ic('ball'))+' ';sub=ex.length?esc(ex.join(', ')):(e.eventType.subTypeName&&e.eventType.subTypeId!==1?esc(e.eventType.subTypeName):'')}
     else if(/yellow/i.test(n)&&/red|second/i.test(n))icn='<i class="ic y"></i><i class="ic r"></i>';
     else if(/yellow/i.test(n))icn='<i class="ic y"></i>';
     else if(/red/i.test(n))icn='<i class="ic r"></i>';
