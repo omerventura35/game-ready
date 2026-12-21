@@ -80,6 +80,19 @@ img{display:block}
 .simstr>div.me{background:var(--hl);border-radius:8px}.simstr img{width:22px;height:22px;object-fit:contain}.simstr .pn{text-align:center;color:var(--mute);font-weight:600}.simstr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .simstr .bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden}.simstr .bar i{display:block;height:100%;background:var(--acc);border-radius:3px}.simstr .v{text-align:end;font-size:15px}
 .simone>div{display:grid;grid-template-columns:28px 24px minmax(0,1fr) auto 34px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}.simone>div.me{background:var(--hl);border-radius:8px;font-weight:700}
+.sim4{grid-template-columns:repeat(4,minmax(0,1fr))}.sim4 b{font-size:22px!important}
+.simpls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px}.simpls h4{margin:4px 0 4px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px}
+.simpl{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line);min-width:0}.simpl img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--card2);flex:none}.simpl div{flex:1;min-width:0}.simpl b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.simpl small{font-size:11px;color:var(--mute)}.simpl .n{font-size:20px;flex:none}
+.simboot>a,.simboot .hd{display:grid;grid-template-columns:34px minmax(0,1fr) 34px 34px 46px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.simboot .hd{border:0;padding:0 0 2px}.simboot .hd small{font-size:10.5px;color:var(--mute);text-align:center}
+.simboot img.ph{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--card2)}.simboot b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.simboot small{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:4px}.simboot small img{width:14px;height:14px}
+.simboot .n{text-align:center;font-size:17px}.simboot span.n{color:var(--mute)}.simboot .pc{color:var(--acc)}
+.simlab h3{display:flex;align-items:center;gap:8px}.simlab.on{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.labbadge{margin-inline-start:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--acc);color:#04130b}
+.labrow{display:flex;align-items:center;gap:10px;padding:6px 0}.labrow label{flex:0 0 42%;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:6px}.labrow label b{color:var(--acc)}.labrow input[type=range]{flex:1;accent-color:var(--acc);min-height:32px}
+.labrow.pts{justify-content:space-between}.labrow .stp{display:flex;align-items:center;gap:10px}.labrow .stp button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}.labrow .stp b{min-width:34px;text-align:center;font-size:20px}
+.labbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.labbtns .pill{display:inline-flex;align-items:center;gap:5px}
+.labchgs{margin:4px 0 8px}.labchg{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.labchg img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}.labchg span{flex:1;min-width:0}.labchg.out span{color:#ff6b6b}.labchg button{width:32px;height:32px;display:grid;place-items:center;color:var(--mute)}
+.labpick{display:block;margin:0 0 10px}.labpick small{display:block;color:var(--mute);font-size:11.5px;font-weight:600}.labpick select{width:100%;font:600 15px Heebo,sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:40px}
+.labpls{display:flex;flex-direction:column}.labpl{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line);text-align:start;width:100%}.labpl img.ph{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--card2);flex:none}.labpl div{flex:1;min-width:0}.labpl b{display:block;font-size:14px}.labpl small{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.labpl small img{width:14px;height:14px}.labpl>svg{color:var(--acc)}
 .simsplit{display:flex;gap:10px;align-items:flex-start}.simsplit b{display:block;font-size:13.5px}.simsplit small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.4}
 .simone img{width:22px;height:22px;object-fit:contain}.simone .pn{text-align:center;padding-inline-start:3px}.simone span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.simone small{color:var(--mute);font-size:12px}.simone .n{text-align:end;font-size:17px}
 </style>
@@ -871,7 +884,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=70;
+const VERSION=71;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -2588,21 +2601,22 @@ async function simLoad(id){
   const comp=[...(sd.competitions||[]),...chunks.flatMap(c=>c.competitions||[])].find(x=>x.id===+id)||S.comps.find(x=>x.id===+id)||{id:+id,name:''};
   return SIM.cache[id]={t:Date.now(),st,games:gs,comp,base:null,model:null};
 }
-function simModel(d){
+function simModel(d,lab){
   const st=d.st,rows=st.rows,bb=rows[0].competitor.sportId===2,K=6,HF=1.12,HCA=2.6,SIG=12.5;
   const idx=new Map();
   const T_=rows.map((r,i)=>{idx.set(r.competitor.id,i);return {i,c:r.competitor,gp:+r.gamePlayed||0,pts:bb?(+r.gamesWon||0):(+r.points||0),gf:+r.for||0,ga:+r.against||0,pos:+r.position||i+1,grp:r.groupNum||0}});
   const tgp=T_.reduce((s,x)=>s+x.gp,0),mu=tgp?T_.reduce((s,x)=>s+x.gf,0)/tgp:(bb?110:1.35);
-  for(const x of T_){if(bb){x.r=x.gp?(x.gf-x.ga)/x.gp*x.gp/(x.gp+K):0;x.str=x.r}
-    else{x.att=(x.gf+K*mu)/(x.gp+K)/mu;x.def=(x.ga+K*mu)/(x.gp+K)/mu;const [w,dd]=ftProbs(mu*x.att,mu*x.def);x.str=3*w+dd}}
+  for(const x of T_){if(bb)x.r=x.gp?(x.gf-x.ga)/x.gp*x.gp/(x.gp+K):0;else{x.att=(x.gf+K*mu)/(x.gp+K)/mu;x.def=(x.ga+K*mu)/(x.gp+K)/mu}}
+  if(lab)labApply(lab,T_,idx,bb,mu);
+  for(const x of T_){if(bb)x.str=x.r;else{const [w,dd]=ftProbs(mu*x.att,mu*x.def);x.str=3*w+dd}}
   const G=[];
   for(const g of d.games){const h=idx.get(g.homeCompetitor.id),a=idx.get(g.awayCompetitor.id);if(h==null||a==null)continue;
     const o={id:g.id,h,a,g};
     if(bb){o.p=ncdf((T_[h].r-T_[a].r+HCA)/SIG);o.pr=[o.p,0,1-o.p]}
-    else{const lh=mu*T_[h].att*T_[a].def*HF,la=mu*T_[a].att*T_[h].def/HF;o.eh=Math.exp(-lh);o.ea=Math.exp(-la);o.pr=ftProbs(lh,la)}
+    else{const lh=mu*T_[h].att*T_[a].def*HF,la=mu*T_[a].att*T_[h].def/HF;o.lh=lh;o.la=la;o.eh=Math.exp(-lh);o.ea=Math.exp(-la);o.pr=ftProbs(lh,la)}
     G.push(o)}
-  for(const x of T_){x.left=0;x.opp=0;x.xg=0}
-  for(const o of G){const H=T_[o.h],A=T_[o.a];H.left++;A.left++;H.opp+=A.str;A.opp+=H.str;
+  for(const x of T_){x.left=0;x.opp=0;x.xg=0;x.egf=0}
+  for(const o of G){const H=T_[o.h],A=T_[o.a];H.left++;A.left++;H.opp+=A.str;A.opp+=H.str;if(!bb){H.egf+=o.lh;A.egf+=o.la}
     H.xg+=bb?o.pr[0]:3*o.pr[0]+o.pr[1];A.xg+=bb?o.pr[2]:3*o.pr[2]+o.pr[1]}
   for(const x of T_)x.sos=x.left?x.opp/x.left:null;
   const ss=T_.filter(x=>x.sos!=null).map(x=>x.sos).sort((a,b)=>a-b),q=f=>ss[Math.min(ss.length-1,Math.floor(ss.length*f))];
@@ -2625,6 +2639,7 @@ function simModel(d){
       const eH=new Float64Array(n*n),eA=new Float64Array(n*n),HF=1.12;
       for(let h=0;h<n;h++)for(let a=0;a<n;a++){if(h===a)continue;eH[h*n+a]=Math.exp(-mu*T_[h].att*T_[a].def*HF);eA[h*n+a]=Math.exp(-mu*T_[a].att*T_[h].def/HF)}
       out.split={K,rr:cfg.rr,eH,eA,names:[cr.name,rr?.name||'']};
+      for(const x of T_)x.egf+=mu*x.att*((g0.ids.indexOf(x.i)<K?(K-1)*cfg.rr[0]:(n-K-1)*cfg.rr[1]));
     }
   }
   return out;
@@ -2677,16 +2692,18 @@ async function simView(el){
 }
 function simN(m){return m.bb?(m.G.length>500?4000:6000):10000}
 function simDraw(box,id,d){
-  const m=d.model,N=simN(m),locks=SIM.locks[id]||(SIM.locks[id]={});
-  if(!d.base||d.base.seed!==SIM.seed){d.base=simRun(m,N,{},SIM.seed);d.base.seed=SIM.seed}
-  const hasL=Object.keys(locks).length,R=hasL?simRun(m,N,locks,SIM.seed):d.base,B=d.base;
+  const lab=SIM.lab[id],lon=labOn(lab);
+  if(lon){const key=JSON.stringify(lab);if(d.lkey!==key){d.lmodel=simModel(d,lab);d.lkey=key}}
+  const m=lon?d.lmodel:d.model,N=simN(m),locks=SIM.locks[id]||(SIM.locks[id]={});
+  if(!d.base||d.base.seed!==SIM.seed){d.base=simRun(d.model,N,{},SIM.seed);d.base.seed=SIM.seed}
+  const hasL=Object.keys(locks).length,chg=hasL||lon,R=chg?simRun(m,N,locks,SIM.seed):d.base,B=d.base;
   const unit=m.bb?t('simWins'):t('simPts');
   S.simTeam=S.simTeam||{};let tid=S.simTeam[id];
   if(!m.T.some(x=>x.c.id===tid))tid=(m.T.find(x=>isMineTeam(x.c.id))||m.T[0]).c.id;
   const ti=m.T.findIndex(x=>x.c.id===tid),me=m.T[ti],r=R.T[ti],rb=B.T[ti];
   const gi=m.groups.findIndex(g=>g.ids.includes(ti)),grp=m.groups[gi],sz=grp.ids.length;
   const dcol=dn=>m.dests.get(dn)?.color||'var(--acc)',dname=dn=>m.dests.get(dn)?.name||'';
-  const delta=(a,b)=>{if(!hasL)return '';const x=Math.round((a-b)*100);return x?`<em class="${x>0?'up':'dn'}">${x>0?'+':''}${x}</em>`:''};
+  const delta=(a,b)=>{if(!chg)return '';const x=Math.round((a-b)*100);return x?`<em class="${x>0?'up':'dn'}">${x>0?'+':''}${x}</em>`:''};
   const zoneChips=[[t(m.bb?'simFirst':'simTitle'),r.first,rb.first,'#f5b301'],...grp.zones.filter(z=>!(z.a===0&&z.b===0)).map(z=>[dname(z.d),r.zone[z.d],rb.zone[z.d],dcol(z.d)])];
   const posAt=p=>grp.destAt[p];
   const mx=Math.max(...r.dist);
@@ -2713,13 +2730,16 @@ function simDraw(box,id,d){
     <div class="simsel"><img src="${logo(me.c,64)}" alt=""><label><small>${esc(t('simPick'))}</small><select id="simtsel">${m.T.slice().sort((a,b)=>a.pos-b.pos||a.grp-b.grp).map(x=>`<option value="${+x.c.id}"${x.c.id===tid?' selected':''}>${esc(x.c.name)}</option>`).join('')}</select></label></div>
     <div class="simkp"><div><small>${esc(t('simNow'))}</small><b class="n">${esc(me.pts)}</b><span>${esc(unit)} · #${esc(me.pos)}</span></div><div><small>${esc(t('simProj'))}</small><b class="n">${Math.round(r.xp)}</b><span>${esc(r.lo)}–${esc(r.hi)} ${esc(unit)}</span></div><div><small>${esc(t('simLikely'))}</small><b class="n">${r.ml+1}</b><span>${esc(t('simBest'))} ${r.best+1} · ${esc(t('simWorst'))} ${r.worst+1}</span></div></div>
     <div class="simz">${zoneChips.map(([l,v,vb,c])=>`<div><i style="background:${c}"></i><b class="n">${pctS(v)}${v>0?'<small>%</small>':''}${delta(v,vb)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+    ${lon?`<p class="note" style="margin:6px 2px 0">${ic('palette','a')} ${esc(t('simLabOn'))} · ${esc(t('simVsBase'))}</p>`:''}
     <div class="sec"><h2>${esc(t('simFinish'))}</h2></div>
     <div class="pdist" style="--n:${sz}">${r.dist.map((v,p)=>`<div class="${p===r.ml?'ml':''}" title="${p+1}: ${pctS(v)}%"><i style="height:${mx?Math.max(v>0?3:0,v/mx*100):0}%;background:${posAt(p)?dcol(posAt(p)):'var(--mute)'}"></i><small>${p+1}</small></div>`).join('')}</div>
+    ${simProfHTML(m,ti,r)}<div id="simpl"><div class="sk" style="height:90px"></div></div>
     ${tg?`<div class="sec"><h2>${esc(t('simTargets'))}</h2></div>${tg}`:''}
     ${wi?`<div class="sec"><h2>${ic('target','a')} ${esc(t('simWhat'))}</h2>${hasL?`<button type="button" class="pill" id="simclr">${ic('x')} ${esc(t('simReset'))}</button>`:''}</div><p class="note" style="margin:-4px 2px 8px">${esc(t('simWhatHint'))}${hasL?` <b>${esc(t('simChg'))}</b>`:''}</p>${wi}`:''}
     ${m.G.length||m.split?`<div class="cdbar" style="justify-content:center;margin-top:12px"><button type="button" class="pill on" id="simroll">${ic('trophy')} ${esc(t('simRoll'))}</button></div>`:''}
   </div>
-  <div class="sec"><h2>${esc(t('simTable'))}</h2></div>${m.groups.map(rowsFor).join('')}
+  ${simLabHTML(id,m,ti)}
+  <div class="sec"><h2>${esc(t('simTable'))}</h2></div>${m.groups.map(rowsFor).join('')}<div id="simboot"></div>
   <div class="sec"><h2>${esc(t('simStr'))}</h2></div><div class="card"><div class="simstr">${pw.map((i,k)=>{const x=m.T[i];return `<div class="${i===ti?'me':''}" data-st="${+x.c.id}"><b class="pn">${k+1}</b><img src="${logo(x.c,32)}" alt="" loading="lazy"><span class="nm">${esc(x.c.shortName||x.c.name)}</span><span class="bar"><i style="width:${Math.max(4,barW(x.str))}%"></i></span><b class="n v">${m.bb?(x.str>0?'+':'')+x.str.toFixed(1):x.str.toFixed(2)}</b><span class="sosb ${x.sosL}">${esc(x.sosL?t('sim'+x.sosL[0].toUpperCase()+x.sosL.slice(1)):'–')}</span></div>`}).join('')}</div><p class="note src">${esc(m.bb?t('simVsAvgB'):tf('simVsAvg',{u:t('simPts')}))} · ${esc(t('simSched'))}: ${esc(t('simHard'))} / ${esc(t('simMid'))} / ${esc(t('simEasy'))}</p></div>
   ${!m.split&&m.G.length&&d.st&&m.T.some(x=>x.gp+x.left<Math.max(...m.T.map(y=>y.gp+y.left)))||/israel|ligat|ליגת/i.test(d.comp?.name||'')?`<p class="note">${esc(t('simSplit'))}</p>`:''}
   <p class="note">${esc(t('simHow'))}</p>`;
@@ -2730,7 +2750,128 @@ function simDraw(box,id,d){
   if($('simclr'))$('simclr').onclick=()=>{SIM.locks[id]={};simLater(box,id,d)};
   $('simre').onclick=()=>{SIM.seed=(Math.random()*2**31)|0;simLater(box,id,d)};
   if($('simroll'))$('simroll').onclick=()=>simRoll(m,id,ti,locks);
+  bindLab(box,id,d,m,ti);simPlayersInto($('simpl'),id,m,ti);simBootInto($('simboot'),id,m);
 }
+/* ---------- simulator: team profile, player projections, scenario lab ---------- */
+Object.assign(T.en,{simProf:'Team profile',simPowerRk:'Power rank',simAtt:'Attack',simDef:'Defence',simGpg:'goals/game',simCpg:'conceded/game',simOff:'Offense',simDfn:'Defense',simNet:'Net',simPpg:'pts/game',simTopSc:'Projected top scorers',simTopAs:'Projected top assisters',simTopPts:'Top scorers',simTopAst:'Top playmakers',simNowP:'now {v}',simBoot:'Golden Boot race',simPlay:'Assists race',simWinP:'Win %',simProjS:'Proj.',simLab:'Scenario lab',simLabOn:'Lab on',simLabHint:'Change {t}\'s strength, sign or rule out players, adjust points, and the whole season re-simulates.',simRating:'Rating',simPtsAdj:'Points adjustment',simSign:'Sign a player',simOutP:'Rule a player out',simLabReset:'Reset lab',simStars:'League stars',simPickTeam:'Browse a team',simSigned:'{p} joins {t}',simRuled:'{p} out for the season',simNoPl:'No player stats for this league yet.',simVsBase:'vs real data',simImpact:'impact',simFrom:'from {t}',simG:'goals',simA:'assists',simRaces:'Player races'});
+Object.assign(T.he,{simProf:'פרופיל קבוצה',simPowerRk:'דירוג כוח',simAtt:'התקפה',simDef:'הגנה',simGpg:'שערים למשחק',simCpg:'ספיגה למשחק',simOff:'התקפה',simDfn:'הגנה',simNet:'הפרש',simPpg:'נק׳ למשחק',simTopSc:'מלכי שערים צפויים',simTopAs:'מלכי בישולים צפויים',simTopPts:'קלעים מובילים',simTopAst:'מוסרים מובילים',simNowP:'עכשיו {v}',simBoot:'המרוץ למלך השערים',simPlay:'המרוץ למלך הבישולים',simWinP:'סיכוי',simProjS:'צפי',simLab:'מעבדת תרחישים',simLabOn:'מעבדה פעילה',simLabHint:'שנה את החוזק של {t}, החתם או השבת שחקנים, תקן נקודות, וכל העונה תדומה מחדש.',simRating:'דירוג',simPtsAdj:'תיקון נקודות',simSign:'החתם שחקן',simOutP:'השבת שחקן',simLabReset:'איפוס מעבדה',simStars:'כוכבי הליגה',simPickTeam:'בחר קבוצה',simSigned:'{p} עובר ל{t}',simRuled:'{p} מושבת לכל העונה',simNoPl:'אין עדיין נתוני שחקנים לליגה הזו.',simVsBase:'לעומת הנתונים האמיתיים',simImpact:'השפעה',simFrom:'מ{t}',simG:'שערים',simA:'בישולים',simRaces:'מרוצי שחקנים'});
+SIM.lab={};SIM.pl={};
+const labOf=id=>SIM.lab[id]||(SIM.lab[id]={adj:{},moves:[],out:[]});
+const labOn=l=>!!l&&(l.moves.length||l.out.length||Object.values(l.adj).some(a=>a.att||a.def||a.pts));
+function labApply(lab,T_,idx,bb,mu){
+  const at=id=>T_[idx.get(+id)];
+  for(const [tid,a] of Object.entries(lab.adj)){const x=at(tid);if(!x)continue;
+    if(bb)x.r+=a.att||0;else{x.att*=1+(a.att||0)/100;x.def*=1-(a.def||0)/100}x.pts+=a.pts||0}
+  const hit=(x,p,sgn)=>{if(!x)return;if(bb)x.r+=sgn*p.impR;else{x.att=Math.max(.25,x.att+sgn*p.impA/mu);x.def=sgn>0?x.def*p.impD:x.def/p.impD}};
+  for(const mv of lab.moves){hit(at(mv.to),mv.p,1);hit(at(mv.from),mv.p,-1)}
+  for(const o of lab.out)hit(at(o.team),o.p,-1);
+}
+/* player numbers from a 365 stats response (league or one team) */
+function plParse(d){const st=d.stats?.athletesStats;const tbs=Array.isArray(st)?st:st?.tables||[];const M=new Map();
+  for(const tb of tbs)for(const r of tb.rows||[]){const e=r.entity;if(!e)continue;const v=parseFloat(r.stats?.[0]?.value);if(!M.has(e.id))M.set(e.id,{e,g:0,xg:0,a:0,xa:0,rt:0,ppg:0,apg:0,rpg:0});const p=M.get(e.id);
+    const k=d._bb?{1:'ppg',2:'apg',3:'rpg'}[tb.id]:{1:'g',2:'xg',3:'a',4:'xa',7:'rt'}[tb.id];if(k&&!isNaN(v))p[k]=v}
+  return [...M.values()]}
+async function plLoad(comp,team,bb){const k=comp+':'+(team||0);if(SIM.pl[k])return SIM.pl[k];
+  const d=await api('stats/',team?{competitions:comp,competitors:team}:{competitions:comp});d._bb=bb;return SIM.pl[k]=plParse(d)}
+function plImpact(p,team,m){
+  if(m.bb){const v=p.ppg+1.2*p.apg+.5*p.rpg;return {impR:Math.max(-2,Math.min(7,.32*(v-13)))}}
+  const gp=Math.max(team?.gp||1,1),contrib=(.6*p.g+.4*p.xg+.6*(.6*p.a+.4*p.xa))/gp;
+  const defn=/back|keeper|goalkeeper|defen|בלם|שוער|מגן/i.test(p.e.positionName||'');
+  const impD=defn&&p.rt?Math.max(.85,Math.min(1,1-(p.rt-6.8)*.1)):1;
+  return {impA:.5*contrib,impD}}
+function plProj(p,x){const gf=Math.max(p._gf||x.gf,1);const sg=(.6*p.g+.4*(p.xg||p.g))/gf,sa=(.6*p.a+.4*(p.xa||p.a))/gf;return {g:p.g+sg*x.egf,a:p.a+sa*x.egf,sg,sa}}
+async function simPlayersInto(el,id,m,ti){
+  const x=m.T[ti];
+  try{const ps=(await plLoad(id,x.c.id,m.bb)).filter(p=>p.e.competitorId===x.c.id||!p.e.competitorId);if(!el.isConnected)return;
+    const lab=SIM.lab[id];const gone=new Set([...(lab?.out||[]).map(o=>o.p.e.id),...(lab?.moves||[]).filter(v=>v.from===x.c.id).map(v=>v.p.e.id)]);
+    const ins=(lab?.moves||[]).filter(v=>v.to===x.c.id).map(v=>v.p);
+    const all=[...ps.filter(p=>!gone.has(p.e.id)),...ins];
+    if(!all.length){el.innerHTML=`<p class="note">${esc(t('simNoPl'))}</p>`;return}
+    const row=(p,v,sub)=>`<a class="simpl" href="#player-${+p.e.id}"><img class="ph" src="${img('Athletes',p.e.id,p.e.imageVersion,64)}" alt="" loading="lazy"><div><b>${esc(p.e.shortName||p.e.name)}</b><small>${esc(sub)}</small></div><b class="n">${esc(v)}</b></a>`;
+    let html='';
+    if(m.bb){const top=(k)=>all.filter(p=>p[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,3);
+      html=`<div class="simpls"><div><h4>${esc(t('simTopPts'))}</h4>${top('ppg').map(p=>row(p,p.ppg.toFixed(1),'PPG')).join('')||'–'}</div><div><h4>${esc(t('simTopAst'))}</h4>${top('apg').map(p=>row(p,p.apg.toFixed(1),'APG')).join('')||'–'}</div></div>`}
+    else{const pr=all.map(p=>({p,...plProj(p,x)}));
+      const sc=pr.filter(q=>q.g>0).sort((a,b)=>b.g-a.g).slice(0,3),as=pr.filter(q=>q.a>0).sort((a,b)=>b.a-a.a).slice(0,3);
+      html=`<div class="simpls"><div><h4>${ic('ball')} ${esc(t('simTopSc'))}</h4>${sc.map(q=>row(q.p,Math.round(q.g),tf('simNowP',{v:q.p.g}))).join('')||'–'}</div><div><h4>${esc(t('simTopAs'))}</h4>${as.map(q=>row(q.p,Math.round(q.a),tf('simNowP',{v:q.p.a}))).join('')||'–'}</div></div>`}
+    el.innerHTML=html;
+  }catch(e){el.innerHTML=''}
+}
+let bootTab=0;
+async function simBootInto(el,id,m){
+  if(m.bb){el.remove();return}
+  try{const ps=await plLoad(id,0,false);if(!el.isConnected)return;
+    const byTeam=new Map(m.T.map(x=>[x.c.id,x]));const lab=SIM.lab[id]||{moves:[],out:[]};
+    const draw=()=>{const k=bootTab?'a':'g';
+      const cand=ps.filter(p=>p[k]>0&&!lab.out.some(o=>o.p.e.id===p.e.id)).map(p=>{const mv=lab.moves.find(v=>v.p.e.id===p.e.id);const x=byTeam.get(mv?mv.to:p.e.competitorId);if(!x)return null;
+        const pr=plProj(mv?mv.p:p,x);return {p,x,now:p[k],lam:(k==='g'?pr.sg:pr.sa)*x.egf}}).filter(Boolean);
+      if(!cand.length){el.innerHTML='';return}
+      const N=4000,rnd=mulberry(SIM.seed+7),win=new Float64Array(cand.length);
+      for(let s=0;s<N;s++){let best=-1,ties=[];for(let i=0;i<cand.length;i++){const c=cand[i],e=Math.exp(-c.lam);let n=0,q=rnd();while(q>e){n++;q*=rnd()}const v=c.now+n;if(v>best){best=v;ties=[i]}else if(v===best)ties.push(i)}for(const i of ties)win[i]+=1/ties.length}
+      const rows=cand.map((c,i)=>({...c,w:win[i]/N,proj:c.now+c.lam})).sort((a,b)=>b.w-a.w||b.proj-a.proj).slice(0,8);
+      el.innerHTML=`<div class="sec"><h2>${ic('ball')} ${esc(t('simRaces'))}</h2></div><div class="card"><div class="chips" style="margin-bottom:6px"><button type="button" class="pill${bootTab?'':' on'}" data-bt="0">${esc(t('simBoot'))}</button><button type="button" class="pill${bootTab?' on':''}" data-bt="1">${esc(t('simPlay'))}</button></div>
+        <div class="simboot"><div class="hd"><span></span><span></span><small>${esc(t('simNow'))}</small><small>${esc(t('simProjS'))}</small><small>${esc(t('simWinP'))}</small></div>${rows.map(c=>`<a href="#player-${+c.p.e.id}"><img class="ph" src="${img('Athletes',c.p.e.id,c.p.e.imageVersion,64)}" alt="" loading="lazy"><div><b>${esc(c.p.e.shortName||c.p.e.name)}</b><small><img src="${logo(c.x.c,24)}" alt="">${esc(c.x.c.shortName||c.x.c.name)}</small></div><span class="n">${esc(c.now)}</span><b class="n">${Math.round(c.proj)}</b><b class="n pc">${pctS(c.w)}%</b></a>`).join('')}</div></div>`;
+      el.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{bootTab=+b.dataset.bt;draw()})};
+    draw();
+  }catch(e){el.innerHTML=''}
+}
+function simProfHTML(m,ti,r){const x=m.T[ti],rk=m.T.filter(y=>y.str>x.str).length+1,n=m.T.length;
+  const cell=(l,v,s)=>`<div><small>${esc(l)}</small><b class="n">${esc(v)}</b><span>${esc(s)}</span></div>`;
+  const sosR=x.sos==null?'–':m.T.filter(y=>y.sos!=null&&y.sos>x.sos).length+1;
+  return `<div class="sec"><h2>${esc(t('simProf'))}</h2></div><div class="simkp sim4">
+    ${cell(t('simPowerRk'),`#${rk}`,`${t('simPower')} ${m.bb?(x.str>0?'+':'')+x.str.toFixed(1):x.str.toFixed(2)}`)}
+    ${m.bb?cell(t('simOff'),(x.gf/Math.max(x.gp,1)).toFixed(1),t('simPpg'))+cell(t('simDfn'),(x.ga/Math.max(x.gp,1)).toFixed(1),t('simPpg'))
+      :cell(t('simAtt'),(m.mu*x.att).toFixed(2),t('simGpg'))+cell(t('simDef'),(m.mu*x.def).toFixed(2),t('simCpg'))}
+    ${cell(t('simSched'),x.sosL?t('sim'+x.sosL[0].toUpperCase()+x.sosL.slice(1)):'–',`#${sosR}/${n} · ${x.left}`)}</div>`}
+function simLabHTML(id,m,ti){const lab=labOf(id),x=m.T[ti],a=lab.adj[x.c.id]||{},on=labOn(lab);
+  const sl=(k,l,min,max,step,fmt)=>`<div class="labrow"><label>${esc(l)} <b id="lv-${k}">${fmt(a[k]||0)}</b></label><input type="range" min="${min}" max="${max}" step="${step}" value="${a[k]||0}" data-adj="${k}"></div>`;
+  const pc=v=>(v>0?'+':'')+v+'%',pn=v=>(v>0?'+':'')+v;
+  const chg=[...lab.moves.map((v,i)=>`<div class="labchg"><img class="ph" src="${img('Athletes',v.p.e.id,v.p.e.imageVersion,48)}" alt=""><span>${esc(tf('simSigned',{p:v.p.e.shortName||v.p.e.name,t:m.T.find(y=>y.c.id===v.to)?.c.shortName||m.T.find(y=>y.c.id===v.to)?.c.name||''}))}</span><button type="button" data-rmv="m${i}" aria-label="${esc(t('simReset'))}">${ic('x')}</button></div>`),
+    ...lab.out.map((v,i)=>`<div class="labchg out"><img class="ph" src="${img('Athletes',v.p.e.id,v.p.e.imageVersion,48)}" alt=""><span>${esc(tf('simRuled',{p:v.p.e.shortName||v.p.e.name}))}</span><button type="button" data-rmv="o${i}" aria-label="${esc(t('simReset'))}">${ic('x')}</button></div>`),
+    ...Object.entries(lab.adj).filter(([k,v])=>+k!==x.c.id&&(v.att||v.def||v.pts)).map(([k,v])=>{const y=m.T.find(z=>z.c.id===+k);return y?`<div class="labchg"><img src="${logo(y.c,32)}" alt=""><span>${esc(y.c.shortName||y.c.name)}: ${[v.att?`${m.bb?t('simRating'):t('simAtt')} ${m.bb?pn(v.att):pc(v.att)}`:'',v.def?`${t('simDef')} ${pc(v.def)}`:'',v.pts?`${pn(v.pts)} ${t('simPts')}`:''].filter(Boolean).join(' · ')}</span><button type="button" data-rmv="a${+k}">${ic('x')}</button></div>`:''})].join('');
+  return `<div class="card simlab${on?' on':''}" id="simlab"><h3>${ic('palette','a')} ${esc(t('simLab'))}${on?`<span class="labbadge">${esc(t('simLabOn'))}</span>`:''}</h3>
+   <p class="note" style="margin:0 0 8px">${esc(tf('simLabHint',{t:x.c.shortName||x.c.name}))}</p>
+   ${m.bb?sl('att',t('simRating'),-8,8,1,pn):sl('att',t('simAtt'),-40,40,5,pc)+sl('def',t('simDef'),-40,40,5,pc)}
+   <div class="labrow pts"><label>${esc(t('simPtsAdj'))}</label><div class="stp"><button type="button" data-pa="-1" aria-label="-">${ic('minus')}</button><b class="n">${pn(a.pts||0)}</b><button type="button" data-pa="1" aria-label="+">${ic('plus')}</button></div></div>
+   <div class="labbtns"><button type="button" class="pill" id="labsign">${ic('plus')} ${esc(t('simSign'))}</button><button type="button" class="pill" id="labout">${ic('x')} ${esc(t('simOutP'))}</button></div>
+   ${chg?`<div class="labchgs">${chg}</div>`:''}
+   ${on?`<div class="cdbar" style="justify-content:center"><button type="button" class="pill" id="labrst">${esc(t('simLabReset'))}</button></div>`:''}</div>`}
+function bindLab(box,id,d,m,ti){
+  const lab=labOf(id),x=m.T[ti],a=()=>lab.adj[x.c.id]||(lab.adj[x.c.id]={});
+  const redo=()=>simLater(box,id,d);
+  box.querySelectorAll('[data-adj]').forEach(inp=>{const k=inp.dataset.adj,f=v=>m.bb||k==='pts'?(v>0?'+':'')+v:(v>0?'+':'')+v+'%';
+    inp.oninput=()=>{$('lv-'+k).textContent=f(+inp.value)};inp.onchange=()=>{a()[k]=+inp.value;redo()}});
+  box.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{const v=a();v.pts=Math.max(-30,Math.min(30,(v.pts||0)+(+b.dataset.pa)));buzz([8]);redo()});
+  box.querySelectorAll('[data-rmv]').forEach(b=>b.onclick=()=>{const v=b.dataset.rmv,k=v[0],i=+v.slice(1);if(k==='m')lab.moves.splice(i,1);else if(k==='o')lab.out.splice(i,1);else delete lab.adj[i];redo()});
+  if($('labrst'))$('labrst').onclick=()=>{SIM.lab[id]={adj:{},moves:[],out:[]};redo()};
+  $('labsign').onclick=()=>labSheet(box,id,d,m,ti,'sign');
+  $('labout').onclick=()=>labSheet(box,id,d,m,ti,'out');
+}
+async function labSheet(box,id,d,m,ti,mode){
+  const x=m.T[ti],lab=labOf(id);let src=mode==='out'?x.c.id:0;
+  openSheet(`<div id="labsh"><div class="sk"></div><div class="sk"></div></div>`);
+  const draw=async()=>{const el=$('labsh');if(!el)return;
+    const others=m.T.filter(y=>y.i!==ti).sort((p,q)=>p.c.name.localeCompare(q.c.name));
+    const head=mode==='sign'?`<h3 style="margin:2px 0 10px">${ic('plus','a')} ${esc(t('simSign'))} · ${esc(x.c.shortName||x.c.name)}</h3><label class="labpick"><small>${esc(t('simPickTeam'))}</small><select id="labsrc"><option value="0">${esc(t('simStars'))}</option>${others.map(y=>`<option value="${+y.c.id}"${y.c.id===src?' selected':''}>${esc(y.c.name)}</option>`).join('')}</select></label>`
+      :`<h3 style="margin:2px 0 10px">${ic('x','a')} ${esc(t('simOutP'))} · ${esc(x.c.shortName||x.c.name)}</h3>`;
+    el.innerHTML=head+'<div class="sk"></div>';
+    if($('labsrc'))$('labsrc').onchange=e=>{src=+e.target.value;draw()};
+    let ps;try{ps=await plLoad(id,src,m.bb)}catch(e){ps=[]}
+    if(!$('labsh'))return;
+    const taken=new Set([...lab.moves.map(v=>v.p.e.id),...lab.out.map(v=>v.p.e.id)]);
+    ps=ps.filter(p=>!taken.has(p.e.id)&&(mode==='out'?p.e.competitorId===x.c.id||!p.e.competitorId:p.e.competitorId!==x.c.id));
+    const val=p=>m.bb?p.ppg+1.2*p.apg+.5*p.rpg:p.g+.7*p.a+.3*(p.xg+p.xa)+(p.rt?(p.rt-6.5):0);
+    ps.sort((a,b)=>val(b)-val(a));
+    const sub=p=>m.bb?`${p.ppg.toFixed(1)} PPG · ${p.apg.toFixed(1)} APG`:`${p.g} ${t('simG')} · ${p.a} ${t('simA')}${p.rt?` · ${p.rt.toFixed(1)}`:''}`;
+    const list=ps.slice(0,40).map(p=>{const tm=m.T.find(y=>y.c.id===p.e.competitorId);return `<button type="button" class="labpl" data-pid="${+p.e.id}"><img class="ph" src="${img('Athletes',p.e.id,p.e.imageVersion,64)}" alt="" loading="lazy"><div><b>${esc(p.e.name)}</b><small>${tm?`<img src="${logo(tm.c,24)}" alt="">`:''}${esc(p.e.positionName||'')} · ${esc(sub(p))}</small></div>${ic('plus')}</button>`}).join('');
+    el.querySelector('.sk')?.remove();el.insertAdjacentHTML('beforeend',list?`<div class="labpls">${list}</div>`:`<div class="empty">${esc(t('simNoPl'))}</div>`);
+    el.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>{const p=ps.find(q=>q.e.id===+b.dataset.pid);if(!p)return;
+      const from=p.e.competitorId,fromT=m.T.find(y=>y.c.id===from);const pi={_gf:fromT?.gf||0,e:p.e,g:p.g,xg:p.xg,a:p.a,xa:p.xa,rt:p.rt,ppg:p.ppg,apg:p.apg,rpg:p.rpg,...plImpact(p,mode==='out'?x:fromT||x,m)};
+      if(mode==='sign')lab.moves.push({p:pi,from,to:x.c.id});else lab.out.push({p:pi,team:x.c.id});
+      closeSheet();buzz([20]);toast(mode==='sign'?tf('simSigned',{p:p.e.shortName||p.e.name,t:x.c.shortName||x.c.name}):tf('simRuled',{p:p.e.shortName||p.e.name}));simLater(box,id,d)});
+  };draw();
+}
+
 function simLater(box,id,d){box.classList.add('busy');setTimeout(()=>{simDraw(box,id,d);box.classList.remove('busy')},30)}
 function simRoll(m,id,ti,locks){
   const one=simRun(m,1,locks,(Math.random()*2**31)|0).sample;const unit=m.bb?t('simWins'):t('simPts');
