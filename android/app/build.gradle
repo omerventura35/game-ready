@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.omer.gameready'
+  compileSdk 35
+  defaultConfig { applicationId 'com.omer.gameready'; minSdk 24; targetSdk 35; versionCode 71; versionName '71' }
+  buildFeatures { buildConfig true }
+  signingConfigs { release {
+    storeFile file(System.getenv('GR_KEYSTORE') ?: 'none.jks'); storePassword System.getenv('GR_KEYPASS'); keyAlias 'gameready'; keyPassword System.getenv('GR_KEYPASS') } }
+  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+/* bundle the web app (repo root) into the APK */
+tasks.register('copyWeb', Copy) {
+  from(rootProject.file('..')) { include 'index.html','manifest.webmanifest','icons/**' }
+  into layout.projectDirectory.dir('src/main/assets/www')
+}
+preBuild.dependsOn copyWeb
