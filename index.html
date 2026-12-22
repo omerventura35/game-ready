@@ -94,6 +94,13 @@ img{display:block}
 .sos{display:inline-block;min-width:30px;padding:2px 6px;border-radius:7px;color:#fff;font-weight:700;background:hsl(calc(120 - var(--v)*1.2) 60% 40%)}
 .sosh{display:flex;gap:12px;align-items:center}.sosg{width:78px;height:78px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(hsl(calc(120 - var(--v)*1.2) 60% 45%) calc(var(--v)*1%),var(--line) 0);position:relative}.sosg::before{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--card)}.sosg b,.sosg small{position:relative}.sosg b{font-size:22px;line-height:1}.sosg small{font-size:11px;color:var(--mute)}
 .sosn{display:flex;gap:6px;overflow-x:auto}.sosn>div{flex:none;width:42px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;border-bottom:4px solid var(--c);background:var(--bg2,rgba(127,127,127,.1))}.sosn img{width:26px;height:26px;object-fit:contain}.sosn small{font-size:10px;color:var(--mute)}
+.pbars>div{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;padding:5px 0;font-size:13px}.pbars i{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}.pbars u{display:block;height:100%;background:var(--acc);border-radius:4px}.pbars b{text-align:end}
+.cupf{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.cupf:last-child{border:0}.cupf img{width:24px;height:24px;object-fit:contain}.cupf b{flex:1;text-align:center}.cupf span{font-weight:800;min-width:36px;text-align:end}
+.focs{display:flex;align-items:center;gap:10px;margin-bottom:10px}.focs img{width:40px;height:40px;object-fit:contain}.focs .fld{flex:1;min-width:0;margin:0}.focp{font-size:24px;font-weight:800;color:var(--acc)}
+.ohb svg{width:100%;height:auto;display:block;touch-action:pan-y}.ohb text{fill:var(--mute);font-size:11px}.ohb .gl{stroke:var(--line);stroke-width:1}.ohb .ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ohb .ch{stroke:var(--mute);stroke-width:1;opacity:.5}.ohb .pt{fill:var(--acc);stroke:var(--card);stroke-width:2}.oht{text-align:center;font-size:13px;color:var(--mute);margin-top:2px}.oht b{color:var(--ink)}
+.lvr{padding:10px 0;border-bottom:1px solid var(--line)}.lvo3{display:flex;gap:6px;margin-top:8px}.lvo3>div{flex:1;display:flex;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 0;font-size:13px}.lvo3>div b{color:var(--mute)}.lvo3>div.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}.lvo3 .up{color:#1aa260;font-weight:700}.lvo3 .dn{color:#e5484d;font-weight:700}.lvt{display:block;color:var(--mute);font-size:12px;margin-top:5px}
+.acct td,.acct th{text-align:center!important}
+.dlyc{display:flex;align-items:flex-start;justify-content:center;gap:10px;margin:14px 0;direction:ltr}.dlyc label{display:flex;flex-direction:column;align-items:center;gap:4px}.dlyc .fld{width:84px;text-align:center;font-size:24px;font-weight:800;margin:0}.dlyc b{font-size:26px;line-height:50px}.dlyc small{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -883,7 +890,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=75;
+const VERSION=76;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -895,12 +902,12 @@ let S;try{const raw=JSON.parse(localStorage.getItem('myscores')||'{}');S=Object.
 if(!S.pinned&&S.teams[0])S.pinned=S.teams[0].id;
 if(!Array.isArray(S.pinnedPlayers))S.pinnedPlayers=[];
 S.preds=S.preds||{};S.f1d=Array.isArray(S.f1d)?S.f1d:[];S.f1p=S.f1p||{};if(!S.f1Added){S.f1Added=true;if(!S.comps.some(c=>c.id==='f1'))S.comps.push({id:'f1',name:'Formula 1',sportId:'f1',iv:1})}S.friends=Array.isArray(S.friends)?S.friends:[];S.me=S.me&&S.me.id?S.me:{id:Math.random().toString(36).slice(2,10),name:''};S.quiet=Object.assign({on:true,start:'01:00',end:'08:00'},S.quiet||{});S.fan=Object.assign({xp:0,vs:0,last:'',corr:0,run:0,best:0,exact:0,ptsT:0,owl:false},S.fan||{});S.fan.ach=S.fan.ach||{};
-function syncNative(){try{NA&&NA.setConfig&&NA.setConfig(JSON.stringify({watching:(S.watching||[]).filter(x=>x.exp>Date.now()).map(x=>x.id),teams:S.teams.map(x=>({id:x.id,name:x.name,sportId:x.sportId,iv:x.iv})),comps:S.comps.filter(x=>typeof x.id==='number').map(x=>x.id),favComps:(S.favComps||[]).filter(x=>typeof x==='number'),f1:S.comps.some(x=>x.id==='f1'),f1d:S.f1d||[],players:S.players.map(p=>({id:p.id,name:p.name,clubId:p.clubId||0})),pinned:S.pinned||0,pinnedPlayers:S.pinnedPlayers,quiet:S.quiet,lang:S.lang,alerts:S.alerts,sounds:S.sounds||{},tz:TZ}))}catch(e){}}
+function syncNative(){try{NA&&NA.setConfig&&NA.setConfig(JSON.stringify({watching:(S.watching||[]).filter(x=>x.exp>Date.now()&&!x.d).map(x=>x.id),delays:(S.watching||[]).filter(x=>x.exp>Date.now()&&x.d>0).map(x=>({id:x.id,d:x.d,exp:x.exp})),teams:S.teams.map(x=>({id:x.id,name:x.name,sportId:x.sportId,iv:x.iv})),comps:S.comps.filter(x=>typeof x.id==='number').map(x=>x.id),favComps:(S.favComps||[]).filter(x=>typeof x==='number'),f1:S.comps.some(x=>x.id==='f1'),f1d:S.f1d||[],players:S.players.map(p=>({id:p.id,name:p.name,clubId:p.clubId||0})),pinned:S.pinned||0,pinnedPlayers:S.pinnedPlayers,quiet:S.quiet,lang:S.lang,alerts:S.alerts,sounds:S.sounds||{},tz:TZ}))}catch(e){}}
 const save=()=>{try{localStorage.setItem('myscores',JSON.stringify(S))}catch(e){}syncNative()};
 
 const T={
-en:{ofN:'of',simSoS:'Schedule',simSoSTx:'100 = hardest remaining schedule',simHard:'Hard',simEasy:'Easy',simMid:'Medium',simSoSRem:'Remaining, hardest rank',simSoSPlayed:'Played so far, hardest rank',simNextOpp:'Next opponents (green easy, red hard)',statsT:'Stats',tsGoals:'Top scorer',tsAssists:'Most assists',tsRating:'Best rated',tsGA:'Goals + assists',tsTeam:'Team rank in the league',tsPlayers:'Player leaders',simElo:'Results rating',simRecent:'Last results',simOppStr:'# = opponent strength rank',simH:'H',simA:'A',simVsTop:'vs top half',simVsBot:'vs bottom half',simBestWin:'Best win',simWorstLoss:'Worst loss',simActive:'Your scenario',simSignings:'Player moves',simTeamCh:'Team changes',simResults:'Results set',simModelCh:'Model settings',simOtherLg:'Other league',simNoHome:'No home advantage',simMorePl:'More players',simCompare:'Head to head in the simulation',simSquad:'Squad rating',simAhead:'Finishes above the other',simBeats:'wins',simDrawH2h:'Draw',simUseRat:'Player ratings in team strength',simOff:'Off',simHome:'Home advantage',simChaos:'Chaos mode (more upsets)',simPick:'Pick teams to compare and filter scenarios (up to 3)',simPreset:'Quick scenarios',simDrawAll:'Draws all',simWinHome:'Wins all home games',simWin5:'Wins next 5',simBeatAbove:'Beats every team above it',simPadj:'Points adjustment (deduction or bonus)',simInLg:'in league',simAnyPl:'Sign any player',simSearchPl:'Search a player from any league...',simNoRes:'No results',simFirst:'1st',simRel:'Relegated',predTab:'Predictions',simTab:'League simulation',simNo:'Could not load this league',simDone:'This league has no games left to simulate',simRunning:'Simulating the season...',simRuns:'simulations',simLeft:'games left',simPts:'Pts',simWin:'Title',simTop6:'Top 6',simAvgPos:'Avg',simRange:'Range',simFinal:'Projected final table',simSplitNote:'Regular season, then top 6 / bottom 8 playoffs',simSplitShort:'playoffs',simMoved:'moved',simNow:'now',simLocked:'results set',simBoosted:'teams adjusted',simOut:'out',simReset:'Reset scenarios',simHow:'Team strength combines goals, results against strong and weak opponents (recent games count more), form and 365 player ratings. Tap a team for details and scenarios.',simScorers:'Projected top scorers',simAssists:'Projected top assists',simScen:'Scenarios',simScenTx:'set a result',simModel:'Projection: every remaining game is simulated thousands of times from each team\'s attack, defence and form. It is a model, not a prediction of certain outcomes.',simAgain:'Run again',simNowPos:'Now',simRating:'Rating',simProj:'Projected',simBest:'Best',simWorst:'Worst',simDist:'Finishing position chances',simPtsRange:'Points range in simulations',simStrength:'Strength',simNet:'Net rating',simAtt:'Attack',simDef:'Defence',simLeftT:'Games left',simSched:'Opponents avg rating',simBoost:'Adjust strength',simWinAll:'Wins all remaining',simLoseAll:'Loses all remaining',simClear:'Clear results',simTeamTop:'Projected top players',simNoPl:'No player data',simTopScorer:'Top scorer',simTopAssist:'Top assists',simSpecial:'Special mode',simSpecialTx:'move players between teams',simIn:'joins',simAddPl:'Add a player from another team',simRemPl:'Take a player out (injury, sale)',simApply:'Simulate with changes',simCleared:'Results cleared',simLockedT:'Results set',imWatching:"I'm watching",watchingNow:'Watching - no alerts',watchOn:'Watching mode: no alerts or scores for this game until it ends',watchOff:'Alerts for this game are back on',favLg:'Favorite league',favLgOn:'Favorite league: you will get alerts for every game',favLgOff:'Removed from favorite leagues',cW:'W',cD:'D',cL:'L',cF:'GF',cA:'GA',cHome:'Home',cAway:'Away',cL10:'L10',cPPG:'PPG',cOPP:'OPP',cStrk:'Strk',infoT:'Info',aboutT:'About',srcWiki:'Source: Wikipedia',srcTsdb:'Source: TheSportsDB',moreFrom:'More details from',weightL:'Weight',bornIn:'Born in',college:'College',draft:'Draft',debut:'Debut',foot:'Foot',right:'Right',left:'Left',both:'Both',stadium:'Stadium',capacity:'Capacity',founded:'Founded',location:'Location',nickname:'Nickname',clubInfo:'Club info',website:'Website',noInfo:'No info found',injReport:'Injury report',ret:'Return',srcOrder:'Data sources',srcOrderTx:'365Scores first. Missing data is filled from ESPN, then TheSportsDB, then Wikipedia.',matches:'Matches',teams:'Teams',leagues:'Leagues',players:'Players',follow:'Follow',today:'Today',yday:'Yesterday',tmrw:'Tomorrow',all:'All',onlyMine:'My teams only',noGames:'No games for your teams and leagues on this day.',events:'Events',lineups:'Lineups',stats:'Team stats',table:'Table',box:'Box score',summary:'Summary',pstats:'Player stats',h2h:'H2H',fixtures:'Fixtures',results:'Results',squad:'Squad',search:'Search teams, leagues, players…',searchHint:'Type at least 2 letters. Tap plus to follow, the cross to remove.',yourTeams:'Your teams',yourLeagues:'Your leagues',yourPlayers:'Tracked players',noPlayers:'No tracked players yet. Search for a player in Follow, or tap the star next to any player in a squad or lineup.',subs:'Substitutes',coach:'Coach',next:'Next match',lastGames:'Recent games',net:"Couldn't reach the scores service. Check your connection and try again.",retry:'Retry',goal:'GOAL',noLineups:'Lineups not announced yet.',noEvents:'No events yet.',noStats:'No stats yet.',playingNow:'Playing now',updated:'Updated',teamsH:'Teams',leaguesH:'Leagues',playersH:'Players',add:'Follow',del:'Remove',manage:'Search & add',pts:'Pts',p:'P',gd:'GD',form:'Form',noTable:'No table for this competition.',src:'',both:'Both',starters:'Starters',bench:'Bench',basic:'Basic',adv:'Advanced',leaders:'Game leaders',quarters:'Score by quarter',winProb:'Win probability',oddsSrc:'From betting odds',fans:'Fan vote',votes:'votes',tv:'TV',meet:'Last meetings',wins:'Wins',draws:'Draws',noH2H:'No previous meetings.',pinTeam:'Pin to top',pinned:'Pinned',inMin:'min',kick:'Kick-off',live:'LIVE',pos:'Pos',settings:'Settings',lang:'Language',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',alerts:'Alerts',aGoals:'Goals',aRed:'Red cards',aKick:'Game started',aHt:'Half-time',aFt:'Final score',aLine:'Lineups announced',aRem:'Reminder 30 min before',aPl:'Tracked player events',aPlD:'Goals, assists, cards, and NBA stat lines',aLg:'Include all league games',aLgD:'Goals in every game of your followed leagues',bg:'Allow running in background',bgD:'Stops Android from cutting off alerts to save battery',notif:'Allow notifications',webAlerts:'In a browser, alerts only show while the app is open.',updates:'Updates',ver:'Version',updUrl:'Update link (version.json)',check:'Check now',upToDate:"You're on the latest version.",newVer:'New version available',download:'Download',noUpd:'No update link set.',pinH:'Pinned team',form5:'Last 5',flt:'Show',sortHint:'Tap a column to sort',min:'Min',ratings:'Ratings',more:'All columns',fewer:'Fewer columns',vs:'vs',injured:'Injured',fit:'Fit',back:'Expected back',inDays:'in {n} days',tomorrow:'tomorrow',todayW:'today',unknown:'Unknown',since:'Since',likelyMiss:'Likely to miss',nextG:'Next game',season:'Season stats',career:'Career',trophies:'Trophies',transfers:'Transfers',contract:'Contract until',formChart:'Form – last 10 games',injuries:'Injuries',missing:'Missing',noInj:'No injured or missing players reported.',injSrc:'From the team report for',pinPl:'Pin player',aInj:'Injury updates',aInjD:'When a tracked player gets injured or returns',total:'Total',nat:'Nationality',pinnedPl:'Pinned players',lastG:'Last game',play:'Play',predict:'Predict the score',predictBtn:'Predict',holdHint:'Hold to change fast',saved:'Saved',newsT:'News',transfersT:'Transfers',careerNoData:'No stats available for this competition yet.',careerAvg:'Career',srcEspn:'Source: ESPN',ciTitle:'While you were asleep',ciW:'W',ciL:'L',ciD:'D',ciYourPl:'Your players',ciKey:'Key moments',ciWon:'{t} beat {o} {s}',ciLost:'{t} lost to {o} {s}',ciDrew:'{t} drew with {o} {s}',ciTop:'Top scorer: {p} with {n} pts',ciQwon:'Won {q} by {n}',ciQlost:'Lost {q} by {n}',ciDnp:'did not play',ciPlayed:'played',ciAst:'assists',ciRating:'rating',ciGoals:'Goals',ciRed:'Red card',ciBest:'Man of the match: {p} ({r})',ciPoss:'Possession',ciNone:'Full time',ciOpen:'Open game',ciDone:'Done',ptsS:'pts',rebS:'reb',astS:'ast',close:'Close',watchT:'Teams you watch',watchAdded:'Added to your watch list: games show up in Matches',watchRemoved:'Removed from your watch list',cancelPred:'Cancel prediction',predCancelled:'Prediction cancelled',pensW:'Penalties',pensS:'pens',winsW:'win',shootoutT:'Penalty shootout',instT:'Add to your Home Screen',instIos:'In Safari, tap the Share button, then "Add to Home Screen". Game Ready opens full screen like an app, and you can turn on notifications.',instOther:'Use your browser menu and choose "Install app" or "Add to Home screen".',sndT:'Notification sounds',sndD:'Pick a sound for each kind of alert. Tap the speaker to listen.',sndPick:'Choose a sound',sndPlay:'Play',sndRec:'(suggested)',sndPlayer:'Your players',sndBb:'For basketball games, whistles play as the arena buzzer.',snd_whistle:'Referee whistle',snd_whistle_ft:'Final whistle',snd_card:'Card whistle',snd_horn:'Goal horn',snd_fanfare:'Goal fanfare',snd_crowd:'Crowd roar',snd_buzzer:'Arena buzzer',snd_chime:'Chime',snd_bell:'Bell',snd_alert:'Alert beep',snd_engine:'F1 car pass-by',snd_radio:'F1 team radio',snd_default:'Phone default',snd_silent:'Silent',showingFor:'Showing results for',onLoan:'Out on loan',loanFrom:'On loan from',atClub:'At',sinceW:'since',trRumor:'Rumor',trConf:'Confirmed',trRumors:'Rumors',trConfirmed:'Confirmed',trFree:'Free transfer',trTransfer:'Transfer',trLoan:'Loan',trBack:'Back from loan',trAppointed:'Appointed',trExt:'Contract extension',trFrom:'From',trTo:'To',trDateL:'Date',trFee:'Fee',trStories:'The story',trNoStory:'No stories about this move yet.',noTransfers:'No transfers here yet.',noNews:'No news right now.',shotMap:'Shot map',tapShot:'Tap a shot for details',sh_goal:'Goal',sh_saved:'Saved',sh_missed:'Missed',sh_blocked:'Blocked',sh_post:'Hit the woodwork',xgHint:'Bigger circle = better chance (xG)',shotsW:'Shots',onTarget:'On target',goalsW:'Goals',setupHi:'Welcome to Game Ready',setupSub:'Live scores, alerts and stats for the teams you love. Set it up in under a minute.',startW:'Get started',nextW:'Next',backW:'Back',doneW:'Start using Game Ready',setupTeams:'Pick your teams',setupLeagues:'Pick your leagues',setupPick:'Tap to follow. You can change this any time.',setupAlerts:'Stay in the game',setupAlertsD:'Get goals, game starts and final scores even when the app is closed.',allowW:'Allow',setupSum:'Following {t} teams and {l} leagues',backupT:'Backup',backupD:'Save your teams, players, predictions, XP and friends league to a file, and restore it after reinstalling or on a new phone.',backupBtn:'Save backup',restoreBtn:'Restore',runSetup:'Run setup again',backupSaved:'Backup saved',backupFail:'Could not save the backup',badBackup:'That file is not a Game Ready backup',restoreQ:'Restore this backup?',restoreD:'This replaces your current teams, predictions and settings.',restoreW:'Restore',cancelW:'Cancel',restored:'Backup restored',predsW:'Predictions',highlightsT:'Highlights',expand:'Full screen',courtT:'Court',trackerT:'Tracker',pbpT:'Play by play',madeW:'Made',missW:'Missed',paintPts:'Paint pts',kickoff2:'Kick-off! Game started',tipoff:'Tip-off! Game started',overall:'Overall',allStats:'All stats',pickDate:'Pick a date',f1_fp1:'Practice 1',f1_fp2:'Practice 2',f1_fp3:'Practice 3',f1_sq:'Sprint qualifying',f1_spr:'Sprint',f1_qual:'Qualifying',f1_race:'Race',f1Over:'Overview',f1Drivers:'Drivers',f1Teams:'Teams',f1Cal:'Calendar',f1Round:'Round',f1Season:'Season',f1Done:'Season complete',f1NextTBA:'The next season calendar has not been published yet.',f1DChamp:'Drivers champion',f1CChamp:'Constructors champion',f1Wins:'wins',f1WinsL:'Wins',f1Top:'Championship',f1Last:'Last race',f1FL:'Fastest lap',f1Lap:'Lap',f1Strat:'Tyre strategy',f1Stops:'Pit stops',f1Moments:'Key moments',f1Mate:'Teammate battle',f1Pod:'Podiums',f1Avg:'Avg finish',f1Best:'Best finish',f1PerRace:'Points per race',f1Pick:'Pick the winner',f1PickHint:'Tap a driver',f1PickRule:'Winner right: 5 pts. Your pick on the podium: 2 pts.',locked:'Locked',f1NoRes:'No results yet.',showMore:'Show more',addW:'Add',assistW:'Assist',redW:'Red card',yellowW:'Yellow card',subIn:'Came on',subOut:'Subbed off',heatmap:'Heatmap',matchStats:'Match stats',profile:'Full profile',leaders2:'Leaders',bracket:'Bracket',addCal:'Add to calendar',yourName:'Your name',shareCode:'Share my code',pasteCode:"Paste a friend's code",friends:'Friends league',friendsHow:"Send your code to friends on WhatsApp and paste theirs here. The table updates every time a friend sends you a newer code.",shareMsg:'Join my Game Ready prediction league! Paste my code in the Play tab:',copied:'Copied. Paste it in WhatsApp.',badCode:"That doesn't look like a Game Ready code.",added:'Added',weekW:'Week',yourWeek:'Your week',wdl:'W-D-L',predPts:'Prediction pts',calls:'Right calls',potw:'Your player of the week',noWeekGames:'Your teams had no finished games this week.',recapReady:'Your weekly recap is ready',quietT:'Quiet hours',quietD:'Night alerts are held and sent as one morning summary',from:'From',to:'To',liveT:'Live',momentum:'Momentum',latest:'Latest',trackerLoading:'Loading live tracker…',trackerBlank:"Tracker not showing?",openBrowser:'Open tracker in browser',about:'About',age:'Age',height:'Height',shirt:'Shirt',expandAll:'Expand all',collapseAll:'Collapse all',notSet:'Not predicted yet',yourPick:'Your pick',livePts:'Live points',final:'Final',ptsW:'pts',level:'Level',toNext:'XP to next level',visitStreak:'day visit streak',points:'Points',exact:'Exact',accu:'Accuracy',streak:'Streak',bestW:'best',openP:'Make your calls',resultsP:'Your results',noRes:'No settled predictions yet. Make a call on an upcoming game.',noOpen:'No upcoming games for your teams in the next 10 days.',achH:'Achievements',unlocked:'Achievement unlocked',levelUp:'Level up!',exactHit:'Exact score!',goalBig:'GOAL!',winBig:'WIN!',rules:'Football: exact score 5 pts, right goal difference 3, right winner 2. NBA: right winner 2, margin within 5 +2, each team within 5 points +1. Every point is 10 XP, plus 5 XP for each day you visit.',fun:'Fun',celT:'Celebrations',celD:'Confetti and vibration when your team scores or wins',soundT:'Goal horn sound',colorsT:'Team colors',colorsD:'Use your pinned team color across the app'},
-he:{ofN:'מתוך',simSoS:'קושי לוח',simSoSTx:'100 = הלוח הקשה ביותר',simHard:'קשה',simEasy:'קל',simMid:'בינוני',simSoSRem:'משחקים שנותרו, דירוג קושי',simSoSPlayed:'משחקים ששוחקו, דירוג קושי',simNextOpp:'היריבות הבאות (ירוק קל, אדום קשה)',statsT:'סטטיסטיקה',tsGoals:'מלך השערים',tsAssists:'מלך הבישולים',tsRating:'הדירוג הגבוה',tsGA:'שערים + בישולים',tsTeam:'דירוג הקבוצה בליגה',tsPlayers:'מובילים בקבוצה',simElo:'דירוג תוצאות',simRecent:'תוצאות אחרונות',simOppStr:'# = דירוג חוזק היריבה',simH:'בית',simA:'חוץ',simVsTop:'מול החצי העליון',simVsBot:'מול החצי התחתון',simBestWin:'הניצחון הכי גדול',simWorstLoss:'ההפסד הכי כואב',simActive:'התרחיש שלך',simSignings:'העברות שחקנים',simTeamCh:'שינויים בקבוצות',simResults:'תוצאות שנקבעו',simModelCh:'הגדרות המודל',simOtherLg:'ליגה אחרת',simNoHome:'בלי יתרון ביתיות',simMorePl:'עוד שחקנים',simCompare:'השוואה בסימולציה',simSquad:'דירוג סגל',simAhead:'מסיימת מעל השנייה',simBeats:'מנצחת',simDrawH2h:'תיקו',simUseRat:'דירוגי שחקנים בחוזק הקבוצה',simOff:'כבוי',simHome:'יתרון ביתיות',simChaos:'מצב כאוס (יותר הפתעות)',simPick:'בחר קבוצות להשוואה ולסינון תרחישים (עד 3)',simPreset:'תרחישים מהירים',simDrawAll:'תיקו בכל המשחקים',simWinHome:'מנצחת בכל משחקי הבית',simWin5:'מנצחת ב-5 הבאים',simBeatAbove:'מנצחת את כל מי שמעליה',simPadj:'שינוי נקודות (הורדה או בונוס)',simInLg:'בליגה',simAnyPl:'החתם כל שחקן',simSearchPl:'חפש שחקן מכל ליגה...',simNoRes:'אין תוצאות',simFirst:'מקום 1',simRel:'ירידה',predTab:'ניחושים',simTab:'סימולציית ליגה',simNo:'לא ניתן לטעון את הליגה',simDone:'אין משחקים שנותרו לסימולציה בליגה הזו',simRunning:'מריץ סימולציה של העונה...',simRuns:'סימולציות',simLeft:'משחקים נותרו',simPts:'נק׳',simWin:'אליפות',simTop6:'פלייאוף עליון',simAvgPos:'ממוצע',simRange:'טווח',simFinal:'טבלת סיום צפויה',simSplitNote:'עונה סדירה ואז פלייאוף עליון (6) ותחתון (8)',simSplitShort:'פלייאוף',simMoved:'הועבר',simNow:'כרגע',simLocked:'תוצאות נקבעו',simBoosted:'קבוצות שונו',simOut:'בחוץ',simReset:'איפוס תרחישים',simHow:'חוזק הקבוצה משלב שערים, תוצאות מול יריבות חזקות וחלשות (משחקים אחרונים שווים יותר), כושר ודירוגי השחקנים של 365. לחץ על קבוצה לפרטים ותרחישים.',simScorers:'מלך שערים צפוי',simAssists:'מלך בישולים צפוי',simScen:'תרחישים',simScenTx:'קבע תוצאה',simModel:'התחזית: כל משחק שנותר מסומלץ אלפי פעמים לפי ההתקפה, ההגנה והכושר של כל קבוצה. זה מודל ולא תחזית ודאית.',simAgain:'הרץ שוב',simNowPos:'כרגע',simRating:'דירוג',simProj:'צפוי',simBest:'הכי טוב',simWorst:'הכי גרוע',simDist:'סיכויי מיקום בסיום',simPtsRange:'טווח נקודות בסימולציות',simStrength:'חוזק',simNet:'הפרש נקודות',simAtt:'התקפה',simDef:'הגנה',simLeftT:'משחקים נותרו',simSched:'דירוג יריבות ממוצע',simBoost:'שינוי חוזק',simWinAll:'מנצחת בכל המשחקים',simLoseAll:'מפסידה בכל המשחקים',simClear:'נקה תוצאות',simTeamTop:'שחקנים מובילים צפויים',simNoPl:'אין נתוני שחקנים',simTopScorer:'מלך שערים',simTopAssist:'מלך בישולים',simSpecial:'מצב מיוחד',simSpecialTx:'העברת שחקנים בין קבוצות',simIn:'מצטרף',simAddPl:'הוסף שחקן מקבוצה אחרת',simRemPl:'הוצא שחקן (פציעה, מכירה)',simApply:'הרץ עם השינויים',simCleared:'התוצאות נוקו',simLockedT:'התוצאות נקבעו',imWatching:'אני צופה',watchingNow:'צופה - בלי התראות',watchOn:'מצב צפייה: בלי התראות ותוצאות על המשחק הזה עד שייגמר',watchOff:'ההתראות על המשחק חזרו',favLg:'ליגה מועדפת',favLgOn:'ליגה מועדפת: תקבל התראות על כל משחק',favLgOff:'הוסרה מהליגות המועדפות',cW:'נ׳',cD:'ת׳',cL:'ה׳',cF:'זכות',cA:'חובה',cHome:'בית',cAway:'חוץ',cL10:'10 אחרונים',cPPG:'נק׳ למשחק',cOPP:'ספיגה',cStrk:'רצף',infoT:'מידע',aboutT:'אודות',srcWiki:'מקור: ויקיפדיה',srcTsdb:'מקור: TheSportsDB',moreFrom:'פרטים נוספים מתוך',weightL:'משקל',bornIn:'מקום לידה',college:'קולג׳',draft:'דראפט',debut:'הופעת בכורה',foot:'רגל',right:'ימין',left:'שמאל',both:'שתיהן',stadium:'אצטדיון',capacity:'קיבולת',founded:'נוסדה',location:'מיקום',nickname:'כינוי',clubInfo:'פרטי המועדון',website:'אתר',noInfo:'לא נמצא מידע',injReport:'דוח פציעות',ret:'חזרה',srcOrder:'מקורות נתונים',srcOrderTx:'365Scores קודם. נתונים חסרים נלקחים מ־ESPN, אחר כך TheSportsDB ואחר כך ויקיפדיה.',matches:'משחקים',teams:'קבוצות',leagues:'ליגות',players:'שחקנים',follow:'מעקב',today:'היום',yday:'אתמול',tmrw:'מחר',all:'הכל',onlyMine:'רק הקבוצות שלי',noGames:'אין משחקים לקבוצות ולליגות שלך ביום הזה.',events:'אירועים',lineups:'הרכבים',stats:'סטטיסטיקה',table:'טבלה',box:'סטטיסטיקת שחקנים',summary:'סיכום',pstats:'נתוני שחקנים',h2h:'ראש בראש',fixtures:'משחקים הבאים',results:'תוצאות',squad:'סגל',search:'חיפוש קבוצות, ליגות, שחקנים…',searchHint:'הקלד לפחות 2 אותיות. פלוס למעקב, איקס להסרה.',yourTeams:'הקבוצות שלך',yourLeagues:'הליגות שלך',yourPlayers:'שחקנים במעקב',noPlayers:'אין עדיין שחקנים במעקב. חפש שחקן במסך מעקב, או לחץ על הכוכב ליד שחקן בסגל או בהרכב.',subs:'מחליפים',coach:'מאמן',next:'המשחק הבא',lastGames:'משחקים אחרונים',net:'אין חיבור לשירות התוצאות. בדוק את החיבור ונסה שוב.',retry:'נסה שוב',goal:'גול',noLineups:'ההרכבים עוד לא פורסמו.',noEvents:'אין אירועים עדיין.',noStats:'אין סטטיסטיקה עדיין.',playingNow:'משחק עכשיו',updated:'עודכן',teamsH:'קבוצות',leaguesH:'ליגות',playersH:'שחקנים',add:'מעקב',del:'הסר',manage:'חיפוש והוספה',pts:'נק׳',p:'מש׳',gd:'הפרש',form:'כושר',noTable:'אין טבלה למסגרת הזו.',src:'',both:'שתיהן',starters:'פותחים',bench:'ספסל',basic:'בסיסי',adv:'מתקדם',leaders:'מובילי המשחק',quarters:'נקודות לפי רבע',winProb:'סיכויי ניצחון',oddsSrc:'לפי יחסי ההימורים',fans:'הצבעת אוהדים',votes:'הצבעות',tv:'שידור',meet:'מפגשים אחרונים',wins:'ניצחונות',draws:'תיקו',noH2H:'אין מפגשים קודמים.',pinTeam:'נעץ למעלה',pinned:'נעוץ',inMin:'דק׳',kick:'שריקת פתיחה',live:'חי',pos:'מקום',settings:'הגדרות',lang:'שפה',theme:'ערכת צבעים',auto:'אוטומטי',light:'בהיר',dark:'כהה',alerts:'התראות',aGoals:'גולים',aRed:'כרטיסים אדומים',aKick:'המשחק התחיל',aHt:'מחצית',aFt:'תוצאת סיום',aLine:'פרסום הרכבים',aRem:'תזכורת 30 דק׳ לפני',aPl:'אירועי שחקנים במעקב',aPlD:'גולים, בישולים, כרטיסים וסטטיסטיקה ב-NBA',aLg:'כל משחקי הליגות',aLgD:'גולים בכל משחק בליגות שבמעקב',bg:'הרשאה לפעול ברקע',bgD:'מונע מאנדרואיד לעצור התראות כדי לחסוך סוללה',notif:'הרשאת התראות',webAlerts:'בדפדפן, התראות מופיעות רק כשהאפליקציה פתוחה.',updates:'עדכונים',ver:'גרסה',updUrl:'קישור לעדכון (version.json)',check:'בדוק עכשיו',upToDate:'יש לך את הגרסה האחרונה.',newVer:'יש גרסה חדשה',download:'הורדה',noUpd:'לא הוגדר קישור לעדכון.',pinH:'קבוצה נעוצה',form5:'5 אחרונים',flt:'הצג',sortHint:'לחץ על עמודה למיון',min:'דק׳',ratings:'ציונים',more:'כל העמודות',fewer:'פחות עמודות',vs:'נגד',injured:'פצוע',fit:'כשיר',back:'חזרה צפויה',inDays:'בעוד {n} ימים',tomorrow:'מחר',todayW:'היום',unknown:'לא ידוע',since:'מאז',likelyMiss:'צפוי להחמיץ',nextG:'המשחק הבא',season:'נתוני העונה',career:'קריירה',trophies:'תארים',transfers:'העברות',contract:'חוזה עד',formChart:'כושר – 10 משחקים אחרונים',injuries:'פציעות',missing:'חסרים',noInj:'לא דווחו שחקנים פצועים או חסרים.',injSrc:'לפי דיווח הקבוצה למשחק',pinPl:'נעץ שחקן',aInj:'עדכוני פציעות',aInjD:'כששחקן במעקב נפצע או חוזר',total:'סה״כ',nat:'לאום',pinnedPl:'שחקנים נעוצים',lastG:'משחק אחרון',play:'משחק',predict:'נחש את התוצאה',predictBtn:'נחש',holdHint:'החזק לשינוי מהיר',saved:'נשמר',newsT:'חדשות',transfersT:'העברות',careerNoData:'אין עדיין סטטיסטיקה זמינה למסגרת הזו.',careerAvg:'קריירה',srcEspn:'מקור: ESPN',ciTitle:'בזמן שישנת',ciW:'נ',ciL:'ה',ciD:'ת',ciYourPl:'השחקנים שלך',ciKey:'רגעי מפתח',ciWon:'{t} ניצחה את {o} {s}',ciLost:'{t} הפסידה ל{o} {s}',ciDrew:'{t} סיימה בתיקו מול {o} {s}',ciTop:'קלע מוביל: {p} עם {n} נק׳',ciQwon:'ניצחה ב{q} בהפרש {n}',ciQlost:'הפסידה ב{q} בהפרש {n}',ciDnp:'לא שיחק',ciPlayed:'שיחק',ciAst:'בישולים',ciRating:'ציון',ciGoals:'שערים',ciRed:'כרטיס אדום',ciBest:'שחקן המשחק: {p} ({r})',ciPoss:'החזקת כדור',ciNone:'המשחק הסתיים',ciOpen:'למשחק',ciDone:'סיום',ptsS:'נק׳',rebS:'ריב׳',astS:'אס׳',close:'סגור',watchT:'קבוצות במעקב',watchAdded:'נוסף למעקב: המשחקים יופיעו במשחקים',watchRemoved:'הוסר מהמעקב',cancelPred:'בטל ניחוש',predCancelled:'הניחוש בוטל',pensW:'פנדלים',pensS:'פנדלים',winsW:'ניצחה',shootoutT:'דו-קרב פנדלים',instT:'הוספה למסך הבית',instIos:'בספארי, לחץ על כפתור השיתוף ואז "הוסף למסך הבית". Game Ready ייפתח במסך מלא כמו אפליקציה, ותוכל להפעיל התראות.',instOther:'פתח את תפריט הדפדפן ובחר "התקן אפליקציה" או "הוסף למסך הבית".',sndT:'צלילי התראות',sndD:'בחר צליל לכל סוג התראה. לחץ על הרמקול כדי לשמוע.',sndPick:'בחר צליל',sndPlay:'השמע',sndRec:'(מומלץ)',sndPlayer:'השחקנים שלך',sndBb:'במשחקי כדורסל, השריקות מושמעות כצופר האולם.',snd_whistle:'שריקת שופט',snd_whistle_ft:'שריקת סיום',snd_card:'שריקת כרטיס',snd_horn:'צופר גול',snd_fanfare:'תרועת גול',snd_crowd:'שאגת קהל',snd_buzzer:'צופר אולם',snd_chime:'צלצול עדין',snd_bell:'פעמון',snd_alert:'צפצוף התראה',snd_engine:'מכונית F1 חולפת',snd_radio:'רדיו קבוצה F1',snd_default:'ברירת מחדל של הטלפון',snd_silent:'שקט',showingFor:'מציג תוצאות עבור',onLoan:'מושאלים',loanFrom:'בהשאלה מ',atClub:'ב',sinceW:'מאז',trRumor:'שמועה',trConf:'רשמי',trRumors:'שמועות',trConfirmed:'רשמיות',trFree:'העברה חופשית',trTransfer:'העברה',trLoan:'השאלה',trBack:'חזרה מהשאלה',trAppointed:'מונה',trExt:'הארכת חוזה',trFrom:'מ-',trTo:'אל',trDateL:'תאריך',trFee:'סכום',trStories:'הסיפור',trNoStory:'אין עדיין כתבות על המהלך הזה.',noTransfers:'אין העברות עדיין.',noNews:'אין חדשות כרגע.',shotMap:'מפת בעיטות',tapShot:'לחץ על בעיטה לפרטים',sh_goal:'גול',sh_saved:'נהדפה',sh_missed:'החטיאה',sh_blocked:'נחסמה',sh_post:'פגיעה במסגרת',xgHint:'עיגול גדול יותר = מצב טוב יותר (xG)',shotsW:'בעיטות',onTarget:'למסגרת',goalsW:'גולים',setupHi:'ברוכים הבאים ל-Game Ready',setupSub:'תוצאות חיות, התראות וסטטיסטיקה לקבוצות שאתה אוהב. ההגדרה לוקחת פחות מדקה.',startW:'בואו נתחיל',nextW:'הבא',backW:'חזרה',doneW:'להתחיל להשתמש',setupTeams:'בחר את הקבוצות שלך',setupLeagues:'בחר את הליגות שלך',setupPick:'לחץ כדי לעקוב. אפשר לשנות בכל זמן.',setupAlerts:'להישאר במשחק',setupAlertsD:'קבל גולים, תחילת משחק ותוצאות סיום גם כשהאפליקציה סגורה.',allowW:'אפשר',setupSum:'עוקב אחרי {t} קבוצות ו-{l} ליגות',backupT:'גיבוי',backupD:'שמור את הקבוצות, השחקנים, הניחושים, ה-XP וליגת החברים לקובץ, ושחזר אחרי התקנה מחדש או בטלפון חדש.',backupBtn:'שמור גיבוי',restoreBtn:'שחזור',runSetup:'הגדרה מחדש',backupSaved:'הגיבוי נשמר',backupFail:'לא הצלחנו לשמור את הגיבוי',badBackup:'הקובץ הזה אינו גיבוי של Game Ready',restoreQ:'לשחזר את הגיבוי?',restoreD:'הפעולה מחליפה את הקבוצות, הניחושים וההגדרות הנוכחיים.',restoreW:'שחזר',cancelW:'ביטול',restored:'הגיבוי שוחזר',predsW:'ניחושים',highlightsT:'תקציר',expand:'מסך מלא',courtT:'מגרש',trackerT:'טראקר',pbpT:'מהלך המשחק',madeW:'קלע',missW:'החטיא',paintPts:'נק׳ בצבע',kickoff2:'שריקת פתיחה! המשחק התחיל',tipoff:'המשחק התחיל!',overall:'כללי',allStats:'כל הנתונים',pickDate:'בחר תאריך',f1_fp1:'אימון 1',f1_fp2:'אימון 2',f1_fp3:'אימון 3',f1_sq:'דירוג ספרינט',f1_spr:'ספרינט',f1_qual:'מקצה דירוג',f1_race:'מרוץ',f1Over:'סקירה',f1Drivers:'נהגים',f1Teams:'קבוצות',f1Cal:'לוח מרוצים',f1Round:'סבב',f1Season:'עונה',f1Done:'העונה הסתיימה',f1NextTBA:'לוח המרוצים של העונה הבאה עוד לא פורסם.',f1DChamp:'אלוף הנהגים',f1CChamp:'אלופת היצרנים',f1Wins:'ניצחונות',f1WinsL:'ניצחונות',f1Top:'אליפות',f1Last:'המרוץ האחרון',f1FL:'הקפה מהירה',f1Lap:'הקפה',f1Strat:'אסטרטגיית צמיגים',f1Stops:'עצירות פיט',f1Moments:'רגעי מפתח',f1Mate:'קרב חברי קבוצה',f1Pod:'פודיומים',f1Avg:'מיקום ממוצע',f1Best:'מיקום הכי טוב',f1PerRace:'נקודות לפי מרוץ',f1Pick:'נחש את המנצח',f1PickHint:'בחר נהג',f1PickRule:'מנצח נכון: 5 נק׳. הנהג שלך על הפודיום: 2 נק׳.',locked:'נעול',f1NoRes:'אין תוצאות עדיין.',showMore:'הצג עוד',addW:'הוסף',assistW:'בישול',redW:'כרטיס אדום',yellowW:'כרטיס צהוב',subIn:'נכנס',subOut:'הוחלף',heatmap:'מפת חום',matchStats:'נתוני המשחק',profile:'פרופיל מלא',leaders2:'מובילים',bracket:'עץ גביע',addCal:'הוסף ליומן',yourName:'השם שלך',shareCode:'שתף את הקוד שלי',pasteCode:'הדבק קוד של חבר',friends:'ליגת חברים',friendsHow:'שלח את הקוד שלך לחברים בוואטסאפ והדבק כאן את שלהם. הטבלה מתעדכנת בכל פעם שחבר שולח לך קוד חדש יותר.',shareMsg:'הצטרף לליגת הניחושים שלי ב-Game Ready! הדבק את הקוד שלי בלשונית משחק:',copied:'הועתק. הדבק בוואטסאפ.',badCode:'זה לא נראה כמו קוד של Game Ready.',added:'נוספו',weekW:'השבוע',yourWeek:'השבוע שלך',wdl:'נ-ת-ה',predPts:'נק׳ ניחוש',calls:'ניחושים נכונים',potw:'השחקן שלך של השבוע',noWeekGames:'לקבוצות שלך לא היו משחקים שהסתיימו השבוע.',recapReady:'הסיכום השבועי שלך מוכן',quietT:'שעות שקט',quietD:'התראות לילה נשמרות ונשלחות כסיכום אחד בבוקר',from:'מ-',to:'עד',liveT:'חי',momentum:'מומנטום',latest:'אחרונים',trackerLoading:'טוען מעקב חי…',trackerBlank:'המעקב לא מופיע?',openBrowser:'פתח את המעקב בדפדפן',about:'פרטים',age:'גיל',height:'גובה',shirt:'מספר',expandAll:'פתח הכל',collapseAll:'סגור הכל',notSet:'עוד לא ניחשת',yourPick:'הניחוש שלך',livePts:'נקודות בזמן אמת',final:'סיום',ptsW:'נק׳',level:'רמה',toNext:'XP לרמה הבאה',visitStreak:'ימי ביקור ברצף',points:'נקודות',exact:'מדויק',accu:'דיוק',streak:'רצף',bestW:'שיא',openP:'הניחושים שלך',resultsP:'התוצאות שלך',noRes:'אין עדיין ניחושים שהוכרעו. נחש משחק קרוב.',noOpen:'אין משחקים לקבוצות שלך ב-10 הימים הקרובים.',achH:'הישגים',unlocked:'הישג חדש',levelUp:'עלית רמה!',exactHit:'תוצאה מדויקת!',goalBig:'גול!',winBig:'ניצחון!',rules:'כדורגל: תוצאה מדויקת 5 נק׳, הפרש נכון 3, מנצחת נכונה 2. NBA: מנצחת נכונה 2, הפרש בטווח 5 +2, כל קבוצה בטווח 5 נקודות +1. כל נקודה שווה 10 XP, ועוד 5 XP על כל יום ביקור.',fun:'כיף',celT:'חגיגות',celD:'קונפטי ורטט כשהקבוצה שלך מבקיעה או מנצחת',soundT:'צופר גול',colorsT:'צבעי הקבוצה',colorsD:'צבע הקבוצה הנעוצה בכל האפליקציה'}};
+en:{dlyWait:"Catching up",secs:"sec",mins:"min",dlyOn:"Delayed by {n}",dlyTx:"Choose how far behind your broadcast is. The score, clock, events, stats, table, widget and alerts all follow with that delay.",dlyNative:"Alerts arrive with the same delay, also when the app is closed. The live ball tracker is hidden because it cannot be delayed.",dlyWeb:"Keep the app open during the game. After closing it, the score stays hidden until the delay has passed again. The live ball tracker is hidden because it cannot be delayed.",dlyGo:"Start with this delay",dlyMute:"No delay, only mute alerts",dlyOff:"Stop watching mode",dlyZero:"Choose a delay first",dlySet:"Everything about this game is now {n} behind",cupsH:"Cups",simSafe:"Stays up",cupWin:"Winner",cupF:"Final",cupSF:"Semi-final",cupQF:"Quarter-final",cup16:"Last 16",cup32:"Last 32",cupTeams:"teams left",cupOver:"This cup is over. Winner: {t}",cupHow:"Strength comes from each club's league record and the level of its league, measured from real games between leagues. Later rounds are drawn at random every time.",cupHowU:"Strength comes from the domestic league, the level of that league and the European games so far.",cupOdds:"Chances by round",cupFinals:"Most likely finals",cupTies:"Current round",cupTiesTx:"tap to choose who goes through",cupAdv:"Through",cupLeg1:"1st leg",cupUn:"Ties not published yet, so these clubs are paired at random: {t}",cupNoDraw:"The next draw has not been published. Pairings are random in every simulation.",cupPath:"Chance to get to each round",teamPage:"Team page",focT:"Your team",ohT:"Chances over the season",ohNone:"Not enough games yet",ohNow:"Now",levT:"What helps in the next games",levTx:"How your chance changes with each result",levWin:"Best for you: {t} win",levDraw:"Best for you: a draw",levNone:"No other result matters much in the next games",levRest:"{n} more games hardly change anything",accT:"How accurate is the model",accN:"games tested",accHit:"winners called",accBase:"if you always pick the home side",accP:"Model said",accR:"Happened",accG:"Games",accTx:"Each game this season was predicted only from the games before it. Player ratings are not part of this test.",koPO:"Playoffs",koR2:"2nd round",koCF:"Conf. final",koF:"Finals",koW:"Champion",koNba:"NBA playoffs",koNbaTx:"Play-in, best-of-seven series and home court from the simulated standings.",koUefaT:"Knockout stage",koUefaTx:"Includes the play-off round, two-legged ties and the bracket by league position.",ofN:'of',simSoS:'Schedule',simSoSTx:'100 = hardest remaining schedule',simHard:'Hard',simEasy:'Easy',simMid:'Medium',simSoSRem:'Remaining, hardest rank',simSoSPlayed:'Played so far, hardest rank',simNextOpp:'Next opponents (green easy, red hard)',statsT:'Stats',tsGoals:'Top scorer',tsAssists:'Most assists',tsRating:'Best rated',tsGA:'Goals + assists',tsTeam:'Team rank in the league',tsPlayers:'Player leaders',simElo:'Results rating',simRecent:'Last results',simOppStr:'# = opponent strength rank',simH:'H',simA:'A',simVsTop:'vs top half',simVsBot:'vs bottom half',simBestWin:'Best win',simWorstLoss:'Worst loss',simActive:'Your scenario',simSignings:'Player moves',simTeamCh:'Team changes',simResults:'Results set',simModelCh:'Model settings',simOtherLg:'Other league',simNoHome:'No home advantage',simMorePl:'More players',simCompare:'Head to head in the simulation',simSquad:'Squad rating',simAhead:'Finishes above the other',simBeats:'wins',simDrawH2h:'Draw',simUseRat:'Player ratings in team strength',simOff:'Off',simHome:'Home advantage',simChaos:'Chaos mode (more upsets)',simPick:'Pick teams to compare and filter scenarios (up to 3)',simPreset:'Quick scenarios',simDrawAll:'Draws all',simWinHome:'Wins all home games',simWin5:'Wins next 5',simBeatAbove:'Beats every team above it',simPadj:'Points adjustment (deduction or bonus)',simInLg:'in league',simAnyPl:'Sign any player',simSearchPl:'Search a player from any league...',simNoRes:'No results',simFirst:'1st',simRel:'Relegated',predTab:'Predictions',simTab:'League simulation',simNo:'Could not load this league',simDone:'This league has no games left to simulate',simRunning:'Simulating the season...',simRuns:'simulations',simLeft:'games left',simPts:'Pts',simWin:'Title',simTop6:'Top 6',simAvgPos:'Avg',simRange:'Range',simFinal:'Projected final table',simSplitNote:'Regular season, then top 6 / bottom 8 playoffs',simSplitShort:'playoffs',simMoved:'moved',simNow:'now',simLocked:'results set',simBoosted:'teams adjusted',simOut:'out',simReset:'Reset scenarios',simHow:'Team strength comes from every result this season, corrected for the opponent, with recent games counting more, plus 365 player ratings. Tap a team for details and scenarios.',simScorers:'Projected top scorers',simAssists:'Projected top assists',simScen:'Scenarios',simScenTx:'set a result',simModel:'Every remaining game is simulated thousands of times from each team\'s strength. It is a model, not a certain prediction.',simAgain:'Run again',simNowPos:'Now',simRating:'Rating',simProj:'Projected',simBest:'Best',simWorst:'Worst',simDist:'Finishing position chances',simPtsRange:'Points range in simulations',simStrength:'Strength',simNet:'Net rating',simAtt:'Attack',simDef:'Defence',simLeftT:'Games left',simSched:'Opponents avg rating',simBoost:'Adjust strength',simWinAll:'Wins all remaining',simLoseAll:'Loses all remaining',simClear:'Clear results',simTeamTop:'Projected top players',simNoPl:'No player data',simTopScorer:'Top scorer',simTopAssist:'Top assists',simSpecial:'Special mode',simSpecialTx:'move players between teams',simIn:'joins',simAddPl:'Add a player from another team',simRemPl:'Take a player out (injury, sale)',simApply:'Simulate with changes',simCleared:'Results cleared',simLockedT:'Results set',imWatching:"I'm watching",watchingNow:'Watching - no alerts',watchOn:'Watching mode: no alerts or scores for this game until it ends',watchOff:'Alerts for this game are back on',favLg:'Favorite league',favLgOn:'Favorite league: you will get alerts for every game',favLgOff:'Removed from favorite leagues',cW:'W',cD:'D',cL:'L',cF:'GF',cA:'GA',cHome:'Home',cAway:'Away',cL10:'L10',cPPG:'PPG',cOPP:'OPP',cStrk:'Strk',infoT:'Info',aboutT:'About',srcWiki:'Source: Wikipedia',srcTsdb:'Source: TheSportsDB',moreFrom:'More details from',weightL:'Weight',bornIn:'Born in',college:'College',draft:'Draft',debut:'Debut',foot:'Foot',right:'Right',left:'Left',both:'Both',stadium:'Stadium',capacity:'Capacity',founded:'Founded',location:'Location',nickname:'Nickname',clubInfo:'Club info',website:'Website',noInfo:'No info found',injReport:'Injury report',ret:'Return',srcOrder:'Data sources',srcOrderTx:'365Scores first. Missing data is filled from ESPN, then TheSportsDB, then Wikipedia.',matches:'Matches',teams:'Teams',leagues:'Leagues',players:'Players',follow:'Follow',today:'Today',yday:'Yesterday',tmrw:'Tomorrow',all:'All',onlyMine:'My teams only',noGames:'No games for your teams and leagues on this day.',events:'Events',lineups:'Lineups',stats:'Team stats',table:'Table',box:'Box score',summary:'Summary',pstats:'Player stats',h2h:'H2H',fixtures:'Fixtures',results:'Results',squad:'Squad',search:'Search teams, leagues, players…',searchHint:'Type at least 2 letters. Tap plus to follow, the cross to remove.',yourTeams:'Your teams',yourLeagues:'Your leagues',yourPlayers:'Tracked players',noPlayers:'No tracked players yet. Search for a player in Follow, or tap the star next to any player in a squad or lineup.',subs:'Substitutes',coach:'Coach',next:'Next match',lastGames:'Recent games',net:"Couldn't reach the scores service. Check your connection and try again.",retry:'Retry',goal:'GOAL',noLineups:'Lineups not announced yet.',noEvents:'No events yet.',noStats:'No stats yet.',playingNow:'Playing now',updated:'Updated',teamsH:'Teams',leaguesH:'Leagues',playersH:'Players',add:'Follow',del:'Remove',manage:'Search & add',pts:'Pts',p:'P',gd:'GD',form:'Form',noTable:'No table for this competition.',src:'',both:'Both',starters:'Starters',bench:'Bench',basic:'Basic',adv:'Advanced',leaders:'Game leaders',quarters:'Score by quarter',winProb:'Win probability',oddsSrc:'From betting odds',fans:'Fan vote',votes:'votes',tv:'TV',meet:'Last meetings',wins:'Wins',draws:'Draws',noH2H:'No previous meetings.',pinTeam:'Pin to top',pinned:'Pinned',inMin:'min',kick:'Kick-off',live:'LIVE',pos:'Pos',settings:'Settings',lang:'Language',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',alerts:'Alerts',aGoals:'Goals',aRed:'Red cards',aKick:'Game started',aHt:'Half-time',aFt:'Final score',aLine:'Lineups announced',aRem:'Reminder 30 min before',aPl:'Tracked player events',aPlD:'Goals, assists, cards, and NBA stat lines',aLg:'Include all league games',aLgD:'Goals in every game of your followed leagues',bg:'Allow running in background',bgD:'Stops Android from cutting off alerts to save battery',notif:'Allow notifications',webAlerts:'In a browser, alerts only show while the app is open.',updates:'Updates',ver:'Version',updUrl:'Update link (version.json)',check:'Check now',upToDate:"You're on the latest version.",newVer:'New version available',download:'Download',noUpd:'No update link set.',pinH:'Pinned team',form5:'Last 5',flt:'Show',sortHint:'Tap a column to sort',min:'Min',ratings:'Ratings',more:'All columns',fewer:'Fewer columns',vs:'vs',injured:'Injured',fit:'Fit',back:'Expected back',inDays:'in {n} days',tomorrow:'tomorrow',todayW:'today',unknown:'Unknown',since:'Since',likelyMiss:'Likely to miss',nextG:'Next game',season:'Season stats',career:'Career',trophies:'Trophies',transfers:'Transfers',contract:'Contract until',formChart:'Form – last 10 games',injuries:'Injuries',missing:'Missing',noInj:'No injured or missing players reported.',injSrc:'From the team report for',pinPl:'Pin player',aInj:'Injury updates',aInjD:'When a tracked player gets injured or returns',total:'Total',nat:'Nationality',pinnedPl:'Pinned players',lastG:'Last game',play:'Play',predict:'Predict the score',predictBtn:'Predict',holdHint:'Hold to change fast',saved:'Saved',newsT:'News',transfersT:'Transfers',careerNoData:'No stats available for this competition yet.',careerAvg:'Career',srcEspn:'Source: ESPN',ciTitle:'While you were asleep',ciW:'W',ciL:'L',ciD:'D',ciYourPl:'Your players',ciKey:'Key moments',ciWon:'{t} beat {o} {s}',ciLost:'{t} lost to {o} {s}',ciDrew:'{t} drew with {o} {s}',ciTop:'Top scorer: {p} with {n} pts',ciQwon:'Won {q} by {n}',ciQlost:'Lost {q} by {n}',ciDnp:'did not play',ciPlayed:'played',ciAst:'assists',ciRating:'rating',ciGoals:'Goals',ciRed:'Red card',ciBest:'Man of the match: {p} ({r})',ciPoss:'Possession',ciNone:'Full time',ciOpen:'Open game',ciDone:'Done',ptsS:'pts',rebS:'reb',astS:'ast',close:'Close',watchT:'Teams you watch',watchAdded:'Added to your watch list: games show up in Matches',watchRemoved:'Removed from your watch list',cancelPred:'Cancel prediction',predCancelled:'Prediction cancelled',pensW:'Penalties',pensS:'pens',winsW:'win',shootoutT:'Penalty shootout',instT:'Add to your Home Screen',instIos:'In Safari, tap the Share button, then "Add to Home Screen". Game Ready opens full screen like an app, and you can turn on notifications.',instOther:'Use your browser menu and choose "Install app" or "Add to Home screen".',sndT:'Notification sounds',sndD:'Pick a sound for each kind of alert. Tap the speaker to listen.',sndPick:'Choose a sound',sndPlay:'Play',sndRec:'(suggested)',sndPlayer:'Your players',sndBb:'For basketball games, whistles play as the arena buzzer.',snd_whistle:'Referee whistle',snd_whistle_ft:'Final whistle',snd_card:'Card whistle',snd_horn:'Goal horn',snd_fanfare:'Goal fanfare',snd_crowd:'Crowd roar',snd_buzzer:'Arena buzzer',snd_chime:'Chime',snd_bell:'Bell',snd_alert:'Alert beep',snd_engine:'F1 car pass-by',snd_radio:'F1 team radio',snd_default:'Phone default',snd_silent:'Silent',showingFor:'Showing results for',onLoan:'Out on loan',loanFrom:'On loan from',atClub:'At',sinceW:'since',trRumor:'Rumor',trConf:'Confirmed',trRumors:'Rumors',trConfirmed:'Confirmed',trFree:'Free transfer',trTransfer:'Transfer',trLoan:'Loan',trBack:'Back from loan',trAppointed:'Appointed',trExt:'Contract extension',trFrom:'From',trTo:'To',trDateL:'Date',trFee:'Fee',trStories:'The story',trNoStory:'No stories about this move yet.',noTransfers:'No transfers here yet.',noNews:'No news right now.',shotMap:'Shot map',tapShot:'Tap a shot for details',sh_goal:'Goal',sh_saved:'Saved',sh_missed:'Missed',sh_blocked:'Blocked',sh_post:'Hit the woodwork',xgHint:'Bigger circle = better chance (xG)',shotsW:'Shots',onTarget:'On target',goalsW:'Goals',setupHi:'Welcome to Game Ready',setupSub:'Live scores, alerts and stats for the teams you love. Set it up in under a minute.',startW:'Get started',nextW:'Next',backW:'Back',doneW:'Start using Game Ready',setupTeams:'Pick your teams',setupLeagues:'Pick your leagues',setupPick:'Tap to follow. You can change this any time.',setupAlerts:'Stay in the game',setupAlertsD:'Get goals, game starts and final scores even when the app is closed.',allowW:'Allow',setupSum:'Following {t} teams and {l} leagues',backupT:'Backup',backupD:'Save your teams, players, predictions, XP and friends league to a file, and restore it after reinstalling or on a new phone.',backupBtn:'Save backup',restoreBtn:'Restore',runSetup:'Run setup again',backupSaved:'Backup saved',backupFail:'Could not save the backup',badBackup:'That file is not a Game Ready backup',restoreQ:'Restore this backup?',restoreD:'This replaces your current teams, predictions and settings.',restoreW:'Restore',cancelW:'Cancel',restored:'Backup restored',predsW:'Predictions',highlightsT:'Highlights',expand:'Full screen',courtT:'Court',trackerT:'Tracker',pbpT:'Play by play',madeW:'Made',missW:'Missed',paintPts:'Paint pts',kickoff2:'Kick-off! Game started',tipoff:'Tip-off! Game started',overall:'Overall',allStats:'All stats',pickDate:'Pick a date',f1_fp1:'Practice 1',f1_fp2:'Practice 2',f1_fp3:'Practice 3',f1_sq:'Sprint qualifying',f1_spr:'Sprint',f1_qual:'Qualifying',f1_race:'Race',f1Over:'Overview',f1Drivers:'Drivers',f1Teams:'Teams',f1Cal:'Calendar',f1Round:'Round',f1Season:'Season',f1Done:'Season complete',f1NextTBA:'The next season calendar has not been published yet.',f1DChamp:'Drivers champion',f1CChamp:'Constructors champion',f1Wins:'wins',f1WinsL:'Wins',f1Top:'Championship',f1Last:'Last race',f1FL:'Fastest lap',f1Lap:'Lap',f1Strat:'Tyre strategy',f1Stops:'Pit stops',f1Moments:'Key moments',f1Mate:'Teammate battle',f1Pod:'Podiums',f1Avg:'Avg finish',f1Best:'Best finish',f1PerRace:'Points per race',f1Pick:'Pick the winner',f1PickHint:'Tap a driver',f1PickRule:'Winner right: 5 pts. Your pick on the podium: 2 pts.',locked:'Locked',f1NoRes:'No results yet.',showMore:'Show more',addW:'Add',assistW:'Assist',redW:'Red card',yellowW:'Yellow card',subIn:'Came on',subOut:'Subbed off',heatmap:'Heatmap',matchStats:'Match stats',profile:'Full profile',leaders2:'Leaders',bracket:'Bracket',addCal:'Add to calendar',yourName:'Your name',shareCode:'Share my code',pasteCode:"Paste a friend's code",friends:'Friends league',friendsHow:"Send your code to friends on WhatsApp and paste theirs here. The table updates every time a friend sends you a newer code.",shareMsg:'Join my Game Ready prediction league! Paste my code in the Play tab:',copied:'Copied. Paste it in WhatsApp.',badCode:"That doesn't look like a Game Ready code.",added:'Added',weekW:'Week',yourWeek:'Your week',wdl:'W-D-L',predPts:'Prediction pts',calls:'Right calls',potw:'Your player of the week',noWeekGames:'Your teams had no finished games this week.',recapReady:'Your weekly recap is ready',quietT:'Quiet hours',quietD:'Night alerts are held and sent as one morning summary',from:'From',to:'To',liveT:'Live',momentum:'Momentum',latest:'Latest',trackerLoading:'Loading live tracker…',trackerBlank:"Tracker not showing?",openBrowser:'Open tracker in browser',about:'About',age:'Age',height:'Height',shirt:'Shirt',expandAll:'Expand all',collapseAll:'Collapse all',notSet:'Not predicted yet',yourPick:'Your pick',livePts:'Live points',final:'Final',ptsW:'pts',level:'Level',toNext:'XP to next level',visitStreak:'day visit streak',points:'Points',exact:'Exact',accu:'Accuracy',streak:'Streak',bestW:'best',openP:'Make your calls',resultsP:'Your results',noRes:'No settled predictions yet. Make a call on an upcoming game.',noOpen:'No upcoming games for your teams in the next 10 days.',achH:'Achievements',unlocked:'Achievement unlocked',levelUp:'Level up!',exactHit:'Exact score!',goalBig:'GOAL!',winBig:'WIN!',rules:'Football: exact score 5 pts, right goal difference 3, right winner 2. NBA: right winner 2, margin within 5 +2, each team within 5 points +1. Every point is 10 XP, plus 5 XP for each day you visit.',fun:'Fun',celT:'Celebrations',celD:'Confetti and vibration when your team scores or wins',soundT:'Goal horn sound',colorsT:'Team colors',colorsD:'Use your pinned team color across the app'},
+he:{dlyWait:"מסתנכרן",secs:"שנ׳",mins:"דק׳",dlyOn:"בהשהיה של {n}",dlyTx:"בחר כמה השידור שלך מאחר. התוצאה, השעון, האירועים, הסטטיסטיקה, הטבלה, הווידג׳ט וההתראות יגיעו באותה השהיה.",dlyNative:"ההתראות מגיעות באותה השהיה גם כשהאפליקציה סגורה. מעקב הכדור החי מוסתר כי אי אפשר להשהות אותו.",dlyWeb:"השאר את האפליקציה פתוחה בזמן המשחק. אחרי סגירה, התוצאה תישאר מוסתרת עד שההשהיה תעבור שוב. מעקב הכדור החי מוסתר כי אי אפשר להשהות אותו.",dlyGo:"התחל עם ההשהיה הזו",dlyMute:"בלי השהיה, רק להשתיק התראות",dlyOff:"כבה מצב צפייה",dlyZero:"קודם בחר השהיה",dlySet:"כל המידע על המשחק מוצג עכשיו באיחור של {n}",cupsH:"גביעים",simSafe:"נשארת בליגה",cupWin:"זכייה",cupF:"גמר",cupSF:"חצי גמר",cupQF:"רבע גמר",cup16:"שמינית גמר",cup32:"32 אחרונות",cupTeams:"קבוצות נותרו",cupOver:"הגביע הזה הסתיים. הזוכה: {t}",cupHow:"החוזק מחושב מהמאזן של כל קבוצה בליגה שלה ומרמת הליגה, שנמדדה ממשחקים אמיתיים בין ליגות. הסיבובים הבאים מוגרלים מחדש בכל סימולציה.",cupHowU:"החוזק מחושב מהליגה המקומית, מרמת הליגה ומהמשחקים באירופה עד עכשיו.",cupOdds:"סיכויים לפי שלב",cupFinals:"הגמרים הסבירים ביותר",cupTies:"הסיבוב הנוכחי",cupTiesTx:"לחץ כדי לקבוע מי עולה",cupAdv:"עולה",cupLeg1:"משחק ראשון",cupUn:"המשחקים האלה עוד לא פורסמו, אז הקבוצות משובצות באקראי: {t}",cupNoDraw:"ההגרלה הבאה עוד לא פורסמה. הזיווגים אקראיים בכל סימולציה.",cupPath:"סיכוי להגיע לכל שלב",teamPage:"עמוד הקבוצה",focT:"הקבוצה שלך",ohT:"הסיכויים לאורך העונה",ohNone:"עוד אין מספיק משחקים",ohNow:"עכשיו",levT:"מה טוב לך במשחקים הקרובים",levTx:"איך הסיכוי שלך משתנה לפי כל תוצאה",levWin:"הכי טוב לך: ניצחון של {t}",levDraw:"הכי טוב לך: תיקו",levNone:"אף תוצאה אחרת לא משנה הרבה במשחקים הקרובים",levRest:"עוד {n} משחקים כמעט לא משנים כלום",accT:"כמה המודל מדויק",accN:"משחקים נבדקו",accHit:"ניחש נכון",accBase:"אם מנחשים תמיד בית",accP:"המודל נתן",accR:"קרה בפועל",accG:"משחקים",accTx:"כל משחק העונה נחזה רק לפי המשחקים שלפניו. דירוגי השחקנים לא נכללים בבדיקה.",koPO:"פלייאוף",koR2:"סיבוב שני",koCF:"גמר אזורי",koF:"גמר",koW:"אליפות",koNba:"פלייאוף NBA",koNbaTx:"כולל פליי־אין, סדרות הטוב משבע ויתרון ביתיות לפי הטבלה המדומה.",koUefaT:"שלב הנוקאאוט",koUefaTx:"כולל סיבוב הפלייאוף, מפגשים כפולים ובראקט לפי המיקום בטבלה.",ofN:'מתוך',simSoS:'קושי לוח',simSoSTx:'100 = הלוח הקשה ביותר',simHard:'קשה',simEasy:'קל',simMid:'בינוני',simSoSRem:'משחקים שנותרו, דירוג קושי',simSoSPlayed:'משחקים ששוחקו, דירוג קושי',simNextOpp:'היריבות הבאות (ירוק קל, אדום קשה)',statsT:'סטטיסטיקה',tsGoals:'מלך השערים',tsAssists:'מלך הבישולים',tsRating:'הדירוג הגבוה',tsGA:'שערים + בישולים',tsTeam:'דירוג הקבוצה בליגה',tsPlayers:'מובילים בקבוצה',simElo:'דירוג תוצאות',simRecent:'תוצאות אחרונות',simOppStr:'# = דירוג חוזק היריבה',simH:'בית',simA:'חוץ',simVsTop:'מול החצי העליון',simVsBot:'מול החצי התחתון',simBestWin:'הניצחון הכי גדול',simWorstLoss:'ההפסד הכי כואב',simActive:'התרחיש שלך',simSignings:'העברות שחקנים',simTeamCh:'שינויים בקבוצות',simResults:'תוצאות שנקבעו',simModelCh:'הגדרות המודל',simOtherLg:'ליגה אחרת',simNoHome:'בלי יתרון ביתיות',simMorePl:'עוד שחקנים',simCompare:'השוואה בסימולציה',simSquad:'דירוג סגל',simAhead:'מסיימת מעל השנייה',simBeats:'מנצחת',simDrawH2h:'תיקו',simUseRat:'דירוגי שחקנים בחוזק הקבוצה',simOff:'כבוי',simHome:'יתרון ביתיות',simChaos:'מצב כאוס (יותר הפתעות)',simPick:'בחר קבוצות להשוואה ולסינון תרחישים (עד 3)',simPreset:'תרחישים מהירים',simDrawAll:'תיקו בכל המשחקים',simWinHome:'מנצחת בכל משחקי הבית',simWin5:'מנצחת ב-5 הבאים',simBeatAbove:'מנצחת את כל מי שמעליה',simPadj:'שינוי נקודות (הורדה או בונוס)',simInLg:'בליגה',simAnyPl:'החתם כל שחקן',simSearchPl:'חפש שחקן מכל ליגה...',simNoRes:'אין תוצאות',simFirst:'מקום 1',simRel:'ירידה',predTab:'ניחושים',simTab:'סימולציית ליגה',simNo:'לא ניתן לטעון את הליגה',simDone:'אין משחקים שנותרו לסימולציה בליגה הזו',simRunning:'מריץ סימולציה של העונה...',simRuns:'סימולציות',simLeft:'משחקים נותרו',simPts:'נק׳',simWin:'אליפות',simTop6:'פלייאוף עליון',simAvgPos:'ממוצע',simRange:'טווח',simFinal:'טבלת סיום צפויה',simSplitNote:'עונה סדירה ואז פלייאוף עליון (6) ותחתון (8)',simSplitShort:'פלייאוף',simMoved:'הועבר',simNow:'כרגע',simLocked:'תוצאות נקבעו',simBoosted:'קבוצות שונו',simOut:'בחוץ',simReset:'איפוס תרחישים',simHow:'חוזק הקבוצה מחושב מכל תוצאות העונה, מתוקן לפי חוזק היריבה, ומשחקים אחרונים שווים יותר, בתוספת דירוגי השחקנים של 365. לחץ על קבוצה לפרטים ותרחישים.',simScorers:'מלך שערים צפוי',simAssists:'מלך בישולים צפוי',simScen:'תרחישים',simScenTx:'קבע תוצאה',simModel:'כל משחק שנותר מסומלץ אלפי פעמים לפי חוזק הקבוצות. זה מודל, לא תחזית ודאית.',simAgain:'הרץ שוב',simNowPos:'כרגע',simRating:'דירוג',simProj:'צפוי',simBest:'הכי טוב',simWorst:'הכי גרוע',simDist:'סיכויי מיקום בסיום',simPtsRange:'טווח נקודות בסימולציות',simStrength:'חוזק',simNet:'הפרש נקודות',simAtt:'התקפה',simDef:'הגנה',simLeftT:'משחקים נותרו',simSched:'דירוג יריבות ממוצע',simBoost:'שינוי חוזק',simWinAll:'מנצחת בכל המשחקים',simLoseAll:'מפסידה בכל המשחקים',simClear:'נקה תוצאות',simTeamTop:'שחקנים מובילים צפויים',simNoPl:'אין נתוני שחקנים',simTopScorer:'מלך שערים',simTopAssist:'מלך בישולים',simSpecial:'מצב מיוחד',simSpecialTx:'העברת שחקנים בין קבוצות',simIn:'מצטרף',simAddPl:'הוסף שחקן מקבוצה אחרת',simRemPl:'הוצא שחקן (פציעה, מכירה)',simApply:'הרץ עם השינויים',simCleared:'התוצאות נוקו',simLockedT:'התוצאות נקבעו',imWatching:'אני צופה',watchingNow:'צופה - בלי התראות',watchOn:'מצב צפייה: בלי התראות ותוצאות על המשחק הזה עד שייגמר',watchOff:'ההתראות על המשחק חזרו',favLg:'ליגה מועדפת',favLgOn:'ליגה מועדפת: תקבל התראות על כל משחק',favLgOff:'הוסרה מהליגות המועדפות',cW:'נ׳',cD:'ת׳',cL:'ה׳',cF:'זכות',cA:'חובה',cHome:'בית',cAway:'חוץ',cL10:'10 אחרונים',cPPG:'נק׳ למשחק',cOPP:'ספיגה',cStrk:'רצף',infoT:'מידע',aboutT:'אודות',srcWiki:'מקור: ויקיפדיה',srcTsdb:'מקור: TheSportsDB',moreFrom:'פרטים נוספים מתוך',weightL:'משקל',bornIn:'מקום לידה',college:'קולג׳',draft:'דראפט',debut:'הופעת בכורה',foot:'רגל',right:'ימין',left:'שמאל',both:'שתיהן',stadium:'אצטדיון',capacity:'קיבולת',founded:'נוסדה',location:'מיקום',nickname:'כינוי',clubInfo:'פרטי המועדון',website:'אתר',noInfo:'לא נמצא מידע',injReport:'דוח פציעות',ret:'חזרה',srcOrder:'מקורות נתונים',srcOrderTx:'365Scores קודם. נתונים חסרים נלקחים מ־ESPN, אחר כך TheSportsDB ואחר כך ויקיפדיה.',matches:'משחקים',teams:'קבוצות',leagues:'ליגות',players:'שחקנים',follow:'מעקב',today:'היום',yday:'אתמול',tmrw:'מחר',all:'הכל',onlyMine:'רק הקבוצות שלי',noGames:'אין משחקים לקבוצות ולליגות שלך ביום הזה.',events:'אירועים',lineups:'הרכבים',stats:'סטטיסטיקה',table:'טבלה',box:'סטטיסטיקת שחקנים',summary:'סיכום',pstats:'נתוני שחקנים',h2h:'ראש בראש',fixtures:'משחקים הבאים',results:'תוצאות',squad:'סגל',search:'חיפוש קבוצות, ליגות, שחקנים…',searchHint:'הקלד לפחות 2 אותיות. פלוס למעקב, איקס להסרה.',yourTeams:'הקבוצות שלך',yourLeagues:'הליגות שלך',yourPlayers:'שחקנים במעקב',noPlayers:'אין עדיין שחקנים במעקב. חפש שחקן במסך מעקב, או לחץ על הכוכב ליד שחקן בסגל או בהרכב.',subs:'מחליפים',coach:'מאמן',next:'המשחק הבא',lastGames:'משחקים אחרונים',net:'אין חיבור לשירות התוצאות. בדוק את החיבור ונסה שוב.',retry:'נסה שוב',goal:'גול',noLineups:'ההרכבים עוד לא פורסמו.',noEvents:'אין אירועים עדיין.',noStats:'אין סטטיסטיקה עדיין.',playingNow:'משחק עכשיו',updated:'עודכן',teamsH:'קבוצות',leaguesH:'ליגות',playersH:'שחקנים',add:'מעקב',del:'הסר',manage:'חיפוש והוספה',pts:'נק׳',p:'מש׳',gd:'הפרש',form:'כושר',noTable:'אין טבלה למסגרת הזו.',src:'',both:'שתיהן',starters:'פותחים',bench:'ספסל',basic:'בסיסי',adv:'מתקדם',leaders:'מובילי המשחק',quarters:'נקודות לפי רבע',winProb:'סיכויי ניצחון',oddsSrc:'לפי יחסי ההימורים',fans:'הצבעת אוהדים',votes:'הצבעות',tv:'שידור',meet:'מפגשים אחרונים',wins:'ניצחונות',draws:'תיקו',noH2H:'אין מפגשים קודמים.',pinTeam:'נעץ למעלה',pinned:'נעוץ',inMin:'דק׳',kick:'שריקת פתיחה',live:'חי',pos:'מקום',settings:'הגדרות',lang:'שפה',theme:'ערכת צבעים',auto:'אוטומטי',light:'בהיר',dark:'כהה',alerts:'התראות',aGoals:'גולים',aRed:'כרטיסים אדומים',aKick:'המשחק התחיל',aHt:'מחצית',aFt:'תוצאת סיום',aLine:'פרסום הרכבים',aRem:'תזכורת 30 דק׳ לפני',aPl:'אירועי שחקנים במעקב',aPlD:'גולים, בישולים, כרטיסים וסטטיסטיקה ב-NBA',aLg:'כל משחקי הליגות',aLgD:'גולים בכל משחק בליגות שבמעקב',bg:'הרשאה לפעול ברקע',bgD:'מונע מאנדרואיד לעצור התראות כדי לחסוך סוללה',notif:'הרשאת התראות',webAlerts:'בדפדפן, התראות מופיעות רק כשהאפליקציה פתוחה.',updates:'עדכונים',ver:'גרסה',updUrl:'קישור לעדכון (version.json)',check:'בדוק עכשיו',upToDate:'יש לך את הגרסה האחרונה.',newVer:'יש גרסה חדשה',download:'הורדה',noUpd:'לא הוגדר קישור לעדכון.',pinH:'קבוצה נעוצה',form5:'5 אחרונים',flt:'הצג',sortHint:'לחץ על עמודה למיון',min:'דק׳',ratings:'ציונים',more:'כל העמודות',fewer:'פחות עמודות',vs:'נגד',injured:'פצוע',fit:'כשיר',back:'חזרה צפויה',inDays:'בעוד {n} ימים',tomorrow:'מחר',todayW:'היום',unknown:'לא ידוע',since:'מאז',likelyMiss:'צפוי להחמיץ',nextG:'המשחק הבא',season:'נתוני העונה',career:'קריירה',trophies:'תארים',transfers:'העברות',contract:'חוזה עד',formChart:'כושר – 10 משחקים אחרונים',injuries:'פציעות',missing:'חסרים',noInj:'לא דווחו שחקנים פצועים או חסרים.',injSrc:'לפי דיווח הקבוצה למשחק',pinPl:'נעץ שחקן',aInj:'עדכוני פציעות',aInjD:'כששחקן במעקב נפצע או חוזר',total:'סה״כ',nat:'לאום',pinnedPl:'שחקנים נעוצים',lastG:'משחק אחרון',play:'משחק',predict:'נחש את התוצאה',predictBtn:'נחש',holdHint:'החזק לשינוי מהיר',saved:'נשמר',newsT:'חדשות',transfersT:'העברות',careerNoData:'אין עדיין סטטיסטיקה זמינה למסגרת הזו.',careerAvg:'קריירה',srcEspn:'מקור: ESPN',ciTitle:'בזמן שישנת',ciW:'נ',ciL:'ה',ciD:'ת',ciYourPl:'השחקנים שלך',ciKey:'רגעי מפתח',ciWon:'{t} ניצחה את {o} {s}',ciLost:'{t} הפסידה ל{o} {s}',ciDrew:'{t} סיימה בתיקו מול {o} {s}',ciTop:'קלע מוביל: {p} עם {n} נק׳',ciQwon:'ניצחה ב{q} בהפרש {n}',ciQlost:'הפסידה ב{q} בהפרש {n}',ciDnp:'לא שיחק',ciPlayed:'שיחק',ciAst:'בישולים',ciRating:'ציון',ciGoals:'שערים',ciRed:'כרטיס אדום',ciBest:'שחקן המשחק: {p} ({r})',ciPoss:'החזקת כדור',ciNone:'המשחק הסתיים',ciOpen:'למשחק',ciDone:'סיום',ptsS:'נק׳',rebS:'ריב׳',astS:'אס׳',close:'סגור',watchT:'קבוצות במעקב',watchAdded:'נוסף למעקב: המשחקים יופיעו במשחקים',watchRemoved:'הוסר מהמעקב',cancelPred:'בטל ניחוש',predCancelled:'הניחוש בוטל',pensW:'פנדלים',pensS:'פנדלים',winsW:'ניצחה',shootoutT:'דו-קרב פנדלים',instT:'הוספה למסך הבית',instIos:'בספארי, לחץ על כפתור השיתוף ואז "הוסף למסך הבית". Game Ready ייפתח במסך מלא כמו אפליקציה, ותוכל להפעיל התראות.',instOther:'פתח את תפריט הדפדפן ובחר "התקן אפליקציה" או "הוסף למסך הבית".',sndT:'צלילי התראות',sndD:'בחר צליל לכל סוג התראה. לחץ על הרמקול כדי לשמוע.',sndPick:'בחר צליל',sndPlay:'השמע',sndRec:'(מומלץ)',sndPlayer:'השחקנים שלך',sndBb:'במשחקי כדורסל, השריקות מושמעות כצופר האולם.',snd_whistle:'שריקת שופט',snd_whistle_ft:'שריקת סיום',snd_card:'שריקת כרטיס',snd_horn:'צופר גול',snd_fanfare:'תרועת גול',snd_crowd:'שאגת קהל',snd_buzzer:'צופר אולם',snd_chime:'צלצול עדין',snd_bell:'פעמון',snd_alert:'צפצוף התראה',snd_engine:'מכונית F1 חולפת',snd_radio:'רדיו קבוצה F1',snd_default:'ברירת מחדל של הטלפון',snd_silent:'שקט',showingFor:'מציג תוצאות עבור',onLoan:'מושאלים',loanFrom:'בהשאלה מ',atClub:'ב',sinceW:'מאז',trRumor:'שמועה',trConf:'רשמי',trRumors:'שמועות',trConfirmed:'רשמיות',trFree:'העברה חופשית',trTransfer:'העברה',trLoan:'השאלה',trBack:'חזרה מהשאלה',trAppointed:'מונה',trExt:'הארכת חוזה',trFrom:'מ-',trTo:'אל',trDateL:'תאריך',trFee:'סכום',trStories:'הסיפור',trNoStory:'אין עדיין כתבות על המהלך הזה.',noTransfers:'אין העברות עדיין.',noNews:'אין חדשות כרגע.',shotMap:'מפת בעיטות',tapShot:'לחץ על בעיטה לפרטים',sh_goal:'גול',sh_saved:'נהדפה',sh_missed:'החטיאה',sh_blocked:'נחסמה',sh_post:'פגיעה במסגרת',xgHint:'עיגול גדול יותר = מצב טוב יותר (xG)',shotsW:'בעיטות',onTarget:'למסגרת',goalsW:'גולים',setupHi:'ברוכים הבאים ל-Game Ready',setupSub:'תוצאות חיות, התראות וסטטיסטיקה לקבוצות שאתה אוהב. ההגדרה לוקחת פחות מדקה.',startW:'בואו נתחיל',nextW:'הבא',backW:'חזרה',doneW:'להתחיל להשתמש',setupTeams:'בחר את הקבוצות שלך',setupLeagues:'בחר את הליגות שלך',setupPick:'לחץ כדי לעקוב. אפשר לשנות בכל זמן.',setupAlerts:'להישאר במשחק',setupAlertsD:'קבל גולים, תחילת משחק ותוצאות סיום גם כשהאפליקציה סגורה.',allowW:'אפשר',setupSum:'עוקב אחרי {t} קבוצות ו-{l} ליגות',backupT:'גיבוי',backupD:'שמור את הקבוצות, השחקנים, הניחושים, ה-XP וליגת החברים לקובץ, ושחזר אחרי התקנה מחדש או בטלפון חדש.',backupBtn:'שמור גיבוי',restoreBtn:'שחזור',runSetup:'הגדרה מחדש',backupSaved:'הגיבוי נשמר',backupFail:'לא הצלחנו לשמור את הגיבוי',badBackup:'הקובץ הזה אינו גיבוי של Game Ready',restoreQ:'לשחזר את הגיבוי?',restoreD:'הפעולה מחליפה את הקבוצות, הניחושים וההגדרות הנוכחיים.',restoreW:'שחזר',cancelW:'ביטול',restored:'הגיבוי שוחזר',predsW:'ניחושים',highlightsT:'תקציר',expand:'מסך מלא',courtT:'מגרש',trackerT:'טראקר',pbpT:'מהלך המשחק',madeW:'קלע',missW:'החטיא',paintPts:'נק׳ בצבע',kickoff2:'שריקת פתיחה! המשחק התחיל',tipoff:'המשחק התחיל!',overall:'כללי',allStats:'כל הנתונים',pickDate:'בחר תאריך',f1_fp1:'אימון 1',f1_fp2:'אימון 2',f1_fp3:'אימון 3',f1_sq:'דירוג ספרינט',f1_spr:'ספרינט',f1_qual:'מקצה דירוג',f1_race:'מרוץ',f1Over:'סקירה',f1Drivers:'נהגים',f1Teams:'קבוצות',f1Cal:'לוח מרוצים',f1Round:'סבב',f1Season:'עונה',f1Done:'העונה הסתיימה',f1NextTBA:'לוח המרוצים של העונה הבאה עוד לא פורסם.',f1DChamp:'אלוף הנהגים',f1CChamp:'אלופת היצרנים',f1Wins:'ניצחונות',f1WinsL:'ניצחונות',f1Top:'אליפות',f1Last:'המרוץ האחרון',f1FL:'הקפה מהירה',f1Lap:'הקפה',f1Strat:'אסטרטגיית צמיגים',f1Stops:'עצירות פיט',f1Moments:'רגעי מפתח',f1Mate:'קרב חברי קבוצה',f1Pod:'פודיומים',f1Avg:'מיקום ממוצע',f1Best:'מיקום הכי טוב',f1PerRace:'נקודות לפי מרוץ',f1Pick:'נחש את המנצח',f1PickHint:'בחר נהג',f1PickRule:'מנצח נכון: 5 נק׳. הנהג שלך על הפודיום: 2 נק׳.',locked:'נעול',f1NoRes:'אין תוצאות עדיין.',showMore:'הצג עוד',addW:'הוסף',assistW:'בישול',redW:'כרטיס אדום',yellowW:'כרטיס צהוב',subIn:'נכנס',subOut:'הוחלף',heatmap:'מפת חום',matchStats:'נתוני המשחק',profile:'פרופיל מלא',leaders2:'מובילים',bracket:'עץ גביע',addCal:'הוסף ליומן',yourName:'השם שלך',shareCode:'שתף את הקוד שלי',pasteCode:'הדבק קוד של חבר',friends:'ליגת חברים',friendsHow:'שלח את הקוד שלך לחברים בוואטסאפ והדבק כאן את שלהם. הטבלה מתעדכנת בכל פעם שחבר שולח לך קוד חדש יותר.',shareMsg:'הצטרף לליגת הניחושים שלי ב-Game Ready! הדבק את הקוד שלי בלשונית משחק:',copied:'הועתק. הדבק בוואטסאפ.',badCode:'זה לא נראה כמו קוד של Game Ready.',added:'נוספו',weekW:'השבוע',yourWeek:'השבוע שלך',wdl:'נ-ת-ה',predPts:'נק׳ ניחוש',calls:'ניחושים נכונים',potw:'השחקן שלך של השבוע',noWeekGames:'לקבוצות שלך לא היו משחקים שהסתיימו השבוע.',recapReady:'הסיכום השבועי שלך מוכן',quietT:'שעות שקט',quietD:'התראות לילה נשמרות ונשלחות כסיכום אחד בבוקר',from:'מ-',to:'עד',liveT:'חי',momentum:'מומנטום',latest:'אחרונים',trackerLoading:'טוען מעקב חי…',trackerBlank:'המעקב לא מופיע?',openBrowser:'פתח את המעקב בדפדפן',about:'פרטים',age:'גיל',height:'גובה',shirt:'מספר',expandAll:'פתח הכל',collapseAll:'סגור הכל',notSet:'עוד לא ניחשת',yourPick:'הניחוש שלך',livePts:'נקודות בזמן אמת',final:'סיום',ptsW:'נק׳',level:'רמה',toNext:'XP לרמה הבאה',visitStreak:'ימי ביקור ברצף',points:'נקודות',exact:'מדויק',accu:'דיוק',streak:'רצף',bestW:'שיא',openP:'הניחושים שלך',resultsP:'התוצאות שלך',noRes:'אין עדיין ניחושים שהוכרעו. נחש משחק קרוב.',noOpen:'אין משחקים לקבוצות שלך ב-10 הימים הקרובים.',achH:'הישגים',unlocked:'הישג חדש',levelUp:'עלית רמה!',exactHit:'תוצאה מדויקת!',goalBig:'גול!',winBig:'ניצחון!',rules:'כדורגל: תוצאה מדויקת 5 נק׳, הפרש נכון 3, מנצחת נכונה 2. NBA: מנצחת נכונה 2, הפרש בטווח 5 +2, כל קבוצה בטווח 5 נקודות +1. כל נקודה שווה 10 XP, ועוד 5 XP על כל יום ביקור.',fun:'כיף',celT:'חגיגות',celD:'קונפטי ורטט כשהקבוצה שלך מבקיעה או מנצחת',soundT:'צופר גול',colorsT:'צבעי הקבוצה',colorsD:'צבע הקבוצה הנעוצה בכל האפליקציה'}};
 const t=k=>(T[S.lang]||T.en)[k]??T.en[k]??k;
 const ic=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1000,13 +1007,76 @@ async function smartSearch(q){
   return out;
 }
 
+/* ================= "I'm watching" delay =================
+   Every answer from 365 is stamped when it arrives. For a game on delay the app only ever shows the newest copy that is
+   at least that old, on every screen. With nothing old enough yet (the app was closed) the score is hidden until there is. */
+const DB={},DRAW={};
+const wEnt=id=>(S.watching||[]).find(x=>x.id===+id&&x.exp>Date.now());
+const dlyMs=id=>{const w=wEnt(id);return w&&w.d>0?w.d*1000:0};
+const dlyGap=id=>dlyMs(id)<=120000?4500:9000;
+const dlyIds=()=>(S.watching||[]).filter(x=>x.d>0&&x.exp>Date.now()).map(x=>x.id);
+const DLYF=['statusGroup','statusText','shortStatusText','gameTime','gameTimeDisplay','addedTime','preciseGameTime','gameTimeAndStatusDisplayType','justEnded','winner','stages','events','chartEvents','aggregateText'];
+const DLYC=['score','penaltyScore','aggregatedScore','isWinner','isQualified','toQualify','redCards','seriesScore'];
+function dlyRec(kind,id,d,now=Date.now()){ // keep about 60 copies whatever the delay is
+  const b=DB[kind+id]||(DB[kind+id]=[]),ms=dlyMs(id),gap=Math.max(3000,Math.min(60000,ms/60));
+  if(b.length&&now-b[b.length-1].t<gap)return;b.push({t:now,d});let k=0;while(k+1<b.length&&b[k+1].t<=now-ms)k++;if(k)b.splice(0,k)}
+function dlyGet(kind,id){const b=DB[kind+id]||[],lim=Date.now()-dlyMs(id);let r=null;for(const x of b)if(x.t<=lim)r=x;
+  if(kind==='g'&&NA&&NA.snap){try{const s=NA.snap(String(id),String(lim),String(r?r.t:0));if(s){const o=JSON.parse(s);if(o.d?.game){r={t:o.t,d:o.d};b.unshift(r);b.sort((x,y)=>x.t-y.t)}}}catch(e){}}
+  return r}
+const dlyHold=g=>{const c=x=>({...x,score:-1,penaltyScore:undefined,isWinner:false,isQualified:false,toQualify:false,lineups:x.lineups?{...x.lineups,stats:undefined,playersStatistics:undefined}:undefined});
+  return{...g,statusGroup:3,statusText:t('dlyWait'),shortStatusText:t('dlyWait'),gameTime:-1,gameTimeDisplay:'',winner:0,events:[],stages:[],chartEvents:undefined,playByPlay:undefined,widgets:[],topPerformers:undefined,actualPlayTime:undefined,promotedPredictions:undefined,homeCompetitor:c(g.homeCompetitor),awayCompetitor:c(g.awayCompetitor),_hold:1}};
+/* once we have seen the final whistle and the delay has passed since, the real data is safe to show */
+function dlyEnd(g){const w=wEnt(g.id);if(!w)return true;if(g.statusGroup===4){if(!w.end){w.end=Date.now();save()}return Date.now()>=w.end+w.d*1000}return false}
+function dlyGame(g){if(g.statusGroup!==3&&g.statusGroup!==4)return g;if(dlyEnd(g))return g;
+  const r=dlyGet('g',g.id);if(!r)return dlyHold(g);const o=r.d.game,m={...g};for(const k of DLYF)if(k in o||k in g)m[k]=o[k];
+  for(const s of ['homeCompetitor','awayCompetitor']){m[s]={...g[s]};for(const k of DLYC)if(k in o[s]||k in g[s])m[s][k]=o[s][k]}m._dly=1;return m}
+function dlyTable(d,g){ // the table already counts a final we are still hiding: take it out again
+  const h=g.homeCompetitor,a=g.awayCompetitor;for(const s of d.standings||[]){let ch=false;for(const r of s.rows||[]){const me=r.competitor?.id===h.id?h:r.competitor?.id===a.id?a:null;if(!me)continue;const f=r.detailedRecentForm||[];if(!f.some(x=>x.id===g.id))continue;
+      const op=me===h?a:h,w=me.score>op.score,e=me.score===op.score;ch=true;r.gamePlayed--;if(w)r.gamesWon--;else if(e)r.gamesEven--;else r.gamesLost--;if(r.for!=null){r.for-=me.score;r.against-=op.score;r.ratio=r.for-r.against}if(g.sportId===1)r.points-=w?3:e?1:0;r.detailedRecentForm=f.filter(x=>x.id!==g.id);if(r.recentForm)r.recentForm=r.recentForm.slice(1)}
+    if(ch&&g.sportId===1){const by=new Map();for(const r of s.rows){const k=r.groupNum||0;if(!by.has(k))by.set(k,[]);by.get(k).push(r)}s.rows=[...by.values()].flatMap(L=>L.sort((x,y)=>y.points-x.points||y.ratio-x.ratio||y.for-x.for).map((r,i)=>(r.position=i+1,r)))}}}
+function dlyFix(d){const ids=new Set(dlyIds());if(!ids.size||!d||typeof d!=='object')return d;
+  const fin=[];const walk=(o,dep)=>{if(!o||typeof o!=='object'||dep>7)return o;if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=walk(o[i],dep+1);return o}
+    if(o.homeCompetitor&&o.awayCompetitor&&ids.has(o.id)&&o.statusGroup)return dlyGame(o);for(const k in o){const v=o[k];if(v&&typeof v==='object')o[k]=walk(v,dep+1)}return o};
+  if(d.standings)for(const id of ids){const r=DRAW[id]?.d?.game;if(r&&r.statusGroup===4&&!dlyEnd(r))fin.push(r)}
+  for(const g of fin)dlyTable(d,g);
+  if(Array.isArray(d.news)){const mx=Math.max(...[...ids].map(dlyMs));d.news=d.news.filter(n=>!(new Date(n.publishDate)>Date.now()-mx))}
+  return walk(d,0)}
+async function dlyRaw(id){const u=new URL(API+'game/');const p={appTypeId:5,langId:S.lang==='he'?2:1,timezoneName:TZ,userCountryId:6,gameId:id};for(const k in p)u.searchParams.set(k,p[k]);
+  const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();DRAW[id]={t:Date.now(),d};dlyRec('g',+id,d);if(d.game)dlyEnd(d.game);return d}
+/* game page: the whole saved copy, not only the score */
+async function dlyApi(path,params){
+  if(params.langId)return null;
+  if(path==='game/'){const id=+params.gameId;if(!dlyMs(id))return null;const c=DRAW[id],d=c&&Date.now()-c.t<dlyGap(id)?c.d:await dlyRaw(id);if(!d.game||(d.game.statusGroup!==3&&d.game.statusGroup!==4)||dlyEnd(d.game))return d;
+    const r=dlyGet('g',id);return{...d,game:r?{...r.d.game,widgets:[],_dly:1}:dlyHold(d.game)}}
+  if(path==='game/stats/'){const id=+params.games;if(!dlyMs(id))return null;const w=wEnt(id),real=DRAW[id]?.d?.game;if(real&&dlyEnd(real))return null;
+    const last=(DB['s'+id]||[]).slice(-1)[0];if(!last||Date.now()-last.t>14000){const u=new URL(API+path);const p={appTypeId:5,langId:S.lang==='he'?2:1,timezoneName:TZ,userCountryId:6,games:id};for(const k in p)u.searchParams.set(k,p[k]);const r=await fetch(u);if(r.ok)dlyRec('s',id,await r.json())}
+    return dlyGet('s',id)?.d||{}}
+  return null}
+/* keep collecting copies while the app is open, on any screen */
+setInterval(()=>{if(document.hidden)return;for(const id of dlyIds()){const c=DRAW[id];if(c&&(Date.now()-c.t<dlyGap(id)||(c.d.game?.statusGroup===4&&Date.now()-c.t<60000)))continue;const st=c?.d?.game?.startTime;if(c&&c.d.game?.statusGroup===2&&new Date(st)-Date.now()>5*60e3&&Date.now()-c.t<60000)continue;dlyRaw(id).catch(()=>{})}},1500);
+const dlyTxt=s=>s<60?`${s} ${t('secs')}`:s%60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} ${t('mins')}`:`${s/60} ${t('mins')}`;
+const watchLbl=g=>{const w=wEnt(g.id);return !w?t('imWatching'):w.d>0?t('dlyOn').replace('{n}',dlyTxt(w.d)):t('watchingNow')};
+function watchSheet(g,after){
+  const w=wEnt(g.id);let d=w?w.d||0:(S.lastDelay??60);const P=[15,30,60,120,300,600];
+  const draw=()=>{const m=Math.floor(d/60),s=d%60;
+    openSheet(`<div class="simts"><h2 style="margin:4px 44px 4px 0">${esc(t('imWatching'))}</h2><p class="note" style="text-align:start;margin:0 0 12px">${esc(t('dlyTx'))}</p>
+      <div class="chips">${P.map(x=>`<button type="button" class="pill${d===x?' on':''}" data-dp="${x}">${esc(dlyTxt(x))}</button>`).join('')}</div>
+      <div class="dlyc"><label><input class="fld" id="dlm" type="number" inputmode="numeric" min="0" max="180" value="${m}"><small>${esc(t('mins'))}</small></label><b>:</b><label><input class="fld" id="dls" type="number" inputmode="numeric" min="0" max="59" value="${s}"><small>${esc(t('secs'))}</small></label></div>
+      <p class="note" style="text-align:start">${esc(t(NA?'dlyNative':'dlyWeb'))}</p>
+      <div class="cdbar" style="flex-direction:column;gap:8px;align-items:stretch"><button type="button" class="pill on" id="dlgo">${ic('tv')} ${esc(t('dlyGo'))}</button><button type="button" class="pill${w&&!w.d?' on':''}" id="dlmute">${esc(t('dlyMute'))}</button>${w?`<button type="button" class="pill" id="dloff">${ic('x')} ${esc(t('dlyOff'))}</button>`:''}</div></div>`);
+    document.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{d=+b.dataset.dp;draw()});
+    const rd=()=>{d=Math.max(0,Math.min(180,parseInt($('dlm').value,10)||0))*60+Math.max(0,Math.min(59,parseInt($('dls').value,10)||0))};$('dlm').onchange=$('dls').onchange=rd;
+    $('dlgo').onclick=()=>{rd();if(!d){toast(t('dlyZero'));return}setWatching(g,true,d);closeSheet();after()};$('dlmute').onclick=()=>{setWatching(g,true,0);closeSheet();after()};
+    if($('dloff'))$('dloff').onclick=()=>{setWatching(g,false);closeSheet();after()}};
+  draw()}
 async function api(path,params={}){
+  if(dlyIds().length){const x=await dlyApi(path,params);if(x)return x;if(path==='standings/'&&params.live){params={...params};delete params.live}}
   const u=new URL(API+path);
   const p={appTypeId:5,langId:S.lang==='he'?2:1,timezoneName:TZ,userCountryId:6,...params};
   for(const k in p)u.searchParams.set(k,p[k]);
   const r=await fetch(u);
   if(!r.ok)throw new Error('HTTP '+r.status);
-  return r.json();
+  const d=await r.json();return params.langId?d:dlyFix(d);
 }
 
 let timer=null,route='',viewData={};
@@ -1034,7 +1104,7 @@ const CLK={};
 function clkSec(g){const m=parseInt(g.gameTimeDisplay,10);if(!(m>0))return null;const now=Date.now();let c=CLK[g.id];
   if(!c||c.m!==m){let base=(m-1)*60;
     if(c&&m===c.m+1)c={m,t0:now};
-    else if(!c){const el=(now-Date.parse(g.startTime))/1000;c={m,t0:(m<=46&&el>=base&&el<base+60)?now-(el-base)*1000:now}}
+    else if(!c){const el=(now-dlyMs(g.id)-Date.parse(g.startTime))/1000;c={m,t0:(m<=46&&el>=base&&el<base+60)?now-(el-base)*1000:now}}
     else c={m,t0:now};CLK[g.id]=c}
   return (m-1)*60+Math.min(59,Math.floor((now-c.t0)/1000))}
 const fmtClk=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
@@ -1097,7 +1167,7 @@ const lastScore={};
 const lastSg={};
 function watchScores(games){
   for(const g of games){
-    const h=g.homeCompetitor.score,a=g.awayCompetitor.score,prev=lastScore[g.id];lastScore[g.id]=[h,a];
+    if(g._hold)continue;const h=g.homeCompetitor.score,a=g.awayCompetitor.score,prev=lastScore[g.id]?.[0]<0?null:lastScore[g.id];lastScore[g.id]=[h,a];
     const psg=lastSg[g.id];lastSg[g.id]=g.statusGroup;
     if(psg===2&&g.statusGroup===3&&(isMineTeam(g.homeCompetitor.id)||isMineTeam(g.awayCompetitor.id))&&S.alerts.kickoff){toast(`${g.sportId===2?t('tipoff'):t('kickoff2')} · ${g.homeCompetitor.name} – ${g.awayCompetitor.name}`);buzz([60,40,60])}
     if(psg===3&&g.statusGroup===4){const w=[g.homeCompetitor,g.awayCompetitor].find(c=>c.isWinner&&isMineTeam(c.id));if(w)celebrate({title:t('winBig'),sub:`${g.homeCompetitor.name} ${scr(sc(h),sc(a))} ${g.awayCompetitor.name}`,logo:logo(w,160),color:teamBg(w),colors:[teamBg(w),'#ffffff','#ffc400',w.awayColor||'#3d8bff'],sound:true})}
@@ -1105,7 +1175,7 @@ function watchScores(games){
     const el=app.querySelector(`a.row[href="#game-${+g.id}"]`);if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500)}
     const mine=isMineTeam(g.homeCompetitor.id)||isMineTeam(g.awayCompetitor.id);
     if(g.sportId===1){const sc_=h>prev[0]?g.homeCompetitor:a>prev[1]?g.awayCompetitor:null;if(sc_&&isMineTeam(sc_.id))celebrate({title:t('goalBig'),sub:`${g.homeCompetitor.name} ${scr(sc(h),sc(a))} ${g.awayCompetitor.name}`,logo:logo(sc_,160),color:teamBg(sc_),colors:[teamBg(sc_),'#ffffff','#ffc400',sc_.awayColor||'#3d8bff'],sound:true})}
-    if(g.sportId===1&&(mine||S.alerts.leagues)&&S.alerts.goals&&!watchOn(g.id))notify(`${t('goal')} · ${g.homeCompetitor.name} ${scr(sc(h),sc(a))} ${g.awayCompetitor.name}`);
+    if(g.sportId===1&&(mine||S.alerts.leagues)&&S.alerts.goals&&!(watchOn(g.id)&&!dlyMs(g.id)))notify(`${t('goal')} · ${g.homeCompetitor.name} ${scr(sc(h),sc(a))} ${g.awayCompetitor.name}`);
   }
 }
 function syncVersions(d){
@@ -1118,12 +1188,18 @@ function syncVersions(d){
 /* ---------- rows ---------- */
 /* "I'm watching" mode: no alerts or score spoilers for a game you're watching (maybe on a delayed broadcast) */
 const watchOn=id=>{const w=(S.watching||[]).find(x=>x.id===id);return !!w&&w.exp>Date.now()};
-function setWatching(g,on){S.watching=(S.watching||[]).filter(x=>x.exp>Date.now()&&x.id!==g.id);if(on)S.watching.push({id:g.id,exp:Math.max(Date.parse(g.startTime)||Date.now(),Date.now())+(g.sportId===2?4:3.5)*3600e3});save();toast(on?t('watchOn'):t('watchOff'))}
-const watchBtn=g=>g.statusGroup===2||g.statusGroup===3?`<button type="button" class="pill wbtn${watchOn(g.id)?' on':''}" id="wbtn">${ic('tv')} ${esc(watchOn(g.id)?t('watchingNow'):t('imWatching'))}</button>`:'';
+function setWatching(g,on,d=0){
+  const keep=(S.watching||[]).filter(x=>x.exp>Date.now()&&x.id!==g.id);const was=wEnt(g.id);
+  if(on){const w={id:g.id,d,exp:Math.max(Date.parse(g.startTime)||Date.now(),Date.now())+((g.sportId===2?4:3.5)*3600+d)*1e3};if(was?.end)w.end=was.end;S.watching=[...keep,w];if(d)S.lastDelay=d;
+    // what is on the screen now was already seen, so it can stay until the delayed picture catches up
+    if(d&&!(was&&was.d)&&viewData.g?.id===g.id&&!viewData.g._hold)DB['g'+g.id]=[{t:0,d:{game:{...viewData.g}}}];if(d&&viewData.g?.id===g.id&&viewData.st)DB['s'+g.id]=[{t:0,d:viewData.st}]}
+  else{S.watching=keep;delete DB['g'+g.id];delete DB['s'+g.id];delete DB['p'+g.id];delete DRAW[g.id]}
+  delete CLK[g.id];save();toast(!on?t('watchOff'):d?t('dlySet').replace('{n}',dlyTxt(d)):t('watchOn'))}
+const watchBtn=g=>g.statusGroup===2||g.statusGroup===3||wEnt(g.id)?`<button type="button" class="pill wbtn${watchOn(g.id)?' on':''}" id="wbtn">${ic('tv')} ${esc(watchLbl(g))}</button>`:'';
 function gameRow(g,withDate){
   const s=status(g),h=g.homeCompetitor,a=g.awayCompetitor;
   const pcm=myPlayerClubs();const mine=isMineTeam(h.id)||isMineTeam(a.id)||pcm.has(h.id)||pcm.has(a.id);
-  const wsp=g.statusGroup===3&&watchOn(g.id);const showSc=g.statusGroup>=3&&h.score>=0&&!wsp;
+  const wsp=g.statusGroup===3&&watchOn(g.id)&&(!dlyMs(g.id)||g._hold);const showSc=g.statusGroup>=3&&h.score>=0&&!wsp;
   const dateLine=(g.statusGroup!==2||withDate)&&route!=='matches'?`<br><small class="muted">${esc(fmtDate(g.startTime))}</small>`:'';
   return `<a class="row${mine?' mine':''}" href="#game-${+g.id}">
   <div class="st${s.live?' live':''}">${s.live?'<i class="dot"></i>':''}${esc(s.clk?g.gameTimeDisplay:s.txt)}${dateLine}${S.preds[g.id]?`<span class="pk">${ic('target')} ${esc(S.preds[g.id].h)}-${esc(S.preds[g.id].a)}</span>`:''}${plTag(g)}</div>
@@ -1227,11 +1303,11 @@ async function vGame(id,quiet){
     const [gd,st]=await Promise.all([api('game/',{gameId:id}),api('game/stats/',{games:id}).catch(()=>null)]);
     if(route!=='game-'+id)return;
     const g=gd.game;viewData={...viewData,g,st,comps:gd.competitions};watchScores([g]);
-    if(!gameTab&&g.statusGroup===3&&(lmtW(g)||courtOK(g)))gameTab='live';
+    if(!gameTab&&g.statusGroup===3&&((lmtW(g)&&!dlyMs(g.id))||courtOK(g)))gameTab='live';
     if(!gameTab)gameTab=g.sportId===2?(g.statusGroup===2?'h2h':'summary'):(g.statusGroup===2?'h2h':'events');
     drawGame();
-    const fast=g.sportId===2?10000:15000;
-    if(g.statusGroup===3)poll(()=>vGame(id,true),fast);
+    const dl=dlyMs(g.id),fast=dl?2500:g.sportId===2?10000:15000;
+    if(g.statusGroup===3||(dl&&g.statusGroup===2&&new Date(g.startTime)-Date.now()<6e4)||(dl&&DRAW[g.id]?.d?.game?.statusGroup===3))poll(()=>vGame(id,true),fast);
     else if(g.statusGroup===2&&new Date(g.startTime)-Date.now()<3*3600e3)poll(()=>vGame(id,true),60000);
     else clearInterval(timer);
   }catch(e){if(!quiet){app.innerHTML=errBox();bindRetry(()=>vGame(id))}}
@@ -1243,7 +1319,7 @@ function drawGame(){
   const isBB=g.sportId===2;
   const tabs=isBB?[['summary',t('summary')],['box',t('box')],['stats',t('stats')],['h2h',t('h2h')],['table',t('table')]]
                  :[['events',t('events')],...(shotsOK(g)?[['shots',t('shotMap')]]:[]),['lineups',t('lineups')],['pstats',t('pstats')],['stats',t('stats')],['h2h',t('h2h')],['table',t('table')]];
-  const LW=g.statusGroup===3?lmtW(g):null,CT=g.statusGroup===3&&courtOK(g);if(LW||CT)tabs.unshift(['live',t('liveT')]);
+  const LW=g.statusGroup===3&&!dlyMs(g.id)?lmtW(g):null,CT=g.statusGroup===3&&courtOK(g);if(LW||CT)tabs.unshift(['live',t('liveT')]);
   if(!tabs.some(x=>x[0]===gameTab))gameTab=tabs[0][0];
   const scoreStr=hasSc?`${sc(h.score)} - ${sc(a.score)}`:'';
   const bump=prevScore!==null&&prevScore!==scoreStr;prevScore=scoreStr;
@@ -1252,7 +1328,7 @@ function drawGame(){
   const heroStr=`<div class="hero" style="--c1:${teamBg(h)}">
    <a class="cmp" href="#league-${+comp.id}"><img src="${img('Competitions',comp.id,comp.imageVersion,32)}" alt="">${esc(g.competitionDisplayName)}${g.roundNum?' · '+esc(g.roundName||'')+' '+esc(g.roundNum):''}</a>
    <div class="vs"><a href="#team-${+h.id}"><img src="${logo(h,112)}" alt="">${esc(h.name)}</a>
-   <div>${hasSc?`<div class="big n${bump?' bump':''}">${esc(scoreStr)}</div>`:`<div class="big n" style="font-size:30px">${esc(fmtTime(g.startTime))}</div>`}
+   <div>${hasSc?`<div class="big n${bump?' bump':''}">${esc(scoreStr)}</div>`:`<div class="big n" style="font-size:30px">${esc(g._hold?'• •':fmtTime(g.startTime))}</div>`}
    <div class="stt${s.live?' live':''}"${s.clk?` data-clk="${+s.clk}"`:''}>${s.live?'<i class="dot"></i>':''}${esc(g.statusGroup===2?fmtDate(g.startTime):(s.live&&s.txt!==g.statusText?s.txt+' · '+g.statusText:g.statusText))}</div></div>
    <a href="#team-${+a.id}"><img src="${logo(a,112)}" alt="">${esc(a.name)}</a></div>
    ${hasPens(g)?`<div class="penl">${ic('target')} ${esc(pensLine(g))}</div>`:''}
@@ -1274,7 +1350,7 @@ function drawGame(){
   viewData.liveId=null;
   if(CT)courtInto($('livepane'),g,LW);else if(LW)liveInto($('livepane'),g,LW);
   if(gameTab!=='live')renderTab($('tabpane'),g,st,qs);
-  bindCal(g);{const wb=$('wbtn');if(wb)wb.onclick=()=>{setWatching(g,!watchOn(g.id));const on=watchOn(g.id);wb.classList.toggle('on',on);wb.innerHTML=`${ic('tv')} ${esc(on?t('watchingNow'):t('imWatching'))}`}}
+  bindCal(g);{const wb=$('wbtn');if(wb)wb.onclick=()=>watchSheet(viewData.g,()=>{prevScore=null;pbpData=null;vGame(g.id,true).then(()=>{const b=$('wbtn');if(b){b.classList.toggle('on',watchOn(g.id));b.innerHTML=`${ic('tv')} ${esc(watchLbl(g))}`}})})}
 }
 function renderTab(body,g,st,qs){
   const h=g.homeCompetitor,a=g.awayCompetitor;
@@ -1391,7 +1467,7 @@ async function pbpLoad(g){
   let u=g.playByPlay?.feedURL||pbpUrls[g.id];
   if(!u&&pbpUrls[g.id]===undefined){pbpUrls[g.id]=null;try{const d=await api('game/',{gameId:g.id,langId:1});u=pbpUrls[g.id]=d.game?.playByPlay?.feedURL||null}catch(e){pbpUrls[g.id]=undefined}}
   if(!u||!/^https:\/\/[a-z0-9.-]+\.365scores\.com\//i.test(u))return;
-  try{const url=u;const r=await fetch(url);if(!r.ok)return;const d=await r.json();
+  try{const url=u;const r=await fetch(url);if(!r.ok)return;let d=await r.json();if(dlyMs(g.id)){dlyRec('p',g.id,d);d=dlyGet('p',g.id)?.d;if(!d)return}
     if(viewData.g?.id!==g.id)return;pbpData=d;pbpGame=g.id;courtDraw(viewData.g)}catch(e){}
 }
 function courtInto(el,g,L){
@@ -2222,7 +2298,7 @@ async function teamTablesInto(el,c,fx,rs){
     const addMeta=d=>(d.competitions||[]).forEach(x=>meta.set(x.id,x));addMeta(fx);addMeta(rs);
     let games=[...(rs.games||[])],prev=rs.paging?.previousPage,n=0;
     while(prev&&n<4&&games.length&&Math.min(...games.map(g=>new Date(g.startTime).getTime()))>yr){
-      const r=await fetch('https://webws.365scores.com'+prev.replace(/langId=\d+/,'langId='+(S.lang==='he'?2:1)));if(!r.ok)break;const d=await r.json();games=games.concat(d.games||[]);addMeta(d);prev=d.paging?.previousPage;n++}
+      const r=await fetch('https://webws.365scores.com'+prev.replace(/langId=\d+/,'langId='+(S.lang==='he'?2:1)));if(!r.ok)break;const d=dlyFix(await r.json());games=games.concat(d.games||[]);addMeta(d);prev=d.paging?.previousPage;n++}
     games=games.concat(fx.games||[]).filter(g=>new Date(g.startTime).getTime()>yr);
     const comps=new Map();
     for(const g of games){const nm=meta.get(g.competitionId)?.name||g.competitionDisplayName||'';if(/friendl|amistos|ידידות|trophy|gamper/i.test(nm+' '+(g.competitionDisplayName||'')))continue;
@@ -2581,38 +2657,114 @@ async function settle(){
    Basketball: win probability from net points per game (regressed), home edge included.
    Leagues that split after the regular season (Israeli Premier League) are split by each simulated table. */
 let playMode='pred',simComp=null,SIMD={},simRes=null,simBusy=false;
-const SIMN=4000;
+const SIMN=6000;
 const SIMSPLIT={42:{top:6,topRR:2,botRR:1,rel:2}};
 let SIMX={};
 const simX=id=>{const x=SIMX[id]||(SIMX[id]={});x.locks=x.locks||{};x.boost=x.boost||{};x.moves=x.moves||[];x.padj=x.padj||{};x.sel=x.sel||[];x.opt=x.opt||{rw:.5,home:true,chaos:false};return x};
 /* league quality, used when a player joins from another league (a scorer in a stronger league is worth more in a weaker one) */
 const LGQ={7:1,11:.97,25:.95,17:.95,35:.9,572:1.05,573:.92,7685:.85,42:.62,8:.8,104:.78,5930:1,6316:1,138:1};
 const lgq=id=>LGQ[id]??.75;
+const SIMCUPS={572:['UEFA Champions League','ליגת האלופות'],573:['UEFA Europa League','הליגה האירופית'],7685:['UEFA Conference League','קונפרנס ליג'],49:['Israel State Cup','גביע המדינה'],8:['FA Cup','הגביע האנגלי'],9:['EFL Cup','גביע הליגה האנגלי']};
+const SIMUEFA=[572,573,7685],CUPTOP={49:42,8:7,9:7},CUPTWO={9:[4]},CUPNEU={8:[4],49:[4]};
 function simComps(){
-  const seen=new Set(),out=[];
-  for(const c of S.comps)if(typeof c.id==='number'&&(c.sportId===1||c.sportId===2)&&!seen.has(c.id)){seen.add(c.id);out.push(c)}
-  for(const c of [{id:42,name:S.lang==='he'?'ליגת העל':'Israeli Premier League',sportId:1},{id:7,name:'Premier League',sportId:1},{id:103,name:'NBA',sportId:2}])if(!seen.has(c.id)){seen.add(c.id);out.push(c)}
+  const seen=new Set(),out=[];const add=c=>{if(typeof c.id==='number'&&(c.sportId===1||c.sportId===2)&&!seen.has(c.id)){seen.add(c.id);out.push(c)}};
+  S.comps.forEach(add);[{id:42,name:S.lang==='he'?'ליגת העל':'Israeli Premier League',sportId:1},{id:7,name:'Premier League',sportId:1},{id:103,name:'NBA',sportId:2}].forEach(add);
+  for(const k of [572,573,7685,49,8,9])add({id:k,name:SIMCUPS[k][S.lang==='he'?1:0],sportId:1});
   return out;
 }
-async function simFetchFixtures(compId){
-  const all=[],ids=new Set();
-  let d=await api('games/fixtures/',{competitions:compId});
-  const add=gs=>{let n=0;for(const g of gs||[])if(!ids.has(g.id)){ids.add(g.id);all.push(g);n++}return n};
-  add(d.games);
-  for(let i=0;i<90&&d.paging?.nextPage;i++){
-    const r=await fetch('https://webws.365scores.com'+d.paging.nextPage);if(!r.ok)break;d=await r.json();
-    if(!add(d.games))break;
+/* the whole season in parallel 4-week blocks; the paged endpoints are the fallback */
+async function simFetchAll(compId){
+  const d0=new Date();d0.setHours(12,0,0,0);const rg=[];for(let k=-11;k<11;k++){const a=new Date(d0);a.setDate(a.getDate()+28*k);const b=new Date(a);b.setDate(b.getDate()+27);rg.push([a,b])}
+  const m=new Map();let bad=0;
+  const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);const get2=f=>tmo(f(),9000).catch(()=>tmo(f(),15000));
+  await simPool(rg,6,async([a,b])=>{try{const d=await get2(()=>api('games/allscores/',{competitions:compId,startDate:ddmmyyyy(a),endDate:ddmmyyyy(b),showOdds:'false'}));for(const g of d.games||[])if(g.competitionId===compId)m.set(g.id,g)}catch(e){bad++}});
+  if(bad)throw new Error('partial');return[...m.values()].sort((a,b)=>new Date(a.startTime)-new Date(b.startTime));
+}
+async function simFetchPaged(compId){
+  const all=new Map();for(const [ep,dir] of [['games/fixtures/','nextPage'],['games/results/','previousPage']]){let d=await api(ep,{competitions:compId});
+    for(let i=0;i<60;i++){let n=0;for(const g of d.games||[])if(!all.has(g.id)){all.set(g.id,g);n++}if(!n||!d.paging?.[dir])break;const r=await fetch('https://webws.365scores.com'+d.paging[dir]);if(!r.ok)break;d=dlyFix(await r.json())}}
+  return[...all.values()].sort((a,b)=>new Date(a.startTime)-new Date(b.startTime))}
+/* ----- calibrated strength model -----
+   Attack/defence are fitted from every result of the season, corrected for the opponent and with recent games counting more.
+   The constants were tuned on past games (five football leagues and the NBA) and checked on games that were not used for tuning. */
+const SIMP={fb:{K:7,hl:200},bb:{K:8,hl:80,HB:2,SD:12}};
+function simFit(G,now,bb,prior,K0){
+  const P=bb?SIMP.bb:SIMP.fb,K=K0||P.K,T=new Map(),pr=id=>prior?.get(id)||null;
+  const gs=G.map(g=>({h:g.homeCompetitor.id,a:g.awayCompetitor.id,x:+g.homeCompetitor.score,y:+g.awayCompetitor.score,w:Math.pow(.5,Math.max(0,now-new Date(g.startTime))/864e5/P.hl)})).filter(g=>g.x>=0&&g.y>=0);
+  const get=id=>{let t=T.get(id);if(!t){const p=pr(id);t=bb?{net:0}:{at:p?.at||1,de:p?.de||1,pa:p?.at||1,pd:p?.de||1};T.set(id,t)}return t};
+  for(const g of gs){g.H=get(g.h);g.A=get(g.a)}if(prior)for(const id of prior.keys())get(id);
+  if(bb){for(let k=0;k<12;k++){for(const t of T.values())t.s=t.d=0;
+      for(const g of gs){const m=g.x-g.y,hn=g.H.net,an=g.A.net;g.H.s+=g.w*(m-P.HB+an);g.H.d+=g.w;g.A.s+=g.w*(-m+P.HB+hn);g.A.d+=g.w}
+      for(const t of T.values())t.net=t.s/(t.d+K)}
+    return{T,mh:1,ma:1}}
+  let W=0,sh=0,sa=0;for(const g of gs){W+=g.w;sh+=g.w*g.x;sa+=g.w*g.y}
+  const mh=(sh+15)/(W+10),ma=(sa+12.5)/(W+10);
+  for(let k=0;k<14;k++){
+    for(const t of T.values())t.s=t.d=0;
+    for(const g of gs){g.H.s+=g.w*g.x;g.H.d+=g.w*mh*g.A.de;g.A.s+=g.w*g.y;g.A.d+=g.w*ma*g.H.de}
+    for(const t of T.values()){t.at=(t.s+K*t.pa)/(t.d+K);t.s=t.d=0}
+    for(const g of gs){g.A.s+=g.w*g.x;g.A.d+=g.w*mh*g.H.at;g.H.s+=g.w*g.y;g.H.d+=g.w*ma*g.A.at}
+    for(const t of T.values())t.de=(t.s+K*t.pd)/(t.d+K);
   }
-  return all.filter(g=>g.statusGroup===2||g.statusGroup===3||g.statusGroup===1);
+  return{T,mh,ma};
 }
-async function simFetchResults(compId,season){
-  const all=[],ids=new Set();let d=await api('games/results/',{competitions:compId});
-  const add=gs=>{let n=0;for(const g of gs||[])if(!ids.has(g.id)&&g.statusGroup===4){ids.add(g.id);all.push(g);n++}return n};add(d.games);
-  for(let i=0;i<45&&d.paging?.previousPage;i++){const r=await fetch('https://webws.365scores.com'+d.paging.previousPage);if(!r.ok)break;d=await r.json();
-    if(!add(d.games))break;if(season!=null&&(d.games||[]).every(g=>g.seasonNum!==season))break}
-  return all.filter(g=>season==null||g.seasonNum===season).sort((a,b)=>new Date(a.startTime)-new Date(b.startTime));
+/* how the model does on this season's games when each one is predicted only from the games before it */
+function simAccuracy(D,bb){
+  if(D.acc)return D.acc;const R=D.results||[],pl=new Map();let F=null,last=0,n=0,hit=0,home=0;const bins=[[0,0,0],[0,0,0],[0,0,0]];
+  R.forEach((g,i)=>{const h=g.homeCompetitor,a=g.awayCompetitor,ts=+new Date(g.startTime);
+    if((pl.get(h.id)||0)>=5&&(pl.get(a.id)||0)>=5){
+      if(!F||ts-last>20*36e5){F=simFit(R.slice(0,i),ts,bb,D.prior);last=ts}
+      const H=F.T.get(h.id),A=F.T.get(a.id);let p;
+      if(bb){const q=.5*(1+erf((H.net-A.net+SIMP.bb.HB)/SIMP.bb.SD/Math.SQRT2));p=[q,0,1-q]}else p=poisProbs(F.mh*H.at*A.de,F.ma*A.at*H.de);
+      const r=h.score>a.score?0:h.score<a.score?2:1,m=p.indexOf(Math.max(...p));n++;if(m===r)hit++;if(r===0)home++;
+      const b=bins[p[m]<(bb?.6:.45)?0:p[m]<(bb?.75:.6)?1:2];b[0]++;b[1]+=p[m];if(m===r)b[2]++}
+    pl.set(h.id,(pl.get(h.id)||0)+1);pl.set(a.id,(pl.get(a.id)||0)+1)});
+  return D.acc=n>=20?{n,hit:hit/n,home:home/n,bins:bins.filter(b=>b[0]>=8).map(b=>({n:b[0],p:b[1]/b[0],r:b[2]/b[0]}))}:{n};
 }
-/* results rating (Elo): every played game moves both teams, more for a win over a strong side, more for big margins and recent games */
+/* league levels (log goals), measured from this season's games between clubs of different leagues: European cups and domestic cups */
+const LGLVL={7:1.75,11:1.37,17:1.36,25:1.31,35:1.15,73:.93,117:.85,98:.85,57:.8,119:.77,137:.73,153:.68,78:.64,95:.62,111:.57,131:.55,1:.52,84:.45,42:.4,2:.39,74:.29,5618:.19,158:.16,61:.14,122:.08,129:.08,160:.07,5794:.06,163:.03,3:-.01,6803:-.09,170:-.18,136:-.2,628:-.23,5604:-.29,143:-.32,145:-.36,5444:-.39,165:-.4,5632:-.45,43:-.5,407:-.51,5547:-.52,5628:-.59,166:-.61,5640:-.61,4:-.62,5626:-.62,5455:-.65,5825:-.7,5653:-.7,6241:-.86,7852:-.89,5565:-.97,5103:-1.07,5511:-1.09,5577:-1.15,5677:-1.18,8248:-1.3,7698:-1.6,7734:-1.52};
+const LVLX=-1.3;
+const simPool=async(items,n,fn)=>{let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const x=items[i++];try{await fn(x)}catch(e){}}}))};
+const DOMT={};
+async function simPriors(cs){ // strength before the cup: domestic league record x league level
+  const need=cs.filter(c=>!c.mainCompetitionId).map(c=>c.id),mc=new Map(cs.filter(c=>c.mainCompetitionId).map(c=>[c.id,c.mainCompetitionId]));
+  for(let i=0;i<need.length;i+=50){try{const d=await api('competitors/',{competitors:need.slice(i,i+50).join(',')});for(const c of d.competitors||[])if(c.mainCompetitionId)mc.set(c.id,c.mainCompetitionId)}catch(e){}}
+  const lgs=[...new Set(mc.values())].filter(l=>!DOMT[l]);
+  await simPool(lgs,6,async l=>{const d=await api('standings/',{competitions:l});const m=new Map();for(const s of d.standings||[])for(const r of s.rows||[])if(!m.has(r.competitor.id))m.set(r.competitor.id,{P:+r.gamePlayed||0,F:+r.for||0,A:+r.against||0,c:r.competitor});DOMT[l]={m,name:d.competitions?.[0]?.name||''}});
+  const out=new Map();
+  for(const c of cs){const l=mc.get(c.id),L=DOMT[l],r=L?.m.get(c.id),q=(LGLVL[l]??LVLX)/2;let at=1,de=1;
+    if(r&&r.P){let P=0,F=0;for(const x of L.m.values()){P+=x.P;F+=x.F}const mu=F/Math.max(1,P)||1.3;at=(r.F+7*mu)/(r.P+7)/mu;de=(r.A+7*mu)/(r.P+7)/mu}
+    out.set(c.id,{at:at*Math.exp(q),de:de*Math.exp(-q),lg:l,lgn:L?.name||''})}
+  let s=0;for(const v of out.values())s+=Math.log(v.at/v.de)/2;s=Math.exp(s/Math.max(1,out.size));for(const v of out.values()){v.at/=s;v.de*=s}
+  return out;
+}
+/* knockout ties: extra time is a third of a match, then penalties are a coin flip */
+function koGoals(M,h,a,nz,neu,f=1){const H=M.teams[h],A=M.teams[a],mh=neu?M.mu:M.mu*M.HF,ma=neu?M.mu:M.mu*M.AF;return[pois(f*mh*H.att*A.def*nz.a[h]*nz.d[a]),pois(f*ma*A.att*H.def*nz.a[a]*nz.d[h])]}
+function koTie(M,A,B,nz,o={}){ // two legs: A hosts the first one. o.s = [goals A, goals B] after a first leg already played
+  let x=0,y=0,l2=false;if(o.s){[x,y]=o.s;l2=true}else if(o.two){[x,y]=koGoals(M,A,B,nz);l2=true}
+  if(l2){const [b,a]=koGoals(M,B,A,nz);x+=a;y+=b;if(x===y){const [eb,ea]=koGoals(M,B,A,nz,false,1/3);x+=ea;y+=eb}}
+  else{[x,y]=koGoals(M,A,B,nz,o.neu);if(x===y){const e=koGoals(M,A,B,nz,o.neu,1/3);x+=e[0];y+=e[1]}}
+  return x===y?(Math.random()<.5?A:B):x>y?A:B}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* European cups after the league phase: 1-8 straight to the last 16, 9-24 play off, bracket fixed by final position */
+function koUefaFrom16(M,R,nz,hit){ // R[g] = the two last-16 ties [seeded, other] of seed group g: 0 = 7/8, 1 = 5/6, 2 = 3/4, 3 = 1/2
+  const W=R.map(ts=>ts.map(([s,o])=>{hit(0,s);hit(0,o);const w=koTie(M,o,s,nz,{two:true});hit(1,w);return w}));
+  const qf=(x,y)=>{y=shuf(y.slice());return x.map((t,k)=>{const w=koTie(M,y[k],t,nz,{two:true});hit(2,w);return w})};
+  const p=qf(W[3],W[0]),q=shuf(qf(W[2],W[1]));const f=p.map((t,k)=>{const w=koTie(M,q[k],t,nz,{two:true});hit(3,w);return w});
+  const w=koTie(M,f[0],f[1],nz,{neu:true});hit(4,w);return w}
+function koUefa(M,ord,nz,hit){
+  const top=[[6,7],[4,5],[2,3],[0,1]],A=[[8,9],[10,11],[12,13],[14,15]],B=[[22,23],[20,21],[18,19],[16,17]];
+  return koUefaFrom16(M,top.map((t,g)=>{const lo=shuf(B[g].slice()),w=shuf(A[g].map((s,k)=>koTie(M,ord[lo[k]],ord[s],nz,{two:true})));return t.map((s,k)=>[ord[s],w[k]])}),nz,hit)}
+/* NBA: play-in for places 7-8, best-of-seven rounds (2-2-1-1-1), finals home court to the better record */
+function koNBA(M,E,Wc,pts,nz,hit){
+  const pg=(h,a)=>.5*(1+erf((M.teams[h].net+nz.b[h]-M.teams[a].net-nz.b[a]+(M.HB||0))/SIMP.bb.SD/Math.SQRT2));
+  const one=(h,a)=>Math.random()<pg(h,a)?h:a;
+  const ser=(x,y)=>{const px=pg(x,y),py=pg(y,x);let a=0,b=0;for(const hm of [1,1,0,0,1,0,1]){if(Math.random()<(hm?px:1-py))a++;else b++;if(a===4)return x;if(b===4)return y}};
+  const conf=o=>{const s7=one(o[6],o[7]),l=s7===o[6]?o[7]:o[6],s8=one(l,one(o[8],o[9])),s=[...o.slice(0,6),s7,s8],sd=new Map(s.map((t,i)=>[t,i]));s.forEach(t=>hit(0,t));
+    const g=(a,b,st)=>{if(sd.get(a)>sd.get(b))[a,b]=[b,a];const w=ser(a,b);hit(st,w);return w};
+    return g(g(g(s[0],s[7],1),g(s[3],s[4],1),2),g(g(s[1],s[6],1),g(s[2],s[5],1),2),3)};
+  let a=conf(E),b=conf(Wc);if(pts[b]>pts[a]||(pts[a]===pts[b]&&Math.random()<.5))[a,b]=[b,a];const w=ser(a,b);hit(4,w);return w}
+/* results rating (Elo), shown in the team card only: every played game moves both teams, more for a win over a strong side, more for big margins and recent games */
 function simElo(teams,results,bb){
   const E=new Map(teams.map(t=>[t.id,1500]));const n=results.length;const hist=new Map(teams.map(t=>[t.id,[]]));
   results.forEach((g,ix)=>{const h=g.homeCompetitor,a=g.awayCompetitor;if(!E.has(h.id)||!E.has(a.id)||h.score==null||a.score==null||h.score<0)return;
@@ -2625,42 +2777,37 @@ function simElo(teams,results,bb){
 }
 async function simLoad(comp){
   const k=comp.id,c=SIMD[k];if(c&&Date.now()-c.t<20*60e3)return c;
-  const [st,fx]=await Promise.all([api('standings/',{competitions:k,live:'true'}),simFetchFixtures(k)]);
-  const season=fx.find(g=>g.seasonNum)?.seasonNum??null;const results=await simFetchResults(k,season).catch(()=>[]);
+  const [st,all]=await Promise.all([api('standings/',{competitions:k}).catch(()=>({})),simFetchAll(k).catch(()=>simFetchPaged(k))]);
+  const fx=all.filter(g=>g.statusGroup===1||g.statusGroup===2||g.statusGroup===3);
+  const s=(st.standings||[]).find(x=>x.rows?.length)||null;const stage=s?.stageNum;
+  const uefa=SIMUEFA.includes(k),koOn=fx.some(g=>stage!=null&&g.stageNum!=null&&g.stageNum!==stage);
+  const season=fx.find(g=>g.seasonNum)?.seasonNum??s?.seasonNum??null;let results=all.filter(g=>g.statusGroup===4&&+g.homeCompetitor.score>=0&&(season==null||g.seasonNum===season));if(!fx.length&&!s&&results.length){const ls=results[results.length-1].seasonNum;results=results.filter(g=>g.seasonNum===ls)}
+  if(!s||(uefa&&koOn)){const D=await simCupLoad(comp,s,fx,results);SIMD[k]=D;return D}
+  const inStage=L=>{const m=L.filter(g=>g.stageNum===stage);return stage!=null&&m.length?m:L};results=inStage(results);const fxs=inStage(fx);
+  const bb=comp.sportId===2||s.rows[0]?.competitor?.sportId===2;
   let stats=null;for(let a=0;a<3&&!stats;a++){stats=await api('stats/',{competitions:k}).catch(()=>null);if(!stats)await new Promise(r=>setTimeout(r,600))}
-  const s=(st.standings||[]).find(x=>x.rows?.length);if(!s)throw new Error('no table');
-  const rt=new Map();
-  if(comp.sportId!==2&&s.rows[0]?.competitor?.sportId!==2){
-    const pool=async(items,n,fn)=>{let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const x=items[i++];await fn(x)}}))};
-    await pool(s.rows,5,async r=>{try{const d=await api('stats/',{competitions:k,competitors:r.competitor.id});const tb=d?.stats?.athletesStats?.tables||[];
-      const rows=(tb.find(x=>x.id===7)?.rows)||[];rt.set(r.competitor.id,{ratings:rows.map(x=>({id:x.entity.id,name:x.entity.name,iv:x.entity.imageVersion,pos:x.entity.positionShortName||'',r:+x.stats?.[0]?.value||0})).filter(x=>x.r>0),tables:tb})}catch(e){}});
-  }
-  const data={t:Date.now(),comp,s,fx,stats,rt,results};SIMD[k]=data;return data;
+  const rt=new Map();let prior=null;
+  if(uefa)prior=await simPriors(s.rows.map(r=>r.competitor));
+  else if(!bb)await simPool(s.rows,5,async r=>{const d=await api('stats/',{competitions:k,competitors:r.competitor.id});const tb=d?.stats?.athletesStats?.tables||[];
+      const rows=(tb.find(x=>x.id===7)?.rows)||[];rt.set(r.competitor.id,{ratings:rows.map(x=>({id:x.entity.id,name:x.entity.name,iv:x.entity.imageVersion,pos:x.entity.positionShortName||'',r:+x.stats?.[0]?.value||0})).filter(x=>x.r>0),tables:tb})});
+  const data={t:Date.now(),comp,s,fx:fxs,stats,rt,results,prior};SIMD[k]=data;return data;
 }
-function simModel(D){
+function simModel(D,clean){
   const comp=D.comp,s=D.s,bb=comp.sportId===2||s.rows[0]?.competitor?.sportId===2;
-  const X=simX(comp.id);
+  const X=clean?{locks:{},boost:{},moves:[],padj:{},sel:[],opt:{home:true}}:simX(comp.id);
   const teams=s.rows.map(r=>({id:r.competitor.id,c:r.competitor,name:r.competitor.name,grp:r.groupNum||0,P:r.gamePlayed||0,W:r.gamesWon||0,D:r.gamesEven||0,L:r.gamesLost||0,
     GF:+r.for||0,GA:+r.against||0,pts:bb?(r.gamesWon||0):(+r.points||0),pos:r.position,dest:r.destinationNum||0,form:rowForm(r),ppg:+r.ppg||0,oppg:+r.oppg||0}));
   const idx=new Map(teams.map((t,i)=>[t.id,i]));const M0={};
   for(const t of teams)t.pts+=X.padj[t.id]||0;
   const n=teams.length;
-  const P=teams.reduce((a,t)=>a+t.P,0)||1;
-  const mu=Math.max(.6,teams.reduce((a,t)=>a+t.GF,0)/P);
-  const K=6;
-  for(const t of teams){
-    if(bb){const gp=Math.max(1,t.P);let net=t.ppg&&t.oppg?t.ppg-t.oppg:(t.GF-t.GA)/gp;net=net*gp/(gp+8);t.net=net}
-    else{t.att=((t.GF+K*mu)/(t.P+K))/mu;t.def=((t.GA+K*mu)/(t.P+K))/mu}
-    const f5=(t.form||[]).slice(-5);if(f5.length){const pp=f5.reduce((a,x)=>a+(x===1?3:x===0?1:0),0)/f5.length;const f=1+.04*(pp-1.4);if(bb)t.net+=(pp-1.5)*1.2;else{t.att*=f;t.def/=f}}
-    t.share=new Map();
-  }
-  // results rating: who they beat, drew and lost to, weighted toward recent games
-  const EL=simElo(teams,D.results||[],bb);const eAvg=teams.reduce((a,t)=>a+EL.E.get(t.id),0)/teams.length;M0.hist=EL.hist;
-  if(X.opt.home){const hs=teams.map(t=>{const H=EL.hist.get(t.id)||[];const hm=H.filter(x=>x.home),aw=H.filter(x=>!x.home);
-      const pp=L=>L.reduce((a,x)=>a+(x.res===1?3:x.res===.5?1:0),0);return{t,hp:pp(hm),hn:hm.length,ap:pp(aw),an:aw.length}});
-    const lh=hs.reduce((a,x)=>a+x.hp,0)/Math.max(1,hs.reduce((a,x)=>a+x.hn,0)),la=hs.reduce((a,x)=>a+x.ap,0)/Math.max(1,hs.reduce((a,x)=>a+x.an,0)),k=10;
-    for(const x of hs){const r=((x.hp+k*lh)/(x.hn+k))/Math.max(.2,(x.ap+k*la)/(x.an+k));const base=lh/Math.max(.2,la);x.t.hb=Math.max(.92,Math.min(1.08,Math.pow(r/base,.35)))}}
-  for(const t of teams){t.elo=EL.E.get(t.id);const dz=(t.elo-eAvg)/400;if(bb)t.net+=dz*14*.6;else{const m=Math.exp(dz*.9*.6);t.att*=Math.sqrt(m);t.def/=Math.sqrt(m)}}
+  // strength: fitted from the season's results, corrected for the opponent, recent games count more
+  const RR=(D.results||[]).filter(g=>idx.has(g.homeCompetitor.id)&&idx.has(g.awayCompetitor.id));
+  const FT=simFit(RR,D.now||Date.now(),bb,D.prior,D.prior?10:0),mu=bb?1:Math.sqrt(FT.mh*FT.ma);
+  const gpT=teams.reduce((a,t)=>a+t.P,0)||1,mg=teams.reduce((a,t)=>a+t.GF,0)/gpT||1.3;
+  for(const t of teams){const f=FT.T.get(t.id);
+    if(bb)t.net=f?f.net:(t.ppg-t.oppg)*t.P/(t.P+8)||0;
+    else{t.att=f?f.at:(t.GF+7*mg)/(t.P+7)/mg;t.def=f?f.de:(t.GA+7*mg)/(t.P+7)/mg}t.share=new Map()}
+  const EL=clean?{hist:null}:simElo(teams,RR,bb);M0.hist=EL.hist;if(EL.E)for(const t of teams)t.elo=EL.E.get(t.id);
   // squad rating = average of the best 11 365 ratings, after the scenario's signings and departures
   const O=X.opt;
   if(D.rt&&D.rt.size){
@@ -2678,7 +2825,7 @@ function simModel(D){
     if(ti!=null){if(bb)teams[ti].net+=sh*8;else teams[ti].att*=1+sh*.55}
   }
   if(O.chaos)for(const t of teams){if(bb)t.net*=.5;else{t.att=Math.pow(t.att,.5);t.def=Math.pow(t.def,.5)}}
-  const HF=O.home?1.12:1,AF=O.home?.9:1,HB=O.home?2.5:0;
+  const HF=O.home&&!bb?FT.mh/mu:1,AF=O.home&&!bb?FT.ma/mu:1,HB=O.home?SIMP.bb.HB:0;
   for(const t of teams){const b=X.boost[t.id]||0;if(b){if(bb)t.net+=b*20;else{t.att*=1+b;t.def*=1-b*.7}}
     t.rating=bb?Math.max(1,Math.min(99,Math.round(50+t.net*3))):Math.max(1,Math.min(99,Math.round(50+35*Math.log(t.att/t.def))))}
   const fx=D.fx.filter(g=>idx.has(g.homeCompetitor.id)&&idx.has(g.awayCompetitor.id)).map(g=>{
@@ -2697,7 +2844,7 @@ function simModel(D){
     const have=teams.filter(t=>t.sos!=null).sort((a,b)=>a.sos-b.sos);have.forEach((t,i)=>t.sosRank=i+1);
     const haveP=teams.filter(t=>t.sosP!=null).sort((a,b)=>a.sosP-b.sosP);haveP.forEach((t,i)=>t.sosPRank=i+1);
     const vals=have.map(t=>t.sos),lo=Math.min(...vals),hi=Math.max(...vals);for(const t of have)t.sosIdx=Math.round(hi>lo?100*(hi-t.sos)/(hi-lo):50)}
-  return{teams,idx,fx,bb,mu,HF,AF,sqAvg:M0.sqAvg,hist:M0.hist,played:teams.reduce((a,t)=>a+t.P,0)/Math.max(1,teams.length),split:SIMSPLIT[comp.id]||null,groups:[...new Set(teams.map(t=>t.grp))]};
+  return{teams,idx,fx,bb,mu,HF,AF,HB,sqAvg:M0.sqAvg,hist:M0.hist,played:teams.reduce((a,t)=>a+t.P,0)/Math.max(1,teams.length),split:SIMSPLIT[comp.id]||null,groups:[...new Set(teams.map(t=>t.grp))],ko:SIMUEFA.includes(comp.id)&&n>=24?'uefa':comp.id===103&&n===30?'nba':null};
 }
 function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return s*y}
 function pois(l){const L=Math.exp(-l);let k=0,p=1;do{k++;p*=Math.random()}while(p>L&&k<12);return k-1}
@@ -2707,10 +2854,10 @@ const DCR=-.08;
 function dcScore(lh,la){const tmax=Math.max(1-DCR,1-lh*la*DCR);for(let k=0;k<20;k++){const x=pois(lh),y=pois(la);
   const tau=x===0&&y===0?1-lh*la*DCR:x===0&&y===1?1+lh*DCR:x===1&&y===0?1+la*DCR:x===1&&y===1?1-DCR:1;if(Math.random()*tmax<=tau)return[x,y]}return[pois(lh),pois(la)]}
 function simPlay(M,f,pts,gf,ga,w,nz){
-  if(M.bb){let p=f.p;if(nz&&!f.lock){const z=(f.z??0)+(nz.b[f.h]-nz.b[f.a])/12;p=.5*(1+erf(z/Math.SQRT2))}let hw=f.lock?f.lock==='h':Math.random()<p;if(hw){pts[f.h]++;w[f.h]++}else{pts[f.a]++;w[f.a]++}return}
+  if(M.bb){let p=f.p;if(nz&&!f.lock){const z=(f.z??0)+(nz.b[f.h]-nz.b[f.a])/12;p=.5*(1+erf(z/Math.SQRT2))}let hw=f.lock?f.lock==='h':Math.random()<p;if(hw){pts[f.h]++;w[f.h]++}else{pts[f.a]++;w[f.a]++}return hw?0:2}
   let x,y;if(f.lock){x=f.lock==='h'?2:1;y=f.lock==='a'?2:1}else{const lh=nz?f.lh*nz.a[f.h]*nz.d[f.a]:f.lh,la=nz?f.la*nz.a[f.a]*nz.d[f.h]:f.la;[x,y]=dcScore(lh,la)}
   gf[f.h]+=x;ga[f.h]+=y;gf[f.a]+=y;ga[f.a]+=x;
-  if(x>y)pts[f.h]+=3;else if(x<y)pts[f.a]+=3;else{pts[f.h]++;pts[f.a]++}
+  if(x>y){pts[f.h]+=3;return 0}if(x<y){pts[f.a]+=3;return 2}pts[f.h]++;pts[f.a]++;return 1
 }
 function simRank(M,ids,pts,gf,ga){
   const r=ids.map(i=>[i,pts[i],gf[i]-ga[i],gf[i],Math.random()]);
@@ -2721,34 +2868,72 @@ function simRun(M,N,done){
     best=new Int16Array(n).fill(999),worst=new Int16Array(n),top=new Float64Array(n);
   const base=M.teams.map(t=>t.pts),bgf=M.teams.map(t=>t.GF),bga=M.teams.map(t=>t.GA);
   const groups=M.groups.length>1&&!M.split?M.groups.map(gn=>M.teams.map((t,i)=>t.grp===gn?i:-1).filter(i=>i>=0)):[M.teams.map((_,i)=>i)];
+  const fin=new Int16Array(n),koC=M.ko?Array.from({length:5},()=>new Float64Array(n)):null,hit=(st,i)=>{koC[st][i]++};
+  // which upcoming results help whom: outcome counts, and how often each team reached each target with that outcome
+  const TG=M.targets||[],LV=TG.length?(M.lev=nextRound(M)):[],lvO=new Uint8Array(LV.length),lvIx=new Map(LV.map((f,i)=>[f,i]));
+  const lvN=LV.map(()=>[0,0,0]),lvH=LV.map(()=>[0,1,2].map(()=>new Float64Array(n*TG.length)));
   let k=0;
   const step=()=>{
-    const end=Math.min(N,k+400);
+    if(M.dead)return;const end=Math.min(N,k+(M.fx.length>500?100:300));
     for(;k<end;k++){
       const pts=base.slice(),gf=bgf.slice(),ga=bga.slice(),w=new Float64Array(n);
       const unc=Math.min(.12,.05+.6/Math.max(4,M.played||10));const nz={a:new Float64Array(n),d:new Float64Array(n),b:new Float64Array(n)};
       for(let i=0;i<n;i++){nz.a[i]=Math.exp(gauss()*unc);nz.d[i]=Math.exp(gauss()*unc*.8);nz.b[i]=gauss()*2.2}
-      for(const f of M.fx)simPlay(M,f,pts,gf,ga,w,nz);
+      for(const f of M.fx){const o=simPlay(M,f,pts,gf,ga,w,nz);const li=lvIx.get(f);if(li!==undefined)lvO[li]=o}
+      let champ=-1;
       if(M.split){
         const ord=simRank(M,groups[0],pts,gf,ga),T=ord.slice(0,M.split.top),B=ord.slice(M.split.top);
         const rr=(list,times)=>{for(let x=0;x<list.length;x++)for(let y=x+1;y<list.length;y++)for(let r=0;r<times;r++){const hf=(r%2===0)!==(Math.random()<.5&&times===1);const h=hf?list[x]:list[y],a=hf?list[y]:list[x];
           const th=M.teams[h],ta=M.teams[a];simPlay(M,{h,a,lh:M.mu*th.att*ta.def*M.HF*(th.hb||1),la:M.mu*ta.att*th.def*M.AF/(th.hb||1)},pts,gf,ga,w,nz)}};
         rr(T,M.split.topRR);rr(B,M.split.botRR);
         const fT=simRank(M,T,pts,gf,ga),fB=simRank(M,B,pts,gf,ga);
-        fT.forEach((i,p)=>{pos[i][p+1]++;top[i]++});fB.forEach((i,p)=>pos[i][M.split.top+p+1]++);
-      }else for(const gl of groups){const o=simRank(M,gl,pts,gf,ga);o.forEach((i,p)=>pos[i][p+1]++)}
+        fT.forEach((i,p)=>{pos[i][p+1]++;top[i]++;fin[i]=p+1});fB.forEach((i,p)=>{pos[i][M.split.top+p+1]++;fin[i]=M.split.top+p+1});
+      }else{const os=groups.map(gl=>{const o=simRank(M,gl,pts,gf,ga);o.forEach((i,p)=>{pos[i][p+1]++;fin[i]=p+1});return o});
+        if(M.ko==='uefa')champ=koUefa(M,os[0],nz,hit);else if(M.ko==='nba'&&os.length===2)champ=koNBA(M,os[0],os[1],pts,nz,hit)}
+      for(let l=0;l<LV.length;l++){const o=lvO[l],H=lvH[l][o];lvN[l][o]++;for(let q=0;q<TG.length;q++)for(let i=0;i<n;i++)if(TG[q].ko?champ===i:TG[q].f(fin[i]))H[q*n+i]++}
       for(let i=0;i<n;i++){ptsSum[i]+=pts[i];if(pts[i]<ptsMin[i])ptsMin[i]=pts[i];if(pts[i]>ptsMax[i])ptsMax[i]=pts[i]}
     }
     if(k<N)setTimeout(step,0);
     else{
       const out=M.teams.map((t,i)=>{let ex=0,b=999,wv=0;for(let p=1;p<=n;p++){const c=pos[i][p];if(c){ex+=p*c;if(p<b)b=p;if(p>wv)wv=p}}
         let med=0,acc=0;for(let p=1;p<=n;p++){acc+=pos[i][p];if(acc>=N/2){med=p;break}}
-        return{i,t,ptsAvg:ptsSum[i]/N,ptsMin:ptsMin[i],ptsMax:ptsMax[i],expPos:ex/N,best:b,worst:wv,med,dist:Array.from(pos[i]).slice(1).map(c=>c/N),topP:top[i]/N}});
+        return{i,t,ptsAvg:ptsSum[i]/N,ptsMin:ptsMin[i],ptsMax:ptsMax[i],expPos:ex/N,best:b,worst:wv,med,dist:Array.from(pos[i]).slice(1).map(c=>c/N),topP:top[i]/N,ko:koC?koC.map(a=>a[i]/N):null}});
+      M.levR=LV.map((f,l)=>({f,n:lvN[l],h:lvH[l]}));
       done(out,N);
     }
   };
   step();
 }
+/* the next round: the coming fixtures until every team would play twice (NBA: the next 15 games) */
+function nextRound(M){const L=M.fx.slice().sort((a,b)=>new Date(a.g.startTime)-new Date(b.g.startTime)),seen=new Set(),out=[];
+  for(const f of L){if(seen.has(f.h)||seen.has(f.a))continue;seen.add(f.h);seen.add(f.a);out.push(f);if(out.length>=(M.bb?15:18)||seen.size>=M.teams.length)break}return out}
+/* what a team can play for: each target is a test on the final position */
+function simTargets(D,M){
+  const n=M.teams.length,Z=simZones(D,M),T=[];const multi=M.groups.length>1&&!M.split;
+  if(M.ko)T.push({k:'champ',l:t('simWin'),ko:4});
+  if(M.split){T.push({k:'win',l:t('simWin'),f:p=>p===1},{k:'top',l:t('simTop6'),f:p=>p<=M.split.top},{k:'safe',l:t('simSafe'),f:p=>p<=n-M.split.rel});return T}
+  T.push({k:'win',l:multi||M.ko?t('simFirst'):t('simWin'),f:p=>p===1});
+  const size=multi?n/M.groups.length:n;
+  const zs=Z.list.map(d=>{const ps=[...Z.z].filter(([,v])=>v.num===d.num).map(([k])=>+k.split(':')[1]);return{d,a:Math.min(...ps),b:Math.max(...ps)}}).sort((x,y)=>x.a-y.a);
+  for(const z of zs)if(z.a<=size/2){if(z.b>1)T.push({k:'z'+z.d.num,l:z.d.name,f:p=>p<=z.b})}
+  const lo=zs.filter(z=>z.a>size/2);if(lo.length)T.push({k:'safe',l:t('simSafe'),f:p=>p<lo[lo.length-1].a});
+  return T}
+const tgP=(r,T)=>T.ko?r.ko?.[T.ko]||0:r.dist.reduce((a,p,ix)=>a+(T.f(ix+1)?p:0),0);
+/* odds after every round so far: rebuild the table as it was, simulate the rest of the season from there */
+async function simHistory(D,M0){
+  if(D.oh)return D.oh;const n=M0.teams.length,rnd=M0.bb?n:n/2,R=(D.results||[]).filter(g=>M0.idx.has(g.homeCompetitor.id)&&M0.idx.has(g.awayCompetitor.id));
+  const tot=Math.floor(R.length/rnd),first=Math.min(3,tot);if(tot<3)return D.oh=[];
+  const ks=[];const m=Math.min(12,tot-first+1);for(let i=0;i<m;i++)ks.push(Math.round((first+(tot-first)*i/Math.max(1,m-1))*rnd));
+  const tab=k=>{const T=new Map(D.s.rows.map(r=>[r.competitor.id,{competitor:r.competitor,groupNum:r.groupNum,gamePlayed:0,gamesWon:0,gamesEven:0,gamesLost:0,for:0,against:0,points:0,position:0}]));
+    for(const g of R.slice(0,k)){const h=T.get(g.homeCompetitor.id),a=T.get(g.awayCompetitor.id),x=+g.homeCompetitor.score,y=+g.awayCompetitor.score;h.gamePlayed++;a.gamePlayed++;h.for+=x;h.against+=y;a.for+=y;a.against+=x;
+      if(x>y){h.gamesWon++;a.gamesLost++;h.points+=3}else if(x<y){a.gamesWon++;h.gamesLost++;a.points+=3}else{h.gamesEven++;a.gamesEven++;h.points++;a.points++}}return T};
+  const full=tab(R.length),adj=new Map(D.s.rows.map(r=>{const c=full.get(r.competitor.id);return[r.competitor.id,!M0.bb&&c.gamePlayed===(+r.gamePlayed||0)?(+r.points||0)-c.points:0]}));
+  const out=[];
+  for(const k of [...new Set(ks)].filter(k=>k<R.length)){
+    const T=tab(k);for(const [id,r] of T)r.points+=adj.get(id)||0;const now=+new Date(R[k-1].startTime)+36e5;
+    const Mh=simModel({comp:D.comp,s:{...D.s,rows:[...T.values()]},fx:[...R.slice(k),...D.fx],results:R.slice(0,k),prior:D.prior,rt:D.rt,now},true);
+    const res=await new Promise(ok=>simRun(Mh,M0.bb?400:800,ok));out.push({t:now,res:new Map(res.map(r=>[r.t.id,{dist:r.dist,ko:r.ko}]))})}
+  return D.oh=out}
 /* zones: which destination each final position leads to, taken from today's table */
 function simZones(D,M){
   const s=D.s,z=new Map();const dn=new Map((s.destinations||[]).map(d=>[d.num,d]));
@@ -2771,27 +2956,161 @@ function simScorers(D,M,res){
     return{e,v,proj:v+rate*rem,team:ti!=null?M.teams[ti]:null,moved:!!mv}}).sort((a,b)=>b.proj-a.proj);
   return{goals:proj(get(1),get(2)),assists:proj(get(3),get(4))};
 }
+/* ================= knockout cups ================= */
+const cupWinner=(gs,A,B)=>{let x=0,y=0,q=null;for(const g of gs){const h=g.homeCompetitor,a=g.awayCompetitor,s=h.id===A;x+=s?+h.score:+a.score;y+=s?+a.score:+h.score;
+    for(const c of [h,a])if(c.isQualified||c.toQualify||(gs.length===1&&c.isWinner))q=c.id;
+    if(h.penaltyScore>=0&&a.penaltyScore>=0&&h.penaltyScore!==a.penaltyScore)q=(h.penaltyScore>a.penaltyScore?h:a).id}
+  return x>y?A:y>x?B:q||A};
+async function simCupLoad(comp,table,fx,results){
+  const cs=new Map(),tie=new Map();const see=g=>{for(const c of [g.homeCompetitor,g.awayCompetitor])if(!cs.has(c.id))cs.set(c.id,c)};
+  const live=fx.filter(g=>g.stageNum!=null&&(!table||!SIMUEFA.includes(comp.id)||g.stageNum!==table.stageNum));
+  const stage=live.length?Math.min(...live.map(g=>g.stageNum)):Math.max(...results.map(g=>g.stageNum||0));
+  const put=(g,done)=>{const a=g.homeCompetitor.id,b=g.awayCompetitor.id,k=[a,b].sort((x,y)=>x-y).join('-');let o=tie.get(k);if(!o)tie.set(k,o={k,played:[],next:[]});(done?o.played:o.next).push(g)};
+  const rs=results.filter(g=>g.stageNum===stage);rs.forEach(g=>{see(g);put(g,true)});live.filter(g=>g.stageNum===stage).forEach(g=>{see(g);put(g,false)});
+  const ties=[],through=[],out=new Set();const byT=(a,b)=>new Date(a.startTime)-new Date(b.startTime);
+  for(const o of tie.values()){o.played.sort(byT);o.next.sort(byT);const f=o.played[0]||o.next[0],A=f.homeCompetitor.id,B=f.awayCompetitor.id;
+    if(!o.next.length){const w=cupWinner(o.played,A,B);through.push(w);out.add(w===A?B:A);continue}
+    if(o.played.length)ties.push({k:o.k,A,B,two:true,g:o.next[0],s:[+f.homeCompetitor.score,+f.awayCompetitor.score]});
+    else ties.push({k:o.k,A,B,two:o.next.length>1,g:o.next[0]})}
+  const lost=new Set(out);{const old=new Map();for(const g of results)if(g.stageNum<stage&&g.stageNum!==table?.stageNum){const a=g.homeCompetitor.id,b=g.awayCompetitor.id,k=g.stageNum+':'+[a,b].sort((x,y)=>x-y).join('-');if(!old.has(k))old.set(k,[]);old.get(k).push(g)}
+    var adv=[];for(const gs of old.values()){gs.sort(byT);const A=gs[0].homeCompetitor.id,B=gs[0].awayCompetitor.id,w=cupWinner(gs,A,B);lost.add(w===A?B:A);adv.push([gs[0].stageNum,w,gs[0]])}}
+  const inn=new Set([...through,...ties.flatMap(x=>[x.A,x.B])]);const un=[];
+  if(SIMUEFA.includes(comp.id)&&table){if(inn.size+0===16&&table.rows.length>=24){const top=table.rows.slice().sort((a,b)=>a.position-b.position).slice(0,8);if(top.every(r=>!inn.has(r.competitor.id)))for(const r of top){cs.set(r.competitor.id,r.competitor);through.push(r.competitor.id);inn.add(r.competitor.id)}}}
+  else if(live.length){ // some ties are not published yet: fill the round with clubs that are still in the cup
+    let need=0;const have=ties.length*2+(tie.size-ties.length)*2;let p=2;while(p<have)p*=2;need=p-have;
+    if(need){const last=Math.max(0,...adv.map(a=>a[0]));for(const [sn,w,g] of adv)if(sn===last&&!inn.has(w)&&!lost.has(w)&&un.length<need){see(g);un.push(w);inn.add(w)}
+      if(CUPTOP[comp.id]){const d=await api('standings/',{competitions:CUPTOP[comp.id]}).catch(()=>({}));const top=(d.standings||[]).flatMap(s=>s.rows||[]).map(r=>r.competitor).filter(c=>!inn.has(c.id)&&!lost.has(c.id));
+        const room=need-un.length;if(top.length>room)un.splice(Math.max(0,need-top.length));for(const c of top)if(un.length<need){cs.set(c.id,c);un.push(c.id);inn.add(c.id)}}
+      if(un.length%2)un.pop()}}
+  const alive=[...new Set([...ties.flatMap(x=>[x.A,x.B]),...through,...un])];
+  const D={t:Date.now(),cup:true,comp,table,ties,through,un,cs,results,alive,stage:live.find(g=>g.stageNum===stage)?.stageName||rs[0]?.stageName||''};
+  if(alive.length>1)D.prior=await simPriors(alive.map(id=>cs.get(id)));
+  return D;
+}
+function cupModel(D){
+  const X=simX(D.comp.id),mh=1.55,ma=1.25,mu=Math.sqrt(mh*ma);
+  const uefa=SIMUEFA.includes(D.comp.id)&&D.table;const F=uefa?simFit(D.results,Date.now(),false,D.prior,10):null;const rk=new Map((D.table?.rows||[]).map(r=>[r.competitor.id,r.position]));
+  const teams=D.alive.map(id=>{const p=D.prior.get(id)||{at:1,de:1},f=F?.T.get(id),c=D.cs.get(id),b=X.boost[id]||0;const att=(f?f.at:p.at)*(1+b),def=(f?f.de:p.de)*(1-b*.7);
+    return{id,c,name:c.name,att,def,lgn:p.lgn,rk:rk.get(id)||0,rating:Math.max(1,Math.min(99,Math.round(50+24*Math.log(att/def))))}});
+  return{teams,idx:new Map(teams.map((x,i)=>[x.id,i])),mu,HF:mh/mu,AF:ma/mu,uefa};
+}
+function cupRun(D,M,N,done){
+  const n=M.teams.length,X=simX(D.comp.id),reach={},fin=new Map(),adv=new Float64Array(n),ix=id=>M.idx.get(id);
+  const ties=D.ties.map(x=>({...x,a:ix(x.A),b:ix(x.B),lock:X.locks[x.k]})),thr=D.through.map(ix),un=D.un.map(ix),cfgN=CUPNEU[D.comp.id]||[],cfgT=CUPTWO[D.comp.id]||[];
+  const mark=L=>{const a=reach[L.length]||(reach[L.length]=new Float64Array(n));for(const i of L)a[i]++};
+  const now=ties.length*2+un.length+thr.length;
+  let k=0;const step=()=>{if(M.dead)return;const end=Math.min(N,k+500);
+    for(;k<end;k++){
+      const nz={a:new Float64Array(n),d:new Float64Array(n)};for(let i=0;i<n;i++){nz.a[i]=Math.exp(gauss()*.1);nz.d[i]=Math.exp(gauss()*.08)}
+      let L=thr.slice();const one=now===2;
+      for(const x of ties){const w=x.lock?(x.lock==='A'?x.a:x.b):koTie(M,x.a,x.b,nz,{two:x.two&&!x.s,s:x.s,neu:one||(ties.length+thr.length===2&&cfgN.includes(4))});L.push(w);adv[w]++}
+      if(ties.length||un.length){if(un.length){const u=shuf(un.slice());for(let i=0;i<u.length;i+=2)L.push(koTie(M,u[i],u[i+1],nz))}mark(L)}
+      if(M.uefa&&L.length===16){const reg=i=>{const p=M.teams[i].rk;return p<=2||(p>=15&&p<=18)?3:p<=4||(p>=13&&p<=20)?2:p<=6||(p>=11&&p<=22)?1:0};const G=[[],[],[],[]];L.forEach(i=>G[reg(i)].push(i));
+        if(G.every(g=>g.length===4)){const R=G.map(g=>{g.sort((a,b)=>M.teams[a].rk-M.teams[b].rk);const lo=shuf(g.slice(2));return[[g[0],lo[0]],[g[1],lo[1]]]});
+          const lv=[[],[],[],[],[]];koUefaFrom16(M,R,nz,(s,i)=>lv[s].push(i));for(const s of [1,2,3,4])mark(lv[s]);const kf=lv[3].slice().sort((a,b)=>a-b).join('-');fin.set(kf,(fin.get(kf)||0)+1);continue}}
+      while(L.length>1){let p=1;while(p*2<L.length)p*=2;const m=L.length-p;shuf(L);const nx=L.slice(m*2),sz=L.length;
+        if(sz===2){const kf=L.slice().sort((a,b)=>a-b).join('-');fin.set(kf,(fin.get(kf)||0)+1)}
+        for(let i=0;i<m*2;i+=2)nx.push(koTie(M,L[i],L[i+1],nz,{two:sz>2&&(M.uefa||cfgT.includes(sz)),neu:sz===2||cfgN.includes(sz)}));L=nx;mark(L)}
+    }
+    if(k<N)setTimeout(step,0);else{for(const s in reach)for(let i=0;i<n;i++)reach[s][i]/=N;
+      done({reach,adv:adv.map(x=>x/N),fin:[...fin].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([q,c])=>({t:q.split('-').map(Number),p:c/N}))},N)}};step()}
+const cupRnd=s=>s===1?t('cupWin'):s===2?t('cupF'):s===4?t('cupSF'):s===8?t('cupQF'):s===16?t('cup16'):s===32?t('cup32'):`${s}`;
+let simTok=null;
+function cupRender(el,D){
+  if(simTok)simTok.dead=true;
+  if(D.alive.length<2){const w=D.cs.get(D.alive[0]);el.innerHTML=`<div class="empty">${esc(w?t('cupOver').replace('{t}',w.name):t('simNo'))}</div>`;return}
+  const M=cupModel(D);simTok=M;el.innerHTML=simSpin(`${D.alive.length} ${t('cupTeams')}`);
+  cupRun(D,M,20000,(r,N)=>{if(M.dead||!el.isConnected)return;cupDraw(el,D,M,r,N)});
+}
+function cupDraw(el,D,M,r,N){
+  const X=simX(D.comp.id),win=r.reach[1]||[],sizes=Object.keys(r.reach).map(Number).sort((a,b)=>a-b).slice(0,6);
+  const order=M.teams.map((x,i)=>i).sort((a,b)=>win[b]-win[a]||M.teams[b].rating-M.teams[a].rating);
+  const lk=Object.keys(X.locks).filter(k=>D.ties.some(x=>x.k===k)).length,bs=Object.values(X.boost).filter(Boolean).length;
+  const rows=L=>L.map((i,q)=>{const x=M.teams[i];return `<tr data-ct="${i}" class="${isMineTeam(x.id)?'hl':''}"><td class="nm"><a href="javascript:void 0"><b class="pn">${order.indexOf(i)+1}</b><img src="${logo(x.c,36)}" alt="" loading="lazy"><span>${esc(x.name)}</span>${X.boost[x.id]?'<i class="sdot"></i>':''}</a></td><td>${x.rating}</td>${sizes.map(s=>`<td>${s===1?`<b class="sp">${spct(r.reach[s][i])}</b>`:spct(r.reach[s][i])}</td>`).join('')}</tr>`}).join('');
+  const tieRow=x=>{const a=M.teams[M.idx.get(x.A)],b=M.teams[M.idx.get(x.B)],l=X.locks[x.k],pa=r.adv[M.idx.get(x.A)],pb=r.adv[M.idx.get(x.B)];
+    return `<div class="sfx"><div class="sft"><span><img src="${logo(a.c,28)}" alt="">${esc(a.name)}</span><small>${esc(fmtDate(x.g.startTime))}${x.s?`<br><bdi>${esc(t('cupLeg1'))} ${esc(scr(x.s[0],x.s[1]))}</bdi>`:''}</small><span>${esc(b.name)}<img src="${logo(b.c,28)}" alt=""></span></div>
+      <div class="sfb">${[['A',pa,a],['B',pb,b]].map(([k,p,x2])=>`<button type="button" class="${l===k?'on':''}" data-ck="${esc(x.k)}:${k}"><b>${esc(t('cupAdv'))}</b><small>${spct(p)}</small></button>`).join('')}</div></div>`};
+  el.innerHTML=`<div class="card simh"><div class="simtop"><div><b>${esc(D.comp.name)}</b><small>${N.toLocaleString(loc())} ${esc(t('simRuns'))} · ${D.alive.length} ${esc(t('cupTeams'))}${D.stage?' · '+esc(D.stage):''}</small></div><button type="button" class="pill" id="simre">${ic('bolt')} ${esc(t('simAgain'))}</button></div>
+     <p class="note" style="margin:6px 0 0">${esc(t(M.uefa?'cupHowU':'cupHow'))}</p>
+     ${lk||bs?`<div class="simmods">${lk?`<span>${lk} ${esc(t('simLocked'))}</span>`:''}${bs?`<span>${bs} ${esc(t('simBoosted'))}</span>`:''}<button type="button" class="pill" id="simreset">${esc(t('simReset'))}</button></div>`:''}</div>
+    <div class="card"><h3>${ic('trophy','a')} ${esc(t('cupOdds'))}</h3><div class="scroll stx"><table class="stbl simt"><thead><tr><th class="nm" style="text-align:start"><b class="pn">#</b></th><th>${esc(t('simRating'))}</th>${sizes.map(s=>`<th>${esc(cupRnd(s))}</th>`).join('')}</tr></thead><tbody id="cupb">${rows(order.slice(0,16))}</tbody></table></div>${order.length>16?`<div class="cdbar" style="justify-content:center"><button type="button" class="pill" id="cupm">${esc(t('showMore'))} (${order.length-16})</button></div>`:''}</div>
+    ${r.fin.length>1?`<div class="card"><h3>${esc(t('cupFinals'))}</h3><div class="list">${r.fin.map(f=>{const [a,b]=f.t.map(i=>M.teams[i]);return `<div class="cupf"><img src="${logo(a.c,32)}" alt=""><b>${esc(a.name)} – ${esc(b.name)}</b><img src="${logo(b.c,32)}" alt=""><span>${spct(f.p)}</span></div>`}).join('')}</div></div>`:''}
+    ${D.ties.length?`<div class="card"><h3>${ic('target','a')} ${esc(t('cupTies'))}<small>${esc(t('cupTiesTx'))}</small></h3><div>${D.ties.map(tieRow).join('')}</div>${D.un.length?`<p class="note">${esc(t('cupUn').replace('{t}',D.un.map(id=>D.cs.get(id).name).join(', ')))}</p>`:''}</div>`:`<p class="note">${esc(t('cupNoDraw'))}</p>`}`;
+  const again=()=>cupRender(el,D);$('simre').onclick=again;if($('simreset'))$('simreset').onclick=()=>{SIMX[D.comp.id]={};again()};
+  el.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.ck.split(':');if(X.locks[k]===v)delete X.locks[k];else X.locks[k]=v;again()});
+  const bind=()=>el.querySelectorAll('[data-ct]').forEach(tr=>tr.onclick=()=>{const i=+tr.dataset.ct,x=M.teams[i],b=X.boost[x.id]||0;
+    openSheet(`<div class="simts"><div class="simth"><img src="${logo(x.c,80)}" alt=""><div><h2>${esc(x.name)}</h2><small>${esc(x.lgn||'')}</small></div><div class="rate"><b>${x.rating}</b><small>${esc(t('simRating'))}</small></div></div>
+      <div class="card"><h3>${esc(t('cupPath'))}</h3>${pathBars(sizes.slice().reverse().map(s=>[cupRnd(s),r.reach[s][i]]))}</div>
+      <div class="card"><label class="simsl"><span>${esc(t('simBoost'))} <b id="sbv">${b>0?'+':''}${Math.round(b*100)}%</b></span><input type="range" min="-30" max="30" step="5" value="${Math.round(b*100)}" id="sbr"></label></div>
+      <div class="cdbar" style="justify-content:center"><a class="pill" href="#team-${+x.id}">${esc(t('teamPage'))}</a><button type="button" class="pill on" id="sapply">${ic('bolt')} ${esc(t('simApply'))}</button></div></div>`);
+    $('sbr').oninput=()=>{const v=+$('sbr').value;$('sbv').textContent=(v>0?'+':'')+v+'%';if(v)X.boost[x.id]=v/100;else delete X.boost[x.id]};$('sapply').onclick=()=>{closeSheet();again()}});
+  bind();if($('cupm'))$('cupm').onclick=()=>{$('cupb').innerHTML=rows(order);bind();$('cupm').parentNode.remove()};
+}
+const pathBars=L=>`<div class="pbars">${L.map(([l,p])=>`<div><span>${esc(l)}</span><i><u style="width:${Math.max(1,p*100)}%"></u></i><b>${spct(p)}</b></div>`).join('')}</div>`;
+const simSpin=x=>`<div class="card simh"><div class="simrun"><div class="spin"></div><b>${esc(t('simRunning'))}</b><small>${esc(x)}</small></div></div>`;
+/* ----- "your team" cards: what helps in the next round, and the odds over the season ----- */
+function focusCard(D,M,res){
+  const X=simX(D.comp.id),T=M.targets;const def=X.sel.find(id=>M.idx.has(id))||(M.teams.find(x=>x.id===S.pinned)||M.teams.filter(x=>isMineTeam(x.id)).sort((a,b)=>a.pos-b.pos)[0]||M.teams.slice().sort((a,b)=>a.pos-b.pos)[0]).id;
+  if(!M.idx.has(X.fT))X.fT=def;const r=res.find(q=>q.t.id===X.fT);if(!T.some(q=>q.k===X.fK))X.fK=T.slice().sort((a,b)=>Math.abs(tgP(r,a)-.5)-Math.abs(tgP(r,b)-.5))[0].k;
+  return `<div class="card foc" id="foc"></div>`}
+function focusDraw(D,M,res){
+  const box=$('foc');if(!box)return;const X=simX(D.comp.id),T=M.targets,qi=T.findIndex(q=>q.k===X.fK),tg=T[qi],r=res.find(q=>q.t.id===X.fT),n=M.teams.length,ti=r.i,base=tgP(r,tg);
+  const L=(M.levR||[]).map(({f,n:c,h})=>{const o=[0,1,2].map(k=>c[k]>=60?{p:h[k][qi*n+ti]/c[k],n:c[k]}:null);const ok=o.filter(Boolean);if(ok.length<2)return null;
+      const hi=Math.max(...ok.map(x=>x.p)),lo=Math.min(...ok.map(x=>x.p)),b=o.findIndex(x=>x&&x.p===hi),w=o.findIndex(x=>x&&x.p===lo);const se=Math.sqrt(base*(1-base)*(1/o[b].n+1/o[w].n));
+      return{f,o,b,sw:hi-lo,sig:hi-lo>2.6*se&&hi-lo>=.01,own:f.h===ti||f.a===ti}}).filter(Boolean).sort((a,b)=>b.own-a.own||b.sw-a.sw);
+  const show=L.filter(x=>x.own||x.sig),rest=L.length-show.length;
+  const d=p=>{const v=Math.round((p-base)*100);return `<bdi dir="ltr" class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${v}%</bdi>`};
+  const row=x=>{const h=M.teams[x.f.h],a=M.teams[x.f.a],bt=x.b===1?t('simDrawH2h'):(x.b===0?h:a).name;
+    return `<div class="lvr"><div class="sft"><span><img src="${logo(h.c,28)}" alt="">${esc(h.name)}</span><small>${esc(fmtDate(x.f.g.startTime))}</small><span>${esc(a.name)}<img src="${logo(a.c,28)}" alt=""></span></div>
+      <div class="lvo3">${x.o.map((o,k)=>M.bb&&k===1?'':`<div class="${k===x.b&&(x.own||x.sig)?'on':''}"><b>${k===0?'1':k===1?'X':'2'}</b>${o?d(o.p):'-'}</div>`).join('')}</div>${x.sig?`<small class="lvt">${esc(t(x.b===1?'levDraw':'levWin').replace('{t}',bt))}</small>`:''}</div>`};
+  box.innerHTML=`<h3>${ic('star','a')} ${esc(t('focT'))}</h3><div class="focs"><img src="${logo(r.t.c,64)}" alt=""><select class="fld" id="focsel" aria-label="${esc(t('focT'))}">${M.teams.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}"${x.id===X.fT?' selected':''}>${esc(x.name)}</option>`).join('')}</select><b class="focp">${spct(base)}</b></div>
+    <div class="chips">${T.map(q=>`<button type="button" class="pill${q.k===X.fK?' on':''}" data-fk="${esc(q.k)}">${esc(q.l)}</button>`).join('')}</div>
+    <div class="simsub">${esc(t('ohT'))}</div><div id="ohb" class="ohb">${D.oh?'':`<div class="sk" style="height:150px"></div>`}</div>
+    <div class="simsub">${esc(t('levT'))}</div><p class="note" style="margin:0 0 6px;text-align:start">${esc(t('levTx'))}</p>${show.map(row).join('')||`<div class="muted">${esc(t('levNone'))}</div>`}${rest&&show.length?`<p class="note" style="text-align:start">${esc(t('levRest').replace('{n}',rest))}</p>`:''}`;
+  $('focsel').onchange=e=>{X.fT=+e.target.value;focusDraw(D,M,res)};box.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{X.fK=b.dataset.fk;focusDraw(D,M,res)});
+  if(D.oh)ohDraw(D,M,r,tg)
+}
+function ohDraw(D,M,r,tg){ // one line, one axis; tap or drag to read a point
+  const el=$('ohb');if(!el)return;const pts=(D.oh||[]).map(o=>({t:o.t,p:tgP(o.res.get(r.t.id),tg)}));if(!pts.length){el.innerHTML=`<div class="muted">${esc(t('ohNone'))}</div>`;return}
+  pts.push({t:Date.now(),p:tgP(r,tg),now:1});const W=360,H=160,l=34,rr=12,tp=12,b=24,rtl=false;const mx=Math.max(...pts.map(p=>p.p)),top=mx<=.1?.1:mx<=.25?.25:mx<=.5?.5:1;
+  const x=i=>l+(W-l-rr)*i/(pts.length-1),y=p=>tp+(H-tp-b)*(1-p/top);const dt=v=>new Date(v).toLocaleDateString(loc(),{day:'numeric',month:'short'});
+  const path=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(p.p).toFixed(1)}`).join('');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="${esc(t('ohT'))}: ${pts.map(p=>`${dt(p.t)} ${Math.round(p.p*100)}%`).join(', ')}">
+    ${[0,.5,1].map(f=>`<line x1="${l}" x2="${W-rr}" y1="${y(top*f)}" y2="${y(top*f)}" class="gl"/><text x="${l-6}" y="${y(top*f)+4}" text-anchor="end">${top*f*100%1?(top*f*100).toFixed(1):top*f*100}%</text>`).join('')}
+    <text x="${l}" y="${H-6}">${esc(dt(pts[0].t))}</text><text x="${W-rr}" y="${H-6}" text-anchor="end">${esc(t('ohNow'))}</text>
+    <path d="${path}" class="ln"/><g id="ohc"><line y1="${tp}" y2="${H-b}" class="ch"/><circle r="4.5" class="pt"/></g></svg><div class="oht" id="oht"></div>`;
+  const svg=el.querySelector('svg'),sel=i=>{const p=pts[i],c=$('ohc');c.querySelector('line').setAttribute('x1',x(i));c.querySelector('line').setAttribute('x2',x(i));c.querySelector('circle').setAttribute('cx',x(i));c.querySelector('circle').setAttribute('cy',y(p.p));$('oht').innerHTML=`${esc(p.now?t('ohNow'):dt(p.t))} · <b>${spct(p.p)}</b>`};
+  const mv=e=>{const q=svg.getBoundingClientRect(),u=(e.clientX-q.left)/q.width*W;sel(Math.max(0,Math.min(pts.length-1,Math.round((u-l)/(W-l-rr)*(pts.length-1)))))};svg.onpointerdown=mv;svg.onpointermove=mv;sel(pts.length-1)}
+function accCard(D,M){const a=simAccuracy(D,M.bb);if(!a.hit)return '';
+  return `<div class="card"><h3>${ic('check','a')} ${esc(t('accT'))}<small>${a.n} ${esc(t('accN'))}</small></h3><div class="kp"><div><b class="n">${Math.round(a.hit*100)}%</b><small>${esc(t('accHit'))}</small></div><div><b class="n">${Math.round(a.home*100)}%</b><small>${esc(t('accBase'))}</small></div></div>
+    <div class="scroll"><table class="stbl acct"><thead><tr><th>${esc(t('accP'))}</th><th>${esc(t('accR'))}</th><th>${esc(t('accG'))}</th></tr></thead><tbody>${a.bins.map(b=>`<tr><td>${spct(b.p)}</td><td><b>${spct(b.r)}</b></td><td>${b.n}</td></tr>`).join('')}</tbody></table></div><p class="note" style="text-align:start">${esc(t('accTx'))}</p></div>`}
+function koCard(M,res){if(!M.ko||!res[0]?.ko)return '';const lb=M.ko==='nba'?['koPO','koR2','koCF','koF','koW']:['cup16','cupQF','cupSF','cupF','cupWin'];
+  const L=res.slice().sort((a,b)=>b.ko[4]-a.ko[4]||b.ko[0]-a.ko[0]).slice(0,16);
+  return `<div class="card"><h3>${ic('trophy','a')} ${esc(t(M.ko==='nba'?'koNba':'koUefaT'))}</h3><div class="scroll stx"><table class="stbl simt"><thead><tr><th class="nm" style="text-align:start"><b class="pn">#</b></th>${[4,3,2,1,0].map(k=>`<th>${esc(t(lb[k]))}</th>`).join('')}</tr></thead><tbody>${L.map((r,i)=>`<tr data-st="${r.i}" class="${isMineTeam(r.t.id)?'hl':''}"><td class="nm"><a href="javascript:void 0"><b class="pn">${i+1}</b><img src="${logo(r.t.c,36)}" alt="" loading="lazy"><span>${esc(r.t.name)}</span></a></td>${[4,3,2,1,0].map(k=>`<td>${k===4?`<b class="sp">${spct(r.ko[k])}</b>`:spct(r.ko[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="text-align:start">${esc(t(M.ko==='nba'?'koNbaTx':'koUefaTx'))}</p></div>`}
 async function vSim(box){
   const comps=simComps();if(!simComp||!comps.some(c=>c.id===simComp.id))simComp=comps.find(c=>c.id===42)||comps[0];
-  box.innerHTML=`<div class="chips simc">${comps.map(c=>`<button type="button" class="pill${c.id===simComp.id?' on':''}" data-sc="${+c.id}">${esc(c.name)}</button>`).join('')}</div><div id="simb"><div class="sk" style="height:120px"></div><div class="sk"></div><div class="sk"></div></div>`;
+  const isCup=c=>c.id in SIMCUPS,chip=c=>`<button type="button" class="pill${c.id===simComp.id?' on':''}" data-sc="${+c.id}">${esc(c.name)}</button>`;
+  box.innerHTML=`<div class="chips simc">${comps.filter(c=>!isCup(c)).map(chip).join('')}</div><div class="simsub" style="margin-top:0">${esc(t('cupsH'))}</div><div class="chips simc">${comps.filter(isCup).map(chip).join('')}</div><div id="simb"><div class="sk" style="height:120px"></div><div class="sk"></div><div class="sk"></div></div>`;
   box.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{simComp=comps.find(c=>c.id===+b.dataset.sc);simRes=null;vSim(box)});
   const el=$('simb');
   let D;try{D=await simLoad(simComp)}catch(e){el.innerHTML=`<div class="empty">${esc(t('simNo'))}</div>`;return}
-  if(!el.isConnected)return;
-  simRender(el,D);
+  if(!el.isConnected||simComp.id!==D.comp.id)return;
+  D.cup?cupRender(el,D):simRender(el,D);
 }
 function simRender(el,D){
-  const M=simModel(D);M.comp=D.comp;
-  if(!M.fx.length&&!M.split){el.innerHTML=`<div class="empty">${esc(t('simDone'))}</div>`;return}
-  el.innerHTML=`<div class="card simh"><div class="simrun"><div class="spin"></div><b>${esc(t('simRunning'))}</b><small>${SIMN.toLocaleString(loc())} ${esc(t('simRuns'))} · ${M.fx.length} ${esc(t('simLeft'))}</small></div></div>`;
-  simBusy=true;
-  simRun(M,SIMN,(res,N)=>{simBusy=false;if(!el.isConnected)return;simRes={res,M,D};simDraw(el,D,M,res,N)});
+  if(simTok)simTok.dead=true;
+  const M=simModel(D);M.comp=D.comp;simTok=M;
+  if(!M.fx.length&&!M.split&&!M.ko){el.innerHTML=`<div class="empty">${esc(t('simDone'))}</div>`;return}
+  M.targets=simTargets(D,M);
+  el.innerHTML=simSpin(`${SIMN.toLocaleString(loc())} ${t('simRuns')} · ${M.fx.length} ${t('simLeft')}`);
+  simRun(M,SIMN,(res,N)=>{if(M.dead||!el.isConnected)return;simRes={res,M,D};simDraw(el,D,M,res,N);
+    if(!D.oh)setTimeout(()=>{if(!M.dead)simHistory(D,M).then(()=>{if(!M.dead&&$('foc'))focusDraw(D,M,res)}).catch(()=>{D.oh=[]})},300)});
 }
 function simDraw(el,D,M,res,N){
   const zones=simZones(D,M),X=simX(D.comp.id);
   const byGrp=M.groups.length>1&&!M.split?M.groups:[0];
   const zl=zones.list.slice(0,4);
-  const multi=M.groups.length>1&&!M.split;const cols=[[M.bb?t('cW'):t('simPts'),r=>`<b>${Math.round(r.ptsAvg)}</b>`],[multi?t('simFirst'):t('simWin'),r=>`<b class="sp">${spct(r.dist[0])}</b>`],
+  const multi=M.groups.length>1&&!M.split;const cols=[[M.bb?t('cW'):t('simPts'),r=>`<b>${Math.round(r.ptsAvg)}</b>`],[multi||M.ko?t('simFirst'):t('simWin'),r=>`<b class="sp">${spct(r.dist[0])}</b>`],
     ...(M.split?[[t('simTop6'),r=>spct(r.topP)],[t('simRel'),r=>spct(r.dist.slice(-M.split.rel).reduce((a,b)=>a+b,0))]]:zl.map(d=>[d.name,r=>spct(simZoneProb(r,M,zones,d.num))])),
     [t('simAvgPos'),r=>r.expPos.toFixed(1)],[t('simRange'),r=>`<bdi dir="ltr">${r.best}-${r.worst}</bdi>`],[t('simSoS'),r=>r.t.sosIdx!=null?`<span class="sos" style="--v:${r.t.sosIdx}">${r.t.sosIdx}</span>`:'-']];
   const tbl=rows=>`<div class="scroll stx"><table class="stbl simt"><thead><tr><th class="nm" style="text-align:start"><b class="pn">#</b></th>${cols.map(c=>`<th>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>{const nx=rows[i+1];
@@ -2801,7 +3120,7 @@ function simDraw(el,D,M,res,N){
   if(M.split){const o=res.slice().sort((a,b)=>a.expPos-b.expPos);tables=`<div class="card"><h3>${esc(t('simFinal'))}<small>${esc(t('simSplitNote'))}</small></h3>${tbl(o)}${zl.length&&!M.split?`<div class="dleg">${zl.map(d=>`<span><i style="background:${esc(d.color||'var(--acc)')}"></i>${esc(d.name)}</span>`).join('')}</div>`:''}</div>`}
   else for(const gn of byGrp){const o=res.filter(r=>byGrp.length===1||r.t.grp===gn).sort((a,b)=>a.expPos-b.expPos);const gname=(D.s.groups||[]).find(g=>g.num===gn)?.name;
     tables+=`<div class="card"><h3>${esc(gname?grpName(gname):t('simFinal'))}</h3>${tbl(o)}</div>`}
-  const sc=M.bb?null:simScorers(D,M,res);
+  const sc=M.bb||!M.fx.length?null:simScorers(D,M,res);
   const scList=(list,lbl)=>list.length?`<div class="card"><h3>${ic('ball','a')} ${esc(lbl)}</h3><div class="list">${list.slice(0,6).map((p,i)=>`<a class="li" href="#player-${+p.e.id}"><span class="kn">${i+1}</span><img class="ph" src="${img('Athletes',p.e.id,p.e.imageVersion,80)}" alt="" loading="lazy"><div class="tx"><b>${esc(p.e.name)}</b><small>${p.team?esc(p.team.name):''}${p.moved?' · '+esc(t('simMoved')):''} · ${esc(t('simNow'))} ${p.v}</small></div><b class="sbig">${Math.round(p.proj)}</b></a>`).join('')}</div></div>`:'';
   const selI=X.sel.map(id=>M.idx.get(id)).filter(x=>x!=null);
   const nextF=M.fx.filter(f=>!selI.length||selI.includes(f.h)||selI.includes(f.a)).sort((a,b)=>new Date(a.g.startTime)-new Date(b.g.startTime));
@@ -2839,10 +3158,11 @@ function simDraw(el,D,M,res,N){
   const mods=nLock+nB+nM+nP;
   el.innerHTML=`<div class="card simh"><div class="simtop"><div><b>${esc(D.comp.name)}</b><small>${N.toLocaleString(loc())} ${esc(t('simRuns'))} · ${M.fx.length} ${esc(t('simLeft'))}${M.split?' · '+esc(t('simSplitShort')):''}</small></div><button type="button" class="pill" id="simre">${ic('bolt')} ${esc(t('simAgain'))}</button></div>
     ${mods?'':`<p class="note" style="margin:6px 0 0">${esc(t('simHow'))}</p>`}${opts}</div>
-    ${scenCard()}${cmp}${tables}
+    ${scenCard()}${cmp}${tables}${koCard(M,res)}${focusCard(D,M,res)}
     ${sc?`<div class="g2">${scList(sc.goals,t('simScorers'))}${scList(sc.assists,t('simAssists'))}</div>`:''}
-    <div class="card"><h3>${ic('target','a')} ${esc(t('simScen'))}<small>${esc(selR.length?selR.map(r=>r.t.name).join(', '):t('simScenTx'))}</small></h3><div id="sfxl">${nextF.slice(0,8).map(fxRow).join('')}</div>${nextF.length>8?`<div class="cdbar" style="justify-content:center"><button type="button" class="pill" id="sfxm">${esc(t('showMore'))} (${nextF.length-8})</button></div>`:''}</div>
-    <p class="note">${esc(t('simModel'))}</p>`;
+    ${!M.fx.length?'<div id="sfxl"></div>':`<div class="card"><h3>${ic('target','a')} ${esc(t('simScen'))}<small>${esc(selR.length?selR.map(r=>r.t.name).join(', '):t('simScenTx'))}</small></h3><div id="sfxl">${nextF.slice(0,8).map(fxRow).join('')}</div>${nextF.length>8?`<div class="cdbar" style="justify-content:center"><button type="button" class="pill" id="sfxm">${esc(t('showMore'))} (${nextF.length-8})</button></div>`:''}</div>`}
+    ${accCard(D,M)}<p class="note">${esc(t('simModel'))}</p>`;
+  focusDraw(D,M,res);
   const rerun=()=>simRender(el,D);
   $('simre').onclick=rerun;
   const rs=$('simreset');if(rs)rs.onclick=()=>{const sel=X.sel,opt=X.opt;SIMX[D.comp.id]={sel,opt};rerun()};
@@ -2888,6 +3208,7 @@ async function simTeam(D,M,res,i,el){
     <div class="card"><h3>${esc(t('simDist'))}</h3><div class="sdist">${r.dist.map((p,ix)=>`<div title="${ix+1}: ${spct(p)}"><i style="height:${Math.max(2,p/mx*100)}%"></i><small>${ix+1}</small></div>`).join('')}</div>
       <div class="sz">${[[multi?t('simFirst'):t('simWin'),r.dist[0]],...(M.split?[[t('simTop6'),r.topP],[t('simRel'),r.dist.slice(-M.split.rel).reduce((a,b)=>a+b,0)]]:zl.map(d=>[d.name,simZoneProb(r,M,zones,d.num)]))].map(([k,v])=>`<span>${esc(k)} <b>${spct(v)}</b></span>`).join('')}</div>
       <p class="note" style="margin:8px 0 0">${esc(t('simPtsRange'))}: <bdi dir="ltr">${Math.round(r.ptsMin)}-${Math.round(r.ptsMax)}</bdi></p></div>
+    ${r.ko?`<div class="card"><h3>${ic('trophy','a')} ${esc(t(M.ko==='nba'?'koNba':'koUefaT'))}</h3>${pathBars((M.ko==='nba'?['koPO','koR2','koCF','koF','koW']:['cup16','cupQF','cupSF','cupF','cupWin']).map((k,ix)=>[t(k),r.ko[ix]]))}</div>`:''}
     ${sosCard()}
     ${recentCard()}
     <div class="card"><h3>${esc(t('simStrength'))}</h3><div class="info eg">${M.bb?`<div><small>${esc(t('simNet'))}</small><b><bdi dir="ltr">${tm.net>0?'+':''}${tm.net.toFixed(1)}</bdi></b></div>`:`<div><small>${esc(t('simAtt'))}</small><b>${Math.round(tm.att*100)}</b></div><div><small>${esc(t('simDef'))}</small><b>${Math.round(200-tm.def*100)}</b></div>`}<div><small>${esc(t('simElo'))}</small><b>${Math.round(tm.elo)}</b></div>${tm.sq!=null?`<div><small>${esc(t('simSquad'))}</small><b>${tm.sq.toFixed(2)}</b></div>`:''}<div><small>${esc(t('simLeftT'))}</small><b>${rem.length}${M.split?' + '+esc(t('simSplitShort')):''}</b></div><div><small>${esc(t('simSched'))}</small><b>${rem.length?Math.round(diff):'-'}</b></div></div>
