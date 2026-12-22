@@ -883,7 +883,7 @@ table.lg2 td,table.lg2 th{padding:8px 5px}
 
 <script>
 {
-const VERSION=74;
+const VERSION=75;
 const API='https://webws.365scores.com/web/';
 const IMG='https://imagecache.365scores.com/image/upload/f_png,w_{w},h_{w},c_limit,q_auto:eco,dpr_2,d_{d}/v{v}/{t}/{id}';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}})();
@@ -1876,7 +1876,7 @@ async function teamStatsInto(el,c,fx,rs){
   if(!A.length&&!T.length){box.innerHTML=`<div class="empty">${esc(t('noStats'))}</div>`;return}
   const top=id=>A.find(x=>x.id===id)?.rows?.[0];
   const card=(r,lbl,ico)=>r?`<a class="tld" href="#player-${+r.entity.id}"><img class="ph" src="${img('Athletes',r.entity.id,r.entity.imageVersion,96)}" alt="" loading="lazy"><small>${ic(ico,'a')} ${esc(lbl)}</small><b>${esc(r.entity.name)}</b><span class="n">${esc(r.stats?.[0]?.value??'')}</span></a>`:'';
-  const heads=[[1,t('tsGoals'),'ball'],[3,t('tsAssists'),'target'],[7,t('tsRating'),'star'],[5,t('tsGA'),'fire']].map(([id,l,i])=>card(top(id),l,i)).join('');
+  const sp=c.sportId||(rs.games||fx.games||[])[0]?.sportId;const heads=(sp===1?[[1,t('tsGoals'),'ball'],[3,t('tsAssists'),'target'],[7,t('tsRating'),'star'],[5,t('tsGA'),'fire']]:A.slice(0,4).map(x=>[x.id,x.name,sp===2?'bball':sp===6?'amf':'star'])).map(([id,l,i])=>card(top(id),l,i)).join('');
   const ranks=T.map(tb=>{const r=(tb.rows||[]).find(x=>x.entity?.id===c.id);return r?{name:tb.name,v:r.stats?.[0]?.value,sec:r.secondaryStatName,pos:r.position,n:tb.rows.length}:null}).filter(Boolean);
   const draw=()=>{if(tsTab>=A.length)tsTab=0;const tb=A[tsTab];const rows=tb?.rows||[];const mx=parseFloat(rows[0]?.stats?.[0]?.value)||1;
     $('tsl').innerHTML=`<div class="chips ldc">${A.map((x,i)=>`<button type="button" class="pill${i===tsTab?' on':''}" data-ts="${i}">${esc(x.name)}</button>`).join('')}</div>
